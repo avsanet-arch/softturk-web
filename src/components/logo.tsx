@@ -1,4 +1,7 @@
-// Softturk işareti: dalga üzerinde iki yelkenli tekne
+// Değişim işareti: birbirini izleyen iki ok (dönüşüm)
+const YOL_UST = "M13 22a11 11 0 0 1 19.4-6.4";
+const YOL_ALT = "M35 26a11 11 0 0 1-19.4 6.4";
+
 export function Isaret({ boyut = 36 }: { boyut?: number }) {
   return (
     <svg width={boyut} height={boyut} viewBox="0 0 48 48" aria-hidden="true">
@@ -9,10 +12,10 @@ export function Isaret({ boyut = 36 }: { boyut?: number }) {
         </linearGradient>
       </defs>
       <rect width="48" height="48" rx="13" fill="url(#gs-g)" />
-      <path d="M23 9v20H11.5z" fill="#fff" />
-      <path d="M25.5 12v17h9.5z" fill="#fff" opacity=".82" />
-      <path d="M9 31.5h30l-4 5.5H13z" fill="#ffd27a" />
-      <path d="M6 40.5c3 0 3-1.6 6-1.6s3 1.6 6 1.6 3-1.6 6-1.6 3 1.6 6 1.6 3-1.6 6-1.6 3 1.6 6 1.6" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" opacity=".9" />
+      <path d={YOL_UST} stroke="#fff" strokeWidth="4.2" fill="none" strokeLinecap="round" />
+      <path d="M35.5 9.5l-.6 8.6-8.4-1.9z" fill="#fff" />
+      <path d={YOL_ALT} stroke="#ffd27a" strokeWidth="4.2" fill="none" strokeLinecap="round" />
+      <path d="M12.5 38.5l.6-8.6 8.4 1.9z" fill="#ffd27a" />
     </svg>
   );
 }
@@ -22,7 +25,7 @@ export function Logo() {
     <span className="logo">
       <Isaret />
       <span className="logo-yazi">
-        Soft<b>turk</b>
+        Değ<b>işim</b>
       </span>
     </span>
   );

@@ -26,7 +26,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
       <a href="#icerik" className="atla">İçeriğe geç</a>
       <header className="ust">
         <div className="kap ust-ic">
-          <Link href="/" aria-label="Softturk ana sayfa"><Logo /></Link>
+          <Link href="/" aria-label="Değişim ana sayfa"><Logo /></Link>
           <nav className="ust-menu" aria-label="Ana menü">
             {MENU.map((m) => <Link key={m.yol} href={m.yol}>{m.ad}</Link>)}
           </nav>
@@ -48,7 +48,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
         <div className="kap alt-izgara">
           <div>
             <Logo />
-            <p className="alt-yazi">Otel ve pansiyonlar için yönetim programı, işletmeler için hızlı ve arama motoruna uygun web siteleri.</p>
+            <p className="alt-yazi">Otel ve restoranlar için yönetim yazılımları, işletmeler için hızlı ve arama motoruna uygun web siteleri.</p>
           </div>
           <div>
             <h4>Ürün</h4>

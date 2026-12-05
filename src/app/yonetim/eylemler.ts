@@ -139,7 +139,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
   if (ads && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
   const sc = m(f, "searchConsoleKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
   await ayarlariKaydet({
-    firmaAdi: m(f, "firmaAdi", 80) || "Softturk",
+    firmaAdi: m(f, "firmaAdi", 80) || "Değişim",
     slogan: m(f, "slogan", 120),
     telefon: m(f, "telefon", 30),
     whatsapp: m(f, "whatsapp", 20).replace(/\D/g, ""),

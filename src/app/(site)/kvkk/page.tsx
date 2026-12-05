@@ -3,7 +3,7 @@ import { sayfaMeta } from "@/lib/site";
 import { SayfaUst } from "@/components/bolumler";
 
 export const revalidate = 300;
-export const metadata = sayfaMeta({ baslik: "KVKK Aydınlatma Metni", aciklama: "Softturk kişisel verilerin korunması aydınlatma metni.", yol: "/kvkk" });
+export const metadata = sayfaMeta({ baslik: "KVKK Aydınlatma Metni", aciklama: "Değişim kişisel verilerin korunması aydınlatma metni.", yol: "/kvkk" });
 
 export default async function Kvkk() {
   const a = await ayarlariGetir();

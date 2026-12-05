@@ -5,7 +5,7 @@ import { TalepFormu } from "@/components/talep-formu";
 
 export const metadata = sayfaMeta({
   baslik: "Ücretsiz Demo İste | Otel Programı",
-  aciklama: "Softturk Otel Programı'nı kendi odalarınızla görün. Formu doldurun, sizi arayalım ve ücretsiz deneme hesabınızı açalım.",
+  aciklama: "Değişim Otel Programı'nı kendi odalarınızla görün. Formu doldurun, sizi arayalım ve ücretsiz deneme hesabınızı açalım.",
   yol: "/demo",
 });
 

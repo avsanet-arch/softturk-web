@@ -1,18 +1,20 @@
-# Softturk web sitesi – sunucuya kurulum
+# Değişim web sitesi – sunucuya kurulum
 
 Site, otel programından ayrı bir Node.js uygulamasıdır. GitHub'da derlenir, sunucu hazır paketi indirir.
 İçerik (referanslar, blog yazıları, gelen talepler, ayarlar, yüklenen resimler) site klasöründeki `veri` klasöründe JSON dosyası olarak durur; veritabanı gerekmez.
 
-## 1. Alan adı (Squarespace DNS)
-`softturk.com` Squarespace'te kayıtlı. Squarespace › Domains › softturk.com › **DNS** › Custom records:
+## 1. Alan adı
+**Almadan önce kontrol edin:** alan adı Türkiye'de erişime engelli olmasın (https://internet2.btk.gov.tr/sitesorgu/) ve geçmişinde bahis / şüpheli içerik olmasın (https://web.archive.org). degisim.com bu yüzden kullanılamadı.
+
+Alan adını aldığınız firmanın DNS panelinde:
 
 | Tür | Host | Değer |
 |---|---|---|
 | A | `@` | `89.252.187.118` (otel programıyla aynı sunucu) |
-| CNAME | `www` | `softturk.com` |
+| CNAME | `www` | `degisim.com` |
 
-Squarespace'in varsayılan "Squarespace Defaults" kayıtlarını (site yönlendirmesi) silin. Kayıtların yayılması birkaç dakika ile birkaç saat sürebilir.
-cPanel'de alan adını **Domains › Create A New Domain** ile ekleyin (Squarespace'teki NS kayıtları değişmez, yalnız A kaydı sunucumuzu gösterir).
+Firmanın varsayılan yönlendirme / park sayfası kayıtlarını silin. Kayıtların yayılması birkaç dakika ile birkaç saat sürebilir.
+cPanel'de alan adını **Domains › Create A New Domain** ile ekleyin.
 
 ## 2. cPanel'de Node.js uygulaması
 cPanel › **Setup Node.js App** › **Create Application**:
@@ -22,14 +24,14 @@ cPanel › **Setup Node.js App** › **Create Application**:
 | Node.js version | 20 veya üstü |
 | Application mode | Production |
 | Application root | `softturk-site` |
-| Application URL | `softturk.com` |
-| Application startup file | `server.js` |
+| Application URL | `degisim.com` |
+| Application startup file | `baslat.js` |
 
 **Environment variables** bölümüne ekleyin:
 
 | Ad | Değer |
 |---|---|
-| `SITE_URL` | `https://www.softturk.com` |
+| `SITE_URL` | `https://www.degisim.com` |
 | `NODE_OPTIONS` | `--disable-wasm-trap-handler --v8-pool-size=2` |
 | `MALLOC_ARENA_MAX` | `2` |
 
@@ -45,7 +47,9 @@ mv ~/softturk-site/node_modules ~/softturk-site/node_modules.gecici
 sh ~/softturk-web-kod/deploy/guncelle.sh && rm -rf ~/softturk-site/node_modules.gecici
 ```
 
-Site açılmazsa hata kaydı: `~/softturk-site/stderr.log`.
+Site açılmazsa kayıt: `~/softturk-site/softturk.log` (başlama, çökme ve dışarıdan kapatılma burada görünür).
+
+Yeniden başlatmak için her zaman cPanel › Setup Node.js App › **RESTART** kullanın; bu sunucuda `tmp/restart.txt` ve `pkill` uygulamayı yeniden başlatmaz.
 
 ## 3. Siteyi indirin
 Terminal'de:
@@ -61,11 +65,18 @@ sh ~/softturk-web-kod/deploy/guncelle.sh
 ```sh
 cd ~/softturk-site && node scripts/sifre.mjs
 ```
-Şifreyi iki kez sorar (ekranda görünmez). Sonra `https://www.softturk.com/yonetim` adresinden girin.
+Şifreyi iki kez sorar (ekranda görünmez). Sonra `https://www.degisim.com/yonetim` adresinden girin.
 
 ## 5. SSL ve yönlendirme
-cPanel › **SSL/TLS Status** › softturk.com ve www için **Run AutoSSL**.
-cPanel › **Domains** › softturk.com › **Force HTTPS Redirect** açık olsun.
+cPanel › **SSL/TLS Status** › degisim.com ve www için **Run AutoSSL**.
+cPanel › **Domains** › degisim.com › **Force HTTPS Redirect** açık olsun.
+
+Node uygulaması Let's Encrypt doğrulama dosyalarını da yanıtladığı için sertifika "404" hatasıyla alınamaz. Önce şunu çalıştırın (sertifika 3 ayda bir yenilenirken de gerekir, silmeyin):
+```sh
+mkdir -p ~/degisim.com/.well-known/acme-challenge
+echo "PassengerEnabled off" > ~/degisim.com/.well-known/.htaccess
+```
+Sertifikayı yalnız `degisim.com` ve `www.degisim.com` için isteyin (`mail.` gibi diğerlerini seçmeyin).
 
 ## 6. İlk ayarlar (Yönetim › Ayarlar)
 - Telefon, WhatsApp, e-posta, adres
@@ -73,12 +84,12 @@ cPanel › **Domains** › softturk.com › **Force HTTPS Redirect** açık olsu
 - Google Search Console doğrulama kodu, Analytics ve Ads kimlikleri (aşağıda)
 
 ## 7. Google Search Console
-1. https://search.google.com/search-console › Mülk ekle › **URL öneki** › `https://www.softturk.com`
+1. https://search.google.com/search-console › Mülk ekle › **URL öneki** › `https://www.degisim.com`
 2. Doğrulama yöntemi **HTML etiketi** › `content="..."` içindeki kodu kopyalayıp Yönetim › Ayarlar › Search Console alanına yapıştırın, kaydedin, Google'da **Doğrula**.
 3. **Site haritaları** › `sitemap.xml` gönderin.
 
 ## 8. Google Analytics 4
-analytics.google.com › Yönetici › Mülk oluştur › Web veri akışı (`https://www.softturk.com`) › **Ölçüm kimliği** (`G-...`) › Yönetim › Ayarlar'a girin.
+analytics.google.com › Yönetici › Mülk oluştur › Web veri akışı (`https://www.degisim.com`) › **Ölçüm kimliği** (`G-...`) › Yönetim › Ayarlar'a girin.
 Site otomatik olarak şu olayları gönderir: `generate_lead` (form gönderildi), `contact` (telefon / WhatsApp / e-posta tıklaması).
 Analytics'te `generate_lead`'i **Önemli etkinlik** olarak işaretleyin.
 
@@ -91,7 +102,7 @@ Her biri için "Google etiketi"ni seçtiğinizde `send_to: 'AW-123456789/AbCdEf.
 - `AW-123456789` → Ayarlar › **Google Ads kimliği**
 - `/` işaretinden sonrası → ilgili **dönüşüm etiketi** alanı
 
-Reklam için açılış sayfası: `https://www.softturk.com/reklam/otel-programi` (menüsüz, tek hedef: demo formu; Google aramalarında görünmez).
+Reklam için açılış sayfası: `https://www.degisim.com/reklam/otel-programi` (menüsüz, tek hedef: demo formu; Google aramalarında görünmez).
 Gelen talepler hangi reklamdan geldiğini (utm / gclid) Yönetim › Talepler'de gösterir.
 
 Ziyaretçi çerez bandında "Kabul et" demezse Google'a çerezsiz (Consent Mode) sinyal gider; Ads bunu modelleyerek sayar.

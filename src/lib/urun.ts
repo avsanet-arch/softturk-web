@@ -9,7 +9,7 @@ export const ANA_OZELLIKLER: Ozellik[] = [
     metin: "Rezervasyonlar renkli şeritler hâlinde odaların üzerinde durur. Bir bakışta kim nerede kalıyor, hangi oda boş, kimin bakiyesi var görürsünüz.",
     maddeler: ["Sürükle bırak ile oda değiştirme ve tarih uzatma", "Ödeme durumuna göre renkler, siz belirlersiniz", "Günlük doluluk ve fiyat satırı", "İki tıkla yeni rezervasyon"],
     resim: "/ekran/room-plan.webp",
-    alt: "Softturk oda planı ekranı: odalar ve rezervasyon şeritleri",
+    alt: "Değişim oda planı ekranı: odalar ve rezervasyon şeritleri",
   },
   {
     ikon: "kalkan",
@@ -70,7 +70,7 @@ export const DIGER_OZELLIKLER = [
 ];
 
 export const SSS = [
-  { s: "Programı kurmak için bilgisayara bir şey yüklemem gerekiyor mu?", c: "Hayır. Softturk Otel Programı web tabanlıdır; internet tarayıcısından girersiniz. İsterseniz telefonunuza ve bilgisayarınıza uygulama gibi kurabilirsiniz." },
+  { s: "Programı kurmak için bilgisayara bir şey yüklemem gerekiyor mu?", c: "Hayır. Değişim Otel Programı web tabanlıdır; internet tarayıcısından girersiniz. İsterseniz telefonunuza ve bilgisayarınıza uygulama gibi kurabilirsiniz." },
   { s: "KBS bildirimi gerçekten otomatik mi?", c: "Evet. Tesisinizin KBS bilgilerini bir kez tanımlarsınız; misafir girişi ve çıkışı yapıldıkça bildirimler program tarafından gönderilir. Gönderilemeyen bir bildirim olursa ekranda uyarı görürsünüz." },
   { s: "Kaç kullanıcı aynı anda çalışabilir?", c: "Paketlerde kullanıcı sınırı yoktur. Resepsiyon, sahip ve kat görevlisi aynı anda farklı cihazlardan çalışabilir. Aynı kaydı iki kişinin aynı anda bozmaması için kayıt kilidi vardır." },
   { s: "Eski programımdaki rezervasyonları aktarabilir miyim?", c: "Evet. Gelecek tarihli rezervasyonlarınızı CSV / Excel dosyasıyla toplu olarak aktarabilirsiniz; aktarım sırasında size yardımcı oluyoruz." },
@@ -102,7 +102,7 @@ export const COZUMLER: Cozum[] = [
     baslik: "Butik Otel Programı",
     h1: "Butik oteller için modern otel yönetim programı",
     aciklama: "Butik oteller için oda planı, rezervasyon, fiyat ve müsaitlik, kasa, restoran, QR menü ve raporlar tek programda. Web tabanlı, telefondan kullanılabilir.",
-    giris: "Butik otelde misafir deneyimi her şeydir. Softturk; rezervasyondan restorana, kat hizmetlerinden gün sonuna kadar işleri tek yerde toplar, size misafirle ilgilenecek zaman bırakır.",
+    giris: "Butik otelde misafir deneyimi her şeydir. Değişim; rezervasyondan restorana, kat hizmetlerinden gün sonuna kadar işleri tek yerde toplar, size misafirle ilgilenecek zaman bırakır.",
     maddeler: [
       { b: "Fiyat ve müsaitlik", m: "Sezon fiyatlarını toplu güncelleyin; kısıtlama ve özel günler tanımlayın." },
       { b: "Restoran ve QR menü", m: "Misafir siparişi QR menüden verir, adisyon odasının hesabına yazılır." },
@@ -116,7 +116,7 @@ export const COZUMLER: Cozum[] = [
     baslik: "KBS Bildirim Programı",
     h1: "Otomatik KBS bildirimi yapan otel programı",
     aciklama: "Kimlik Bildirim Sistemi (KBS) bildirimini otomatik yapan otel ve pansiyon programı. Misafir girişi ve çıkışı yapıldıkça bildirim kendiliğinden gönderilir.",
-    giris: "Konaklama tesisleri misafirlerinin kimlik bilgilerini KBS üzerinden bildirmek zorundadır. Bunu her gün elle yapmak hem zaman alır hem de unutulma riski taşır. Softturk bu işi sizin yerinize yapar.",
+    giris: "Konaklama tesisleri misafirlerinin kimlik bilgilerini KBS üzerinden bildirmek zorundadır. Bunu her gün elle yapmak hem zaman alır hem de unutulma riski taşır. Değişim bu işi sizin yerinize yapar.",
     maddeler: [
       { b: "Girişte otomatik bildirim", m: "Misafir girişini kaydettiğiniz anda bildirim hazırlanır ve gönderilir." },
       { b: "Çıkışta otomatik kapanış", m: "Çıkış yapan misafirin bildirimi de program tarafından işlenir." },
@@ -130,7 +130,7 @@ export const COZUMLER: Cozum[] = [
     baslik: "Otel Rezervasyon Programı",
     h1: "Otel rezervasyon programı: oda planı, opsiyon, kapora ve hatırlatmalar",
     aciklama: "Otel ve pansiyonlar için rezervasyon programı. Sürükle bırak oda planı, opsiyon ve kapora takibi, boş oda bulma, oda değişimli konaklama önerisi.",
-    giris: "Telefonla gelen rezervasyonu saniyeler içinde girmek, uygun odayı hemen bulmak ve kaporası gelmeyeni kaçırmamak... Softturk'un rezervasyon ekranları bunun için tasarlandı.",
+    giris: "Telefonla gelen rezervasyonu saniyeler içinde girmek, uygun odayı hemen bulmak ve kaporası gelmeyeni kaçırmamak... Değişim'in rezervasyon ekranları bunun için tasarlandı.",
     maddeler: [
       { b: "Boş oda bul", m: "Tarih ve kişi sayısını yazın, uygun odalar fiyatıyla listelensin." },
       { b: "Oda değişimli konaklama", m: "Tek oda yetmiyorsa program iki odada kalma önerisi çıkarır." },

@@ -8,11 +8,11 @@ export const revalidate = 300;
 
 export const metadata = {
   ...sayfaMeta({
-  baslik: "Softturk | Otel Programı ve Web Tasarım",
-  aciklama: "Otel, motel ve pansiyonlar için web tabanlı otel yönetim programı: oda planı, rezervasyon, otomatik KBS, kasa ve raporlar. İşletmeler için hızlı, SEO uyumlu web siteleri.",
+  baslik: "Değişim | Otel Programı, Restoran Yazılımı ve Web Tasarım",
+  aciklama: "Değişim; otel, motel ve pansiyonlar için web tabanlı yönetim programı, restoranlar için yazılım ve işletmeler için hızlı, SEO uyumlu web siteleri geliştirir.",
   yol: "/",
   }),
-  title: { absolute: "Softturk | Otel Programı ve Web Tasarım" },
+  title: { absolute: "Değişim | Otel Programı, Restoran Yazılımı ve Web Tasarım" },
 };
 
 export default async function AnaSayfa() {
@@ -23,12 +23,12 @@ export default async function AnaSayfa() {
       <section className="kahraman">
         <div className="kap kahraman-ic">
           <div className="kahraman-yazi">
-            <span className="rozet">Otelciler için, bir otelin içinden</span>
+            <span className="rozet">İşletmeler için yazılım ve web</span>
             <h1>
-              Otelinizi <em>tek ekrandan</em> yönetin, işinizi internette büyütün
+              İşletmenizi <em>tek ekrandan</em> yönetin, internette büyütün
             </h1>
             <p>
-              Softturk; otel, motel ve pansiyonlar için web tabanlı yönetim programı geliştirir, işletmelere hızlı ve Google'da bulunan web siteleri yapar.
+              Değişim; otel, motel ve pansiyonlar için web tabanlı yönetim programı geliştirir, restoranlar için yazılım hazırlar, işletmelere hızlı ve Google'da bulunan web siteleri yapar.
             </p>
             <div className="kahraman-dugmeler">
               <Link href="/otel-programi" className="btn btn-ana btn-buyuk">Otel programını inceleyin <Ikon ad="ok" boyut={18} /></Link>
@@ -43,7 +43,7 @@ export default async function AnaSayfa() {
           <div className="kahraman-gorsel">
             <div className="ekran-cerceve">
               <div className="cubuk"><i /><i /><i /></div>
-              <img src="/ekran/room-plan.webp" alt="Softturk otel programı oda planı ekranı" width={1400} height={875} fetchPriority="high" />
+              <img src="/ekran/room-plan.webp" alt="Değişim otel programı oda planı ekranı" width={1400} height={875} fetchPriority="high" />
             </div>
             <div className="telefon-cerceve">
               <img src="/ekran/tel-ana-ekran.webp" alt="Telefonda otel programı ana ekranı" width={560} height={1212} />
@@ -57,13 +57,13 @@ export default async function AnaSayfa() {
         <div className="kap">
           <div className="ust-baslik">
             <span className="rozet">Ne yapıyoruz?</span>
-            <h2>İki işi iyi yapıyoruz</h2>
-            <p>Konaklama işletmelerinin günlük işini kolaylaştıran yazılım ve işletmeleri internette görünür kılan web siteleri.</p>
+            <h2>İşletmeniz için yazılım ve web</h2>
+            <p>Otel ve restoranların günlük işini kolaylaştıran yazılımlar ve işletmeleri internette görünür kılan web siteleri.</p>
           </div>
           <div className="izgara izgara-2">
             <div className="kart hizmet">
               <div className="ikon-kutu"><Ikon ad="bina" /></div>
-              <h3>Softturk Otel Programı</h3>
+              <h3>Değişim Otel Programı</h3>
               <p>Oda planından KBS'ye, kasadan raporlara kadar otelinizin bütün ön büro işleri tek programda.</p>
               <Maddeler liste={["Sürükle bırak oda planı ve rezervasyon", "Otomatik KBS bildirimi", "Kasa, gün sonu ve raporlar", "QR menü, restoran ve stok"]} />
               <Link href="/otel-programi" className="btn btn-ana">Programı inceleyin</Link>
@@ -83,14 +83,23 @@ export default async function AnaSayfa() {
               </div>
             </div>
           </div>
+          <div className="kart hizmet yakinda-kart">
+            <div className="ikon-kutu"><Ikon ad="qr" /></div>
+            <div>
+              <span className="rozet">Yakında</span>
+              <h3>Değişim Restoran Yazılımı</h3>
+              <p>Masa ve sipariş takibi, QR menü, mutfak ekranı, kasa ve stok. Otel programımızdaki restoran modülünü tek başına kullanılabilir bir ürüne dönüştürüyoruz. İlk kullanıcılar arasında olmak için bize yazın.</p>
+            </div>
+            <Link href="/iletisim" className="btn btn-ana">Haber verin</Link>
+          </div>
         </div>
       </section>
 
       <section className="bolum bolum-koyu">
         <div className="kap">
           <div className="ust-baslik">
-            <span className="rozet">Neden Softturk?</span>
-            <h2>Masa başında değil, resepsiyonda tasarlandı</h2>
+            <span className="rozet">Neden Değişim?</span>
+            <h2>Masa başında değil, işletmenin içinde tasarlandı</h2>
             <p>Otel programımız Avşa Adası'nda 30 odalı bir motelin her gün yaşadığı ihtiyaçlardan doğdu ve orada her gün kullanılarak gelişiyor.</p>
           </div>
           <div className="izgara izgara-3">

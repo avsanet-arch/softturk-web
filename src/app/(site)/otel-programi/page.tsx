@@ -12,7 +12,7 @@ export const revalidate = 300;
 
 export const metadata = sayfaMeta({
   baslik: "Otel Programı | Web Tabanlı Otel Yönetim Yazılımı",
-  aciklama: "Softturk Otel Programı: sürükle bırak oda planı, rezervasyon, otomatik KBS bildirimi, fiyat ve müsaitlik, kasa, gün sonu ve raporlar. Otel, motel ve pansiyonlar için, telefondan da kullanılır.",
+  aciklama: "Değişim Otel Programı: sürükle bırak oda planı, rezervasyon, otomatik KBS bildirimi, fiyat ve müsaitlik, kasa, gün sonu ve raporlar. Otel, motel ve pansiyonlar için, telefondan da kullanılır.",
   yol: "/otel-programi",
   resim: "/ekran/room-plan.webp",
 });
@@ -23,7 +23,7 @@ export default async function OtelProgrami() {
   const urun = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Softturk Otel Programı",
+    name: "Değişim Otel Programı",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Otel yönetim programı (PMS)",
     operatingSystem: "Web, Android, iOS, Windows, macOS",
@@ -44,7 +44,7 @@ export default async function OtelProgrami() {
       <section className="kahraman">
         <div className="kap kahraman-ic">
           <div className="kahraman-yazi">
-            <span className="rozet">Softturk Otel Programı</span>
+            <span className="rozet">Değişim Otel Programı</span>
             <h1>Otel, motel ve pansiyonlar için <em>kolay otel programı</em></h1>
             <p>Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar tek programda. Bilgisayardan da telefondan da kullanın, hiçbir şey kurmayın.</p>
             <div className="kahraman-dugmeler">
