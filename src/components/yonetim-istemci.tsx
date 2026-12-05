@@ -82,7 +82,7 @@ export function GirisFormu({ eylem }: { eylem: (s: Sonuc, f: FormData) => Promis
   return (
     <form action={calistir} className="form-kutu">
       <h3>Yönetim paneli</h3>
-      <p className="form-aciklama">Softturk web sitesi yönetimi</p>
+      <p className="form-aciklama">Değişim web sitesi yönetimi</p>
       {durum?.hata && <div className="form-hata" role="alert">{durum.hata}</div>}
       <div className="alanlar" style={{ gridTemplateColumns: "1fr" }}>
         <label><span>Şifre</span><input name="sifre" type="password" required autoFocus autoComplete="current-password" /></label>

@@ -1,4 +1,4 @@
-/* Softturk — tek stil dosyası. Renkler :root'ta. */
+/* Değişim — tek stil dosyası. Renkler :root'ta. */
 :root {
   --lacivert: #0b2a3c;
   --derin: #0b4f74;
@@ -148,6 +148,10 @@ a.kart:hover { transform: translateY(-3px); box-shadow: var(--golge-buyuk); }
 .hizmet li { display: flex; gap: 8px; align-items: flex-start; color: var(--yazi); font-size: .98rem; }
 .hizmet li svg { color: var(--turkuaz); flex: none; margin-top: 3px; }
 .hizmet .btn { align-self: flex-start; margin-top: auto; }
+.yakinda-kart { margin-top: 24px; flex-direction: row; align-items: center; gap: 24px; }
+.yakinda-kart .btn { margin-top: 0; align-self: center; flex: none; }
+.yakinda-kart .ikon-kutu { flex: none; }
+@media (max-width: 760px) { .yakinda-kart { flex-direction: column; align-items: flex-start; } .yakinda-kart .btn { align-self: flex-start; } }
 .hizmet-resim { margin: 8px -34px -34px; border-top: 1px solid var(--cizgi); }
 
 .maddeler { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 8px; }

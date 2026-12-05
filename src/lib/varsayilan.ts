@@ -3,8 +3,8 @@ import ILK_REFERANSLAR from "./referanslar-ilk.json";
 
 // İlk kurulumda kullanılan değerler. Hepsi Yönetim › Ayarlar ekranından değiştirilir.
 export const VARSAYILAN_AYARLAR: Ayarlar = {
-  firmaAdi: "Softturk",
-  slogan: "Otel programı ve web tasarımı",
+  firmaAdi: "Değişim",
+  slogan: "Otel programı, restoran yazılımı ve web tasarımı",
   telefon: "",
   whatsapp: "",
   eposta: "",
@@ -54,7 +54,7 @@ export const ORNEK_REFERANSLAR: Referans[] = [
   {
     id: "softturk-otel",
     slug: "softturk-otel-programi",
-    baslik: "Softturk Otel Programı",
+    baslik: "Değişim Otel Programı",
     musteri: "Anı Motel, Avşa",
     sektor: "Konaklama",
     url: "",
@@ -80,7 +80,7 @@ export const ORNEK_YAZILAR: Yazi[] = [
     baslik: "KBS (Kimlik Bildirim Sistemi) nedir? Oteller ve pansiyonlar için kısa rehber",
     ozet: "Konaklama tesislerinin misafir bilgilerini emniyet ve jandarmaya bildirdiği KBS'yi, sık yapılan hataları ve bildirimi otomatik yapmanın yolunu anlattık.",
     icerik:
-      "Türkiye'de otel, motel, pansiyon ve apart gibi konaklama tesisleri, misafirlerinin kimlik bilgilerini yetkili kolluk birimine bildirmek zorundadır. Bu bildirim **KBS (Kimlik Bildirim Sistemi)** üzerinden yapılır. Tesis bulunduğu yere göre polis ya da jandarma sistemine bağlıdır.\n\n## Hangi bilgiler bildirilir?\n- Misafirin adı soyadı ve kimlik ya da pasaport numarası\n- Uyruk, doğum tarihi gibi kimlik bilgileri\n- Giriş ve çıkış tarihi, kaldığı oda\n\n## En sık yapılan hatalar\n- Misafir girişi yapıldığı hâlde bildirimin unutulması\n- Çıkışların sisteme işlenmemesi\n- Yoğun sezonda kimlik bilgilerinin elle, hatalı yazılması\n\n## Bildirimi otomatik yapmak\nSoftturk Otel Programı'nda misafir girişi yapıldığında bildirim kendiliğinden hazırlanır ve gönderilir; çıkışlar da aynı şekilde işlenir. Kimlik okuyucu ile bilgiler kimlik kartının fotoğrafından doldurulur, yazım hatası riski azalır.\n\nProgramı kendi tesisinizde denemek için [ücretsiz demo isteyebilirsiniz](/demo).",
+      "Türkiye'de otel, motel, pansiyon ve apart gibi konaklama tesisleri, misafirlerinin kimlik bilgilerini yetkili kolluk birimine bildirmek zorundadır. Bu bildirim **KBS (Kimlik Bildirim Sistemi)** üzerinden yapılır. Tesis bulunduğu yere göre polis ya da jandarma sistemine bağlıdır.\n\n## Hangi bilgiler bildirilir?\n- Misafirin adı soyadı ve kimlik ya da pasaport numarası\n- Uyruk, doğum tarihi gibi kimlik bilgileri\n- Giriş ve çıkış tarihi, kaldığı oda\n\n## En sık yapılan hatalar\n- Misafir girişi yapıldığı hâlde bildirimin unutulması\n- Çıkışların sisteme işlenmemesi\n- Yoğun sezonda kimlik bilgilerinin elle, hatalı yazılması\n\n## Bildirimi otomatik yapmak\nDeğişim Otel Programı'nda misafir girişi yapıldığında bildirim kendiliğinden hazırlanır ve gönderilir; çıkışlar da aynı şekilde işlenir. Kimlik okuyucu ile bilgiler kimlik kartının fotoğrafından doldurulur, yazım hatası riski azalır.\n\nProgramı kendi tesisinizde denemek için [ücretsiz demo isteyebilirsiniz](/demo).",
     resim: "/ekran/kbs.webp",
     etiketler: ["KBS", "Mevzuat", "Otel programı"],
     yayinda: true,
@@ -93,7 +93,7 @@ export const ORNEK_YAZILAR: Yazi[] = [
     baslik: "Pansiyon ve butik otel programı seçerken dikkat edilecek 7 şey",
     ozet: "Küçük bir tesis için doğru programı seçerken bakmanız gerekenler: oda planı, telefondan kullanım, KBS, kasa, fiyat ve destek.",
     icerik:
-      "Küçük bir tesiste programın işi kolaylaştırması gerekir, zorlaştırması değil. Seçim yaparken şu yedi noktaya bakmanızı öneriyoruz.\n\n## 1. Oda planı tek bakışta anlaşılıyor mu?\nResepsiyonda en çok kullanılan ekran oda planıdır. Rezervasyonları renkli şeritler hâlinde görmek, sürükleyip başka odaya taşımak zaman kazandırır.\n\n## 2. Telefondan rahat kullanılıyor mu?\nSezonda resepsiyonda olmadığınız anlar çoktur. Programın telefonda da tam çalışması gerekir.\n\n## 3. KBS bildirimi otomatik mi?\nMisafir bildirimini elle yapmak hem zaman alır hem hata riskini artırır.\n\n## 4. Kasa ve gün sonu net mi?\nHer kullanıcının aldığı ödemeyi, ödeme türüne göre ayrı ayrı görebilmelisiniz.\n\n## 5. Fiyat ve müsaitlik kolay güncelleniyor mu?\nSezon fiyatlarını toplu ve hızlı değiştirebilmek, rezervasyonda fiyatın kendiliğinden gelmesi önemlidir.\n\n## 6. Aynı kaydı iki kişi aynı anda bozabiliyor mu?\nBirden fazla kişi çalışıyorsa kayıt kilidi olmalı: biri düzenlerken diğeri değiştirememeli.\n\n## 7. Destek ve fiyat şeffaf mı?\nYıllık ücretin ne kadar artacağını ve sorun olduğunda kime ulaşacağınızı önceden bilin.\n\nSoftturk Otel Programı bu ihtiyaçlar düşünülerek, bir otelin içinden geliştirildi. [Ayrıntılar için ürün sayfasına göz atın](/otel-programi).",
+      "Küçük bir tesiste programın işi kolaylaştırması gerekir, zorlaştırması değil. Seçim yaparken şu yedi noktaya bakmanızı öneriyoruz.\n\n## 1. Oda planı tek bakışta anlaşılıyor mu?\nResepsiyonda en çok kullanılan ekran oda planıdır. Rezervasyonları renkli şeritler hâlinde görmek, sürükleyip başka odaya taşımak zaman kazandırır.\n\n## 2. Telefondan rahat kullanılıyor mu?\nSezonda resepsiyonda olmadığınız anlar çoktur. Programın telefonda da tam çalışması gerekir.\n\n## 3. KBS bildirimi otomatik mi?\nMisafir bildirimini elle yapmak hem zaman alır hem hata riskini artırır.\n\n## 4. Kasa ve gün sonu net mi?\nHer kullanıcının aldığı ödemeyi, ödeme türüne göre ayrı ayrı görebilmelisiniz.\n\n## 5. Fiyat ve müsaitlik kolay güncelleniyor mu?\nSezon fiyatlarını toplu ve hızlı değiştirebilmek, rezervasyonda fiyatın kendiliğinden gelmesi önemlidir.\n\n## 6. Aynı kaydı iki kişi aynı anda bozabiliyor mu?\nBirden fazla kişi çalışıyorsa kayıt kilidi olmalı: biri düzenlerken diğeri değiştirememeli.\n\n## 7. Destek ve fiyat şeffaf mı?\nYıllık ücretin ne kadar artacağını ve sorun olduğunda kime ulaşacağınızı önceden bilin.\n\nDeğişim Otel Programı bu ihtiyaçlar düşünülerek, bir otelin içinden geliştirildi. [Ayrıntılar için ürün sayfasına göz atın](/otel-programi).",
     resim: "/ekran/ana-ekran.webp",
     etiketler: ["Pansiyon programı", "Rehber"],
     yayinda: true,

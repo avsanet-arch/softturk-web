@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   const turAdi = { demo: "Demo talebi", reklam: "Demo talebi (reklam)", web: "Web sitesi teklifi", iletisim: "İletişim mesajı" }[tur];
   epostaGonder(
     a.bildirimEpostasi,
-    `Softturk: ${turAdi} – ${t.ad}`,
+    `Değişim: ${turAdi} – ${t.ad}`,
     [`${turAdi}`, `Ad: ${t.ad}`, `Telefon: ${t.telefon}`, `E-posta: ${t.eposta || "-"}`, `İşletme: ${t.isletme || "-"}`, `Oda sayısı: ${t.odaSayisi || "-"}`, `Sayfa: ${t.sayfa}`, `Kaynak: ${t.kaynak || "-"}`, "", t.mesaj].join("\n"),
   ).catch((e) => console.error("Talep e-postası gönderilemedi:", e));
 

@@ -25,7 +25,7 @@ export default async function ReklamSayfasi() {
     <>
       <div className="reklam-ust">
         <div className="kap">
-          <Link href="/" aria-label="Softturk"><Logo /></Link>
+          <Link href="/" aria-label="Değişim"><Logo /></Link>
           {tel ? <a className="btn btn-cizgi" href={tel}><Ikon ad="telefon" boyut={18} /> {a.telefon}</a> : <a className="btn btn-cizgi" href="#form">Demo iste</a>}
         </div>
       </div>

@@ -9,7 +9,7 @@ export const revalidate = 300;
 
 export const metadata = sayfaMeta({
   baslik: "İletişim",
-  aciklama: "Softturk ile iletişime geçin: otel programı demosu, web sitesi teklifi ve destek için telefon, WhatsApp, e-posta ve iletişim formu.",
+  aciklama: "Değişim ile iletişime geçin: otel programı demosu, web sitesi teklifi ve destek için telefon, WhatsApp, e-posta ve iletişim formu.",
   yol: "/iletisim",
 });
 

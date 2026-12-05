@@ -11,7 +11,7 @@ export const revalidate = 300;
 
 export const metadata = sayfaMeta({
   baslik: "Otel Programı Fiyatları | Kampanyalı Paketler",
-  aciklama: "Softturk Otel Programı fiyatları: oda sayınıza göre aylık veya yıllık paket, lansman kampanyası, ücretsiz deneme. Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar her pakette.",
+  aciklama: "Değişim Otel Programı fiyatları: oda sayınıza göre aylık veya yıllık paket, lansman kampanyası, ücretsiz deneme. Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar her pakette.",
   yol: "/fiyatlar",
   resim: "/ekran/room-plan.webp",
 });
@@ -66,7 +66,7 @@ export default async function Fiyatlar() {
   const urun = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Softturk Otel Programı",
+    name: "Değişim Otel Programı",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web, Android, iOS, Windows, macOS",
     url: `${SITE_URL}/fiyatlar`,
@@ -170,7 +170,7 @@ export default async function Fiyatlar() {
             <div className="ust-baslik">
               <span className="rozet">Referanslar</span>
               <h2>Programı kullanan işletmeler</h2>
-              <p>Softturk Otel Programı gerçek bir otelin her gün kullandığı ekranlarla geliştirildi.</p>
+              <p>Değişim Otel Programı gerçek bir otelin her gün kullandığı ekranlarla geliştirildi.</p>
             </div>
             <Kullananlar a={a} />
           </div>
@@ -186,7 +186,7 @@ export default async function Fiyatlar() {
           <div className="tablo-kap">
             <table className="karsilastirma">
               <thead>
-                <tr><th scope="col"></th><th scope="col" className="biz">Softturk (bulut)</th><th scope="col">Kurulu masaüstü program</th></tr>
+                <tr><th scope="col"></th><th scope="col" className="biz">Değişim (bulut)</th><th scope="col">Kurulu masaüstü program</th></tr>
               </thead>
               <tbody>
                 {KARSILASTIRMA.map(([k, biz, diger]) => (

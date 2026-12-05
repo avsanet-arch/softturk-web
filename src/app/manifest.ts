@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Softturk",
-    short_name: "Softturk",
+    name: "Değişim",
+    short_name: "Değişim",
     lang: "tr",
     start_url: "/",
     display: "standalone",

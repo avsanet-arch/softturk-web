@@ -42,13 +42,13 @@ if [ -L "$HEDEF/node_modules" ]; then
   mv "$TMP/yeni/node_modules" "$NM"
   rm -rf "$NM.eski"
 fi
-for f in .next node_modules public scripts server.js package.json KAYNAK; do
+for f in .next node_modules public scripts server.js baslat.js package.json KAYNAK; do
   rm -rf "$HEDEF/$f.eski"
   [ -e "$TMP/yeni/$f" ] || continue
   [ -e "$HEDEF/$f" ] && mv "$HEDEF/$f" "$HEDEF/$f.eski"
   mv "$TMP/yeni/$f" "$HEDEF/$f"
 done
-for f in .next node_modules public scripts server.js package.json KAYNAK; do rm -rf "$HEDEF/$f.eski"; done
+for f in .next node_modules public scripts server.js baslat.js package.json KAYNAK; do rm -rf "$HEDEF/$f.eski"; done
 rm -rf "$TMP"
 chmod 700 "$HEDEF/veri"
 

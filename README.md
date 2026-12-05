@@ -1,4 +1,4 @@
-# Softturk web sitesi
+# Değişim web sitesi
 
 Şirket sitesi: otel programı tanıtımı, web tasarım hizmeti, referanslar / projeler, blog, iletişim ve demo formları, yönetim paneli (`/yonetim`).
 

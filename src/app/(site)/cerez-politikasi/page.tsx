@@ -1,7 +1,7 @@
 import { sayfaMeta } from "@/lib/site";
 import { SayfaUst } from "@/components/bolumler";
 
-export const metadata = sayfaMeta({ baslik: "Çerez Politikası", aciklama: "Softturk web sitesinde kullanılan çerezler ve tercihlerinizi nasıl değiştireceğiniz.", yol: "/cerez-politikasi" });
+export const metadata = sayfaMeta({ baslik: "Çerez Politikası", aciklama: "Değişim web sitesinde kullanılan çerezler ve tercihlerinizi nasıl değiştireceğiniz.", yol: "/cerez-politikasi" });
 
 export default function Cerez() {
   return (

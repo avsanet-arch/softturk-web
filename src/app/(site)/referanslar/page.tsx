@@ -7,7 +7,7 @@ export const revalidate = 300;
 
 export const metadata = sayfaMeta({
   baslik: "Referanslar | Yaptığımız Web Siteleri ve Projeler",
-  aciklama: "Softturk'un tasarladığı web siteleri, geliştirdiği yazılımlar ve yapım aşamasındaki yeni projeler.",
+  aciklama: "Değişim'in tasarladığı web siteleri, geliştirdiği yazılımlar ve yapım aşamasındaki yeni projeler.",
   yol: "/referanslar",
 });
 
