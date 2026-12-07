@@ -128,7 +128,7 @@ export function Sss({ liste = SSS }: { liste?: { s: string; c: string }[] }) {
   );
 }
 
-export function CagriBandi({ a, baslik, metin }: { a: Ayarlar; baslik?: string; metin?: string }) {
+export function CagriBandi({ a, baslik, metin, dugme }: { a: Ayarlar; baslik?: string; metin?: string; dugme?: { ad: string; yol: string } }) {
   const wa = whatsappLink(a.whatsapp);
   const tel = telefonLink(a.telefon);
   return (
@@ -140,7 +140,7 @@ export function CagriBandi({ a, baslik, metin }: { a: Ayarlar; baslik?: string; 
             <p>{metin ?? "Formu doldurun; sizi arayalım, odalarınızı birlikte tanımlayalım ve ücretsiz deneme hesabınızı açalım. Kredi kartı istemiyoruz."}</p>
           </div>
           <div className="cagri-dugmeler">
-            <Link href="/demo" className="btn btn-beyaz btn-buyuk">Ücretsiz deneyin <Ikon ad="ok" boyut={18} /></Link>
+            <Link href={dugme?.yol ?? "/demo"} className="btn btn-beyaz btn-buyuk">{dugme?.ad ?? "Ücretsiz deneyin"} <Ikon ad="ok" boyut={18} /></Link>
             {wa ? (
               <a href={wa} target="_blank" rel="noopener" className="btn btn-cizgi btn-buyuk"><WhatsappIkon boyut={20} /> WhatsApp</a>
             ) : tel ? (

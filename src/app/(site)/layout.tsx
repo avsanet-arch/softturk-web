@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/json-ld";
 import { Belirme } from "@/components/belirme";
 
 const MENU = [
-  { ad: "Özellikler", yol: "/ozellikler" },
+  { ad: "Otel programı", yol: "/otel-programi" },
   { ad: "Restoran & QR", yol: "/restoran-qr-menu" },
-  { ad: "Ek modüller", yol: "/ek-moduller" },
+  { ad: "Web tasarım", yol: "/web-tasarim" },
   { ad: "Fiyatlar", yol: "/fiyatlar" },
   { ad: "Videolar", yol: "/videolar" },
   { ad: "Yaptığımız işler", yol: "/referanslar" },
@@ -51,10 +51,11 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
         <div className="kap alt-izgara">
           <div>
             <Logo />
-            <p className="alt-yazi"><b>PORTİS</b>: Pansiyon Otel Rezervasyon Takip İşletme Sistemi. Otel, motel ve pansiyonlar için web tabanlı otel programı.</p>
+            <p className="alt-yazi">Otel, restoran ve işletmeler için yazılım, web tasarım ve dijital çözümler. <b>PORTİS</b>: Pansiyon Otel Rezervasyon Takip İşletme Sistemi.</p>
           </div>
           <div>
-            <h4>Ürün</h4>
+            <h4>Otel programı</h4>
+            <Link href="/otel-programi">Portisoft Otel Programı</Link>
             <Link href="/ozellikler">Özellikler</Link>
             <Link href="/restoran-qr-menu">Restoran ve QR menü</Link>
             <Link href="/ek-moduller">Ek modüller</Link>
@@ -70,10 +71,10 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
             <Link href="/cozumler/otel-rezervasyon-programi">Rezervasyon programı</Link>
           </div>
           <div>
-            <h4>Kurumsal</h4>
-            <Link href="/demo">Ücretsiz deneme</Link>
+            <h4>Kurumsal ve hizmetler</h4>
+            <Link href="/web-tasarim">Web tasarım ve SEO</Link>
             <Link href="/referanslar">Yaptığımız işler</Link>
-            <Link href="/web-tasarim">Web tasarım</Link>
+            <Link href="/demo">Ücretsiz deneme</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/iletisim">İletişim</Link>
             {a.programAdresi && <a href={a.programAdresi} rel="nofollow">Müşteri girişi</a>}
