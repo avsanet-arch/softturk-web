@@ -6,7 +6,7 @@ import { Ikon } from "./ikon";
 const SAYILAR = [
   { b: "50+", m: "ekran ve rapor" },
   { b: "15", m: "ücretli ek modül" },
-  { b: "200+", m: "geliştirme adımı (1 ayda)" },
+  { b: "Yılların", m: "otelcilik ve yazılım birikimi" },
   { b: "0,56 sn", m: "10 eş zamanlı kullanıcıda yanıt" },
 ];
 
@@ -18,11 +18,12 @@ const SORUNLAR = [
 ];
 
 const ZAMAN = [
-  { t: "1. hafta", b: "Kapsam ve çekirdek", m: "Otel sahibiyle ekran ekran ihtiyaç listesi çıkarıldı. Room Plan, rezervasyon, misafir ve oda tanımları yazıldı; program ilk haftanın sonunda canlıya alındı." },
-  { t: "2. hafta", b: "Kasa, raporlar, güvenlik", m: "Folyo, tahsilat, makbuz, gün sonu, kullanıcı yetkileri, kayıt kilidi, işlem geçmişi, iki aşamalı giriş, gece yedeği." },
-  { t: "3. hafta", b: "Resmî bildirimler", m: "Jandarma KBS web servisiyle otomatik kimlik bildirimi ve turizm veri bildirimi (aylık rapor)." },
-  { t: "4. hafta", b: "Restoran ve ek modüller", m: "QR menüden sipariş, POS, mutfak ekranı, depo ve stok; kanal e-postaları, kanal yöneticisi, rezervasyon motoru, WhatsApp / SMS, cari ve e-fatura." },
-  { t: "5. hafta", b: "Portisoft markası", m: "Program Portisoft adıyla ürünleşti: turuncu kimlik, kendi sunucusu, 18 sesli yardım videosu ve bu web sitesi." },
+  { t: "01", i: "bina", b: "Otelcilikte yılların saha deneyimi", m: "Resepsiyonda, kasada, sezonun en yoğun günlerinde yaşanan her sorun not edildi. Programın her ekranı bu birikimden, gerçek bir otelin günlük işinden çıktı." },
+  { t: "02", i: "kod", b: "Web ve yazılımda uzun yılların tecrübesi", m: "Yıllardır otellere, işletmelere web sitesi ve yazılım yapıyoruz. Bu tecrübe hızlı, güvenli ve telefondan rahat kullanılan bir programa dönüştü." },
+  { t: "03", i: "kasa", b: "Önbüro, kasa ve raporlar", m: "Room Plan, rezervasyon, folyo, tahsilat, makbuz, gün sonu, kullanıcı yetkileri, kayıt kilidi, işlem geçmişi, iki aşamalı giriş ve gece yedeği." },
+  { t: "04", i: "kalkan", b: "Resmî bildirimler", m: "Jandarma / Emniyet KBS web servisiyle otomatik kimlik bildirimi ve turizm veri bildirimi." },
+  { t: "05", i: "kasik", b: "Restoran ve ek modüller", m: "QR menüden sipariş, POS, mutfak ekranı, depo ve stok; kanal e-postaları, kanal yöneticisi, rezervasyon motoru, WhatsApp / SMS, cari ve e-fatura." },
+  { t: "06", i: "yildiz", b: "Portisoft markası", m: "Program Portisoft adıyla ürünleşti: turuncu kimlik, kendi sunucusu, sesli yardım videoları ve bu web sitesi." },
 ];
 
 const GALERI = [
@@ -75,18 +76,30 @@ export function PortisoftVaka() {
         </div>
       </section>
 
-      <section className="bolum">
-        <div className="kap">
-          <div className="ust-baslik">
+      <section className="bolum birikim">
+        <div className="kap birikim-kap">
+          <div className="birikim-sol belir">
             <span className="rozet">Nasıl yaptık?</span>
-            <h2>Beş haftada defterden tam bir otel programına</h2>
-            <p>Her hafta canlı kullanılan bir sürüm çıktı. Otel sahibi bir sabah istediğini çoğu zaman aynı akşam programda gördü.</p>
+            <h2>Yılların bilgi birikimi, tek bir programda</h2>
+            <p>Portisoft bir anda ortaya çıkmadı. Otelcilikte ve yazılımda uzun yıllar boyunca biriken tecrübe, her gün canlı kullanılan bir programa dönüştü.</p>
+            <blockquote className="birikim-soz">
+              “Otel sahibi bir sabah istediğini çoğu zaman aynı akşam programda gördü.”
+            </blockquote>
+            <ul className="tik-liste">
+              <li><Ikon ad="tik" /> Gerçek bir otelde, sezon içinde denendi</li>
+              <li><Ikon ad="tik" /> Her ekran otelcinin diliyle yazıldı</li>
+              <li><Ikon ad="tik" /> Bugün de her gün geliştiriliyor</li>
+            </ul>
           </div>
-          <ol className="vaka-zaman">
+          <ol className="birikim-izgara">
             {ZAMAN.map((x) => (
-              <li key={x.t} className="belir">
-                <span className="vaka-zaman-t">{x.t}</span>
-                <div><h3>{x.b}</h3><p>{x.m}</p></div>
+              <li key={x.t} className="birikim-kart belir">
+                <div className="birikim-ust">
+                  <span className="birikim-ikon"><Ikon ad={x.i} /></span>
+                  <span className="birikim-no">{x.t}</span>
+                </div>
+                <h3>{x.b}</h3>
+                <p>{x.m}</p>
               </li>
             ))}
           </ol>
