@@ -1,0 +1,28 @@
+# Bu daldaki video/ klasörünü "portisoft-videolar" sürümüne yükler.
+# Sunucu videoları oradan indirir: deploy/videolar.sh (main dalında).
+name: Portisoft videolari
+on:
+  push:
+    branches: [claude/videolar]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view portisoft-videolar >/dev/null 2>&1 || \
+            gh release create portisoft-videolar --title "Portisoft yardım videoları" --notes "Sitede gösterilen yardım videoları (720p). Sunucuya deploy/videolar.sh indirir." --latest=false --target "$GITHUB_SHA"
+          for f in video/*; do
+            for i in 1 2 3 4 5; do
+              gh release upload portisoft-videolar "$f" --clobber && break
+              [ "$i" = 5 ] && { echo "Yüklenemedi: $f"; exit 1; }
+              sleep $((i * 10))
+            done
+          done
+          gh release view portisoft-videolar --json assets --jq '.assets[] | .name + " " + (.size|tostring)'
