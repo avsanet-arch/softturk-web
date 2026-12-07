@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { slugYap } from "./slug";
+import { videoAdresi } from "./video";
 export { slugYap };
 import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_VIDEOLAR, ORNEK_YAZILAR } from "./varsayilan";
 
@@ -96,6 +97,8 @@ export type Video = {
   oneCikan: boolean; // ana sayfada göster
   yayinda: boolean;
   sira: number;
+  slug?: string; // sayfa adresi /videolar/<slug> (boşsa dosya adından)
+  metin?: string; // sayfa metni (boşsa hazır anlatım metni)
 };
 
 export type Yazi = {
@@ -218,6 +221,9 @@ export const referansSil = (id: string) => degistir("referanslar", (l) => { cons
 export async function videolar(tumu = false) {
   const l = await oku("videolar");
   return l.filter((v) => tumu || (v.yayinda && (v.youtube || v.mp4))).sort((a, b) => a.sira - b.sira);
+}
+export async function videoSayfa(adres: string) {
+  return (await videolar()).find((v) => videoAdresi(v) === adres) ?? null;
 }
 export async function videoId(id: string) {
   return (await oku("videolar")).find((v) => v.id === id) ?? null;

@@ -5,6 +5,7 @@ import { Olcum } from "@/components/olcum";
 import { ayarlariGetir } from "@/lib/veri";
 import { firmaJsonLd, siteJsonLd, telefonLink, whatsappLink } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
+import { Belirme } from "@/components/belirme";
 
 const MENU = [
   { ad: "Özellikler", yol: "/ozellikler" },
@@ -45,6 +46,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
         </div>
       </header>
       <main id="icerik">{children}</main>
+      <Belirme />
       <footer className="alt">
         <div className="kap alt-izgara">
           <div>

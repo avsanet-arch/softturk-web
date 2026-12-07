@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { cikisYap, girisEngelliMi, girisYap, yoneticiGerekli } from "@/lib/oturum";
+import { slugYap } from "@/lib/slug";
 import {
   ayarlariKaydet, referansKaydet, referansSil, videoKaydet, videoSil, resimKaydet, talepIsaretle, talepSil, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
 } from "@/lib/veri";
@@ -53,6 +54,8 @@ export async function videoKaydetEylemi(_: unknown, f: FormData) {
     oneCikan: f.get("oneCikan") === "on",
     yayinda: f.get("yayinda") === "on",
     sira: Number(m(f, "sira", 6)) || 0,
+    slug: m(f, "slug", 80) ? slugYap(m(f, "slug", 80)) : undefined,
+    metin: m(f, "metin", 20000) || undefined,
   });
   yenile();
   redirect("/yonetim/videolar?kaydedildi=1");

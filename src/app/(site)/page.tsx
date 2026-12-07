@@ -6,6 +6,7 @@ import { ISO_PARA, paraBirimi, sayiOku } from "@/lib/fiyat";
 import { Ikon } from "@/components/ikon";
 import { JsonLd } from "@/components/json-ld";
 import { Sekmeler } from "@/components/sekmeler";
+import { Baglantilar, Baslangic, BirGun, Karsilastirma, OzellikBandi } from "@/components/ana-bolumler";
 import { CagriBandi, Dalga, Kullananlar, Paketler, ReferansKart, Sss, VideoKart, YaziKart } from "@/components/bolumler";
 
 export const revalidate = 300;
@@ -104,6 +105,8 @@ export default async function AnaSayfa() {
         </div>
       </section>
 
+      <OzellikBandi />
+
       <section className="bolum bolum-beyaz" id="ekranlar">
         <div className="kap">
           <div className="ust-baslik">
@@ -117,6 +120,8 @@ export default async function AnaSayfa() {
           </p>
         </div>
       </section>
+
+      <BirGun />
 
       <section className="bolum bolum-koyu bolum-telefon">
         <div className="kap telefon-izgara">
@@ -185,6 +190,8 @@ export default async function AnaSayfa() {
         </div>
       </section>
 
+      <Baglantilar />
+
       {oneVideo.length > 0 && (
         <section className="bolum">
           <div className="kap">
@@ -200,6 +207,8 @@ export default async function AnaSayfa() {
           </div>
         </section>
       )}
+
+      <Karsilastirma />
 
       <section className="bolum bolum-koyu">
         <div className="kap">
@@ -248,7 +257,9 @@ export default async function AnaSayfa() {
         </section>
       )}
 
-      <section className="bolum bolum-beyaz" id="paketler">
+      <Baslangic />
+
+      <section className="bolum" id="paketler">
         <div className="kap">
           <div className="ust-baslik">
             <span className="rozet">{a.kampanyaAcik ? a.kampanyaBaslik : "Paketler"}</span>
@@ -260,7 +271,7 @@ export default async function AnaSayfa() {
         </div>
       </section>
 
-      <section className="bolum" id="sss">
+      <section className="bolum bolum-beyaz" id="sss">
         <div className="kap">
           <div className="ust-baslik">
             <span className="rozet">Sık sorulan sorular</span>
@@ -271,7 +282,7 @@ export default async function AnaSayfa() {
       </section>
 
       {son.length > 0 && (
-        <section className="bolum bolum-beyaz">
+        <section className="bolum">
           <div className="kap">
             <div className="ust-baslik">
               <span className="rozet">Blog</span>
