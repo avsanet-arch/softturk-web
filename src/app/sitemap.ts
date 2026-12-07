@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [r, y, vid] = await Promise.all([referanslar(), yazilar(), videolar()]);
   const sabit: [string, number][] = [
-    ["/", 1], ["/ozellikler", 0.9], ["/fiyatlar", 0.9], ["/restoran-qr-menu", 0.8], ["/ek-moduller", 0.8], ["/videolar", 0.7], ["/web-tasarim", 0.7], ["/referanslar", 0.7], ["/demo", 0.8], ["/blog", 0.6], ["/iletisim", 0.6], ["/kvkk", 0.2], ["/cerez-politikasi", 0.2],
+    ["/", 1], ["/otel-programi", 1], ["/ozellikler", 0.9], ["/fiyatlar", 0.9], ["/restoran-qr-menu", 0.8], ["/ek-moduller", 0.8], ["/videolar", 0.7], ["/web-tasarim", 0.7], ["/referanslar", 0.7], ["/demo", 0.8], ["/blog", 0.6], ["/iletisim", 0.6], ["/kvkk", 0.2], ["/cerez-politikasi", 0.2],
   ];
   return [
     ...sabit.map(([yol, priority]) => ({ url: tam(yol), priority })),

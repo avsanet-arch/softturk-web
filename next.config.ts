@@ -46,7 +46,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/admin", destination: "/yonetim", permanent: false },
-      { source: "/otel-programi", destination: "/ozellikler", permanent: true },
       { source: "/deneme", destination: "/demo", permanent: true },
     ];
   },

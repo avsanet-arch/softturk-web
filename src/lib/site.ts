@@ -48,7 +48,7 @@ export function firmaJsonLd(a: Ayarlar) {
     name: a.firmaAdi,
     url: SITE_URL,
     logo: tam("/logo.png"),
-    description: "Portisoft (PORTİS: Pansiyon Otel Rezervasyon Takip İşletme Sistemi): otel, motel ve pansiyonlar için web tabanlı otel programı.",
+    description: "Portisoft: otel, restoran ve işletmeler için yazılım, web tasarım, SEO ve Google Ads çözümleri. Ürünü Portisoft Otel Programı (PORTİS: Pansiyon Otel Rezervasyon Takip İşletme Sistemi).",
     ...(a.eposta ? { email: a.eposta } : {}),
     ...(a.telefon ? { telephone: a.telefon } : {}),
     ...(a.adres || a.il
