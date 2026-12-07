@@ -16,6 +16,7 @@ export const VARSAYILAN_AYARLAR: Ayarlar = {
   facebook: "",
   linkedin: "",
   gaOlcumKimligi: "",
+  gtmKimligi: "",
   adsKimligi: "",
   adsFormEtiketi: "",
   adsTelefonEtiketi: "",

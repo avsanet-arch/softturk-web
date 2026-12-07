@@ -35,6 +35,7 @@ export default async function Ayarlar() {
         <fieldset>
           <legend>Google (SEO ve reklam)</legend>
           {A("searchConsoleKodu", "Search Console doğrulama kodu", "HTML etiketi yöntemindeki content değeri ya da etiketin tamamı")}
+          {A("gtmKimligi", "Google etiketi / Tag Manager kimliği", "Google'ın verdiği koddaki GTM-… değeri", "GTM-XXXXXXX")}
           <div className="satir">{A("gaOlcumKimligi", "Google Analytics 4 ölçüm kimliği", "", "G-XXXXXXXXXX")}{A("adsKimligi", "Google Ads kimliği", "", "AW-123456789")}</div>
           <div className="satir">
             {A("adsFormEtiketi", "Ads dönüşüm etiketi: form gönderme", "send_to'daki / işaretinden sonraki kısım")}

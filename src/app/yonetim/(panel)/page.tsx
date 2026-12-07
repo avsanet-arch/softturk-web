@@ -11,7 +11,7 @@ export default async function Ozet() {
     !a.telefon && "telefon",
     !a.whatsapp && "WhatsApp",
     !a.eposta && "e-posta",
-    !a.gaOlcumKimligi && "Google Analytics",
+    !a.gaOlcumKimligi && !a.gtmKimligi && "Google Analytics",
     !a.adsKimligi && "Google Ads",
     !a.searchConsoleKodu && "Search Console",
   ].filter(Boolean);
