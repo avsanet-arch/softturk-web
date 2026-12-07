@@ -1,5 +1,4 @@
 "use client";
-import Script from "next/script";
 import { useEffect, useState } from "react";
 
 /*
@@ -75,9 +74,10 @@ ${a.ads ? `gtag('config',${JSON.stringify(a.ads)});` : ""}`;
 
   return (
     <>
-      <Script id="gtag-kurulum" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: kurulum }} />
-      {a.gtm && <Script src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(a.gtm)}`} strategy="afterInteractive" />}
-      {ilk && <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ilk)}`} strategy="afterInteractive" />}
+      {/* Düz <script> etiketleri: sayfa kaynağında görünür (Google etiket testi bunları arar) */}
+      <script id="gtag-kurulum" dangerouslySetInnerHTML={{ __html: kurulum }} />
+      {a.gtm && <script async src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(a.gtm)}`} />}
+      {ilk && <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ilk)}`} />}
       {bant && (
         <div className="cerez" role="dialog" aria-label="Çerez tercihi">
           <p>
