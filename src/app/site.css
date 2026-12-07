@@ -648,3 +648,11 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .baslangic p { color: var(--soluk); font-size: .95rem; margin: 0; }
 @media (max-width: 980px) { .baslangic { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .baslangic { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .karsi { min-width: 0; }
+  .karsi th, .karsi td { padding: 10px 6px; font-size: .82rem; }
+  .karsi thead th { font-size: .78rem; }
+  .karsi tbody th { padding-left: 12px; }
+  .isaret { padding: 4px 7px; }
+  .isaret-yazi { display: none; }
+}

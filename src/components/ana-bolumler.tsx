@@ -99,7 +99,7 @@ export function Karsilastirma() {
                   <th scope="row">{ad}</th>
                   {d.map((x, i) => (
                     <td key={i} className={i === 2 ? "biz" : ""}>
-                      <span className={`isaret ${ISARET[x].c}`}>{ISARET[x].c === "evet" ? <Ikon ad="tik" boyut={14} /> : ISARET[x].c === "hayir" ? "✕" : "~"} {ISARET[x].t}</span>
+                      <span className={`isaret ${ISARET[x].c}`}>{ISARET[x].c === "evet" ? <Ikon ad="tik" boyut={14} /> : ISARET[x].c === "hayir" ? "✕" : "~"} <span className="isaret-yazi">{ISARET[x].t}</span></span>
                     </td>
                   ))}
                 </tr>
