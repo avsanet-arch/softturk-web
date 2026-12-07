@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Metin, duzMetin } from "@/components/metin";
 import { CagriBandi, ReferansKart, SayfaUst } from "@/components/bolumler";
 import { Ikon } from "@/components/ikon";
+import { PortisoftVaka } from "@/components/portisoft-vaka";
 
 export const revalidate = 300;
 export const generateStaticParams = async () => (await referanslar()).map((r) => ({ slug: r.slug }));
@@ -54,6 +55,7 @@ export default async function ReferansDetay({ params }: { params: Promise<{ slug
           )}
         </article>
       </section>
+      {r.slug === "portisoft-otel-programi" && <PortisoftVaka />}
       {digerleri.length > 0 && (
         <section className="bolum">
           <div className="kap">
