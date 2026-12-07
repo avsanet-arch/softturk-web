@@ -34,6 +34,10 @@ const SUREC = [
   { b: "Yanınızdayız", m: "Yayına alıyor, eğitiyor; güncelleme ve destekle büyütüyoruz." },
 ];
 
+function alanAdi(url: string) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+}
+
 const TEKNOLOJI = ["Next.js", "React", "TypeScript", "Node.js", "MySQL / MariaDB", "Ubuntu sunucu", "Nginx", "Google Ads", "Google Analytics", "Search Console", "WhatsApp Business", "PWA (telefon uygulaması)"];
 
 export default async function AnaSayfa() {
@@ -92,10 +96,13 @@ export default async function AnaSayfa() {
       </section>
 
       {webIsler.length > 0 && (
-        <section className="k-serit" aria-label="Çalıştığımız işletmeler">
+        <section className="k-serit" aria-label="Referanslarımız">
           <div className="k-serit-ic">
             {[...webIsler, ...webIsler].map((r, i) => (
-              <span key={i}>{r.baslik}</span>
+              <Link key={i} href={`/referanslar/${r.slug}`} tabIndex={i >= webIsler.length ? -1 : undefined} aria-hidden={i >= webIsler.length ? true : undefined}>
+                <b>{alanAdi(r.url) || r.baslik}</b>
+                <small>{r.sektor}</small>
+              </Link>
             ))}
           </div>
         </section>
@@ -206,6 +213,34 @@ export default async function AnaSayfa() {
                     <span>{r.sektor || r.etiketler?.slice(0, 2).join(" · ")}</span>
                   </div>
                 </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {webIsler.length > 0 && (
+        <section className="bolum" id="referans-listesi">
+          <div className="kap">
+            <div className="ust-baslik">
+              <span className="rozet">Referans listesi</span>
+              <h2>Tasarladığımız ve yönettiğimiz siteler</h2>
+              <p>Otel ve pansiyon sitelerinden şehir rehberlerine, transfer rezervasyonundan sektörel portallara kadar yayında olan projelerimiz.</p>
+            </div>
+            <div className="k-ref-liste">
+              {webIsler.map((r) => (
+                <div key={r.id} className="k-ref belir">
+                  <span className="k-ref-harf" aria-hidden="true">{(alanAdi(r.url) || r.baslik).charAt(0).toUpperCase()}</span>
+                  <div className="k-ref-yazi">
+                    <Link href={`/referanslar/${r.slug}`}><b>{r.baslik}</b></Link>
+                    <small>{r.sektor}{r.musteri ? ` · ${r.musteri}` : ""}</small>
+                    <p>{r.ozet}</p>
+                    <span className="k-ref-baglanti">
+                      <Link href={`/referanslar/${r.slug}`}>Proje ayrıntısı</Link>
+                      {r.url && <a href={r.url} target="_blank" rel="noopener">{alanAdi(r.url)} ↗</a>}
+                    </span>
+                  </div>
+                </div>
               ))}
             </div>
           </div>

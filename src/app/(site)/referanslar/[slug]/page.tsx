@@ -40,11 +40,11 @@ export default async function ReferansDetay({ params }: { params: Promise<{ slug
       <section className="bolum bolum-beyaz" style={{ paddingTop: 0 }}>
         <article className="kap makale">
           {r.resim && <img className="kapak" src={r.resim} alt={`${r.baslik} ekran görüntüsü`} width={1400} height={875} />}
-          <div className="makale-bilgi" style={{ display: "flex", gap: 18, flexWrap: "wrap", marginTop: r.resim ? 0 : 36 }}>
-            {r.musteri && <span><b>Müşteri:</b> {r.musteri}</span>}
-            {r.sektor && <span><b>Sektör:</b> {r.sektor}</span>}
-            {r.yil && <span><b>Yıl:</b> {r.yil}</span>}
-            {r.durum === "devam" && <span className="durum-devam">Yapım aşamasında</span>}
+          <div className="ref-kunye">
+            {r.sektor && <div><small>Sektör</small><b>{r.sektor}</b></div>}
+            {r.musteri && <div><small>Bölge</small><b>{r.musteri}</b></div>}
+            {r.url && <div><small>Adres</small><a href={r.url} target="_blank" rel="noopener">{r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a></div>}
+            <div><small>Durum</small><b>{r.durum === "devam" ? "Yapım aşamasında" : "Yayında"}{r.yil ? ` · ${r.yil}` : ""}</b></div>
           </div>
           <Metin metin={r.aciklama} />
           {r.etiketler.length > 0 && <div className="etiketler">{r.etiketler.map((e) => <span key={e}>{e}</span>)}</div>}
@@ -55,7 +55,32 @@ export default async function ReferansDetay({ params }: { params: Promise<{ slug
           )}
         </article>
       </section>
-      {r.slug === "portisoft-otel-programi" && <PortisoftVaka />}
+      {r.slug === "portisoft-otel-programi" ? <PortisoftVaka /> : (
+        <section className="bolum">
+          <div className="kap">
+            <div className="ust-baslik">
+              <span className="rozet">Her projede</span>
+              <h2>{r.baslik} ve diğer sitelerimizde standart olanlar</h2>
+              <p>Yaptığımız her web sitesini aynı özenle, aynı kalite ölçütleriyle hazırlıyoruz.</p>
+            </div>
+            <div className="ref-standart">
+              {[
+                { i: "telefon", b: "Telefona uyumlu", m: "Ziyaretçilerin çoğu telefondan gelir; tasarıma telefondan başlarız." },
+                { i: "arama", b: "Arama motoruna uygun", m: "Doğru başlıklar, yapısal veri, site haritası ve Search Console kurulumu." },
+                { i: "hiz", b: "Hızlı açılış", m: "Sıkıştırılmış görseller ve hafif sayfalarla saniyeler içinde açılır." },
+                { i: "kilit", b: "SSL ve güvenlik", m: "Şifreli bağlantı, güvenlik başlıkları ve spam korumalı formlar." },
+                { i: "mesaj", b: "Doğrudan iletişim", m: "Telefon, WhatsApp ve form ile ziyaretçi tek dokunuşla ulaşır." },
+                { i: "grafik", b: "Ölçülebilir sonuç", m: "Analytics ve Google Ads dönüşüm takibiyle ziyaret ve talepler ölçülür." },
+              ].map((x) => (
+                <div key={x.b}>
+                  <span className="ikon-kutu"><Ikon ad={x.i} boyut={20} /></span>
+                  <div><h3>{x.b}</h3><p>{x.m}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {digerleri.length > 0 && (
         <section className="bolum">
           <div className="kap">
