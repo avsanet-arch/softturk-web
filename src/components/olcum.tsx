@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
  *   - Form gönderildi  → generate_lead + Ads "form" etiketi
  *   - Telefon / WhatsApp bağlantısına tıklandı → contact + Ads "telefon" etiketi
  */
-export type OlcumAyar = { ga: string; ads: string; adsForm: string; adsTel: string };
+export type OlcumAyar = { gtm?: string; ga: string; ads: string; adsForm: string; adsTel: string };
 
 type Gtag = (...a: unknown[]) => void;
 const g = (): Gtag | undefined => (typeof window !== "undefined" ? (window as unknown as { gtag?: Gtag }).gtag : undefined);
@@ -41,7 +41,7 @@ function izinUygula(v: "evet" | "hayir") {
 
 export function Olcum({ a }: { a: OlcumAyar }) {
   ayar = a;
-  const etkin = !!(a.ga || a.ads);
+  const etkin = !!(a.gtm || a.ga || a.ads);
   const [bant, setBant] = useState(false);
 
   useEffect(() => {
@@ -76,7 +76,8 @@ ${a.ads ? `gtag('config',${JSON.stringify(a.ads)});` : ""}`;
   return (
     <>
       <Script id="gtag-kurulum" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: kurulum }} />
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ilk)}`} strategy="afterInteractive" />
+      {a.gtm && <Script src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(a.gtm)}`} strategy="afterInteractive" />}
+      {ilk && <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ilk)}`} strategy="afterInteractive" />}
       {bant && (
         <div className="cerez" role="dialog" aria-label="Çerez tercihi">
           <p>

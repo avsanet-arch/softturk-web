@@ -173,6 +173,8 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
   const bitis = m(f, "kampanyaBitis", 10);
   const ga = m(f, "gaOlcumKimligi", 30), ads = m(f, "adsKimligi", 30);
   if (ga && !/^G-[A-Z0-9]+$/.test(ga)) return { hata: "Analytics ölçüm kimliği G- ile başlamalı (ör. G-ABC123XYZ)." };
+  const gtm = m(f, "gtmKimligi", 30).toUpperCase().replace(/.*(GTM-[A-Z0-9]+).*/, "$1");
+  if (gtm && !/^GTM-[A-Z0-9]+$/.test(gtm)) return { hata: "Google etiketi kimliği GTM- ile başlamalı (ör. GTM-K7N3ZZGQ)." };
   if (ads && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
   const sc = m(f, "searchConsoleKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
   await ayarlariKaydet({
@@ -189,6 +191,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
     facebook: m(f, "facebook", 200),
     linkedin: m(f, "linkedin", 200),
     gaOlcumKimligi: ga,
+    gtmKimligi: gtm,
     adsKimligi: ads,
     adsFormEtiketi: m(f, "adsFormEtiketi", 60),
     adsTelefonEtiketi: m(f, "adsTelefonEtiketi", 60),

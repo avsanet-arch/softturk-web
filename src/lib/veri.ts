@@ -46,6 +46,7 @@ export type Ayarlar = {
   linkedin: string;
   // Google
   gaOlcumKimligi: string; // G-XXXXXXX
+  gtmKimligi: string; // GTM-XXXXXXX (Google etiketi / Tag Manager)
   adsKimligi: string; // AW-XXXXXXX
   adsFormEtiketi: string; // dönüşüm etiketi (form gönderme)
   adsTelefonEtiketi: string; // dönüşüm etiketi (telefon / WhatsApp tıklaması)

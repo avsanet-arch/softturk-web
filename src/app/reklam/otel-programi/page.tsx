@@ -76,7 +76,7 @@ export default async function ReklamSayfasi() {
         </div>
       </footer>
       {wa && <a className="wa-dugme" href={wa} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsappIkon boyut={30} /></a>}
-      <Olcum a={{ ga: a.gaOlcumKimligi, ads: a.adsKimligi, adsForm: a.adsFormEtiketi, adsTel: a.adsTelefonEtiketi }} />
+      <Olcum a={{ gtm: a.gtmKimligi, ga: a.gaOlcumKimligi, ads: a.adsKimligi, adsForm: a.adsFormEtiketi, adsTel: a.adsTelefonEtiketi }} />
     </>
   );
 }
