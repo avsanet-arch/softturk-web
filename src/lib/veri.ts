@@ -4,7 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { slugYap } from "./slug";
 export { slugYap };
-import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_YAZILAR } from "./varsayilan";
+import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_VIDEOLAR, ORNEK_YAZILAR } from "./varsayilan";
 
 /*
  * Site içeriği küçük JSON dosyalarında tutulur (veritabanı kurmaya gerek yok).
@@ -64,6 +64,7 @@ export type Ayarlar = {
   bildirimEpostasi: string; // yeni talep gelince haber verilecek adres
 };
 
+/** Yardım / tanıtım videosu. YouTube bağlantısı ya da doğrudan MP4 adresi (ör. /dosya/x.mp4) */
 export type Referans = {
   id: string;
   slug: string;
@@ -83,6 +84,20 @@ export type Referans = {
   olusturma: string;
 };
 
+export type Video = {
+  id: string;
+  baslik: string;
+  aciklama: string;
+  bolum: string; // Başlangıç, Günlük işler, Kasa ve raporlar, Restoran, Ek modüller…
+  youtube: string; // https://youtu.be/… veya https://www.youtube.com/watch?v=…
+  mp4: string; // YouTube yoksa doğrudan video dosyası
+  sure: string; // "3:40"
+  resim: string; // kapak (boşsa YouTube kapağı)
+  oneCikan: boolean; // ana sayfada göster
+  yayinda: boolean;
+  sira: number;
+};
+
 export type Yazi = {
   id: string;
   slug: string;
@@ -98,7 +113,7 @@ export type Yazi = {
 
 export type Talep = {
   id: string;
-  tur: "demo" | "iletisim" | "web" | "reklam";
+  tur: "demo" | "iletisim" | "deneme" | "reklam" | "web";
   ad: string;
   telefon: string;
   eposta: string;
@@ -114,6 +129,7 @@ export type Talep = {
 type Dosyalar = {
   ayarlar: Ayarlar;
   referanslar: Referans[];
+  videolar: Video[];
   yazilar: Yazi[];
   talepler: Talep[];
 };
@@ -121,6 +137,7 @@ type Dosyalar = {
 const varsayilan: { [K in keyof Dosyalar]: () => Dosyalar[K] } = {
   ayarlar: () => structuredClone(VARSAYILAN_AYARLAR),
   referanslar: () => structuredClone(ORNEK_REFERANSLAR),
+  videolar: () => structuredClone(ORNEK_VIDEOLAR),
   yazilar: () => structuredClone(ORNEK_YAZILAR),
   talepler: () => [],
 };
@@ -196,6 +213,25 @@ export function referansKaydet(r: Omit<Referans, "id" | "olusturma" | "slug"> & 
   });
 }
 export const referansSil = (id: string) => degistir("referanslar", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
+
+// ---- Videolar
+export async function videolar(tumu = false) {
+  const l = await oku("videolar");
+  return l.filter((v) => tumu || (v.yayinda && (v.youtube || v.mp4))).sort((a, b) => a.sira - b.sira);
+}
+export async function videoId(id: string) {
+  return (await oku("videolar")).find((v) => v.id === id) ?? null;
+}
+export function videoKaydet(v: Omit<Video, "id"> & { id?: string }) {
+  return degistir("videolar", (l) => {
+    const id = v.id || yeniId();
+    const kayit: Video = { ...v, id } as Video;
+    const i = l.findIndex((x) => x.id === id);
+    if (i >= 0) l[i] = kayit; else l.push(kayit);
+    return kayit;
+  });
+}
+export const videoSil = (id: string) => degistir("videolar", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
 
 // ---- Yazılar
 export async function yazilar(tumu = false) {

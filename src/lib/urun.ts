@@ -9,7 +9,7 @@ export const ANA_OZELLIKLER: Ozellik[] = [
     metin: "Rezervasyonlar renkli şeritler hâlinde odaların üzerinde durur. Bir bakışta kim nerede kalıyor, hangi oda boş, kimin bakiyesi var görürsünüz.",
     maddeler: ["Sürükle bırak ile oda değiştirme ve tarih uzatma", "Ödeme durumuna göre renkler, siz belirlersiniz", "Günlük doluluk ve fiyat satırı", "İki tıkla yeni rezervasyon"],
     resim: "/ekran/room-plan.webp",
-    alt: "Değişim oda planı ekranı: odalar ve rezervasyon şeritleri",
+    alt: "Portisoft oda planı ekranı: odalar ve rezervasyon şeritleri",
   },
   {
     ikon: "kalkan",
@@ -45,6 +45,15 @@ export const ANA_OZELLIKLER: Ozellik[] = [
     tel: true,
   },
   {
+    ikon: "hedef",
+    baslik: "İşletme özeti: patron ekranı cebinizde",
+    metin: "Otelden uzakta olsanız da bugünün cirosunu, kasadaki nakdi, doluluğu ve restoran satışını tek ekranda görün. İsterseniz her akşam özet bildirimi telefonunuza gelsin.",
+    maddeler: ["Şu an otelde kaç misafir var, kaç oda boş", "Nakit, kart ve havale ayrı ayrı", "Aylık ve yıllık grafikler", "Günlük özet bildirimi"],
+    resim: "/ekran/isletme-ozeti.webp",
+    alt: "Telefonda işletme özeti ekranı: ciro, kasa ve doluluk",
+    tel: true,
+  },
+  {
     ikon: "grafik",
     baslik: "Raporlar: doluluk, gelir, oda ve kullanıcı performansı",
     metin: "Ön büro ve kasa raporlarının hepsi hazır. Geçen yılla karşılaştırın, hangi odanın ne kazandırdığını görün, hepsini yazdırın.",
@@ -70,13 +79,57 @@ export const DIGER_OZELLIKLER = [
 ];
 
 export const SSS = [
-  { s: "Programı kurmak için bilgisayara bir şey yüklemem gerekiyor mu?", c: "Hayır. Değişim Otel Programı web tabanlıdır; internet tarayıcısından girersiniz. İsterseniz telefonunuza ve bilgisayarınıza uygulama gibi kurabilirsiniz." },
+  { s: "Programı kurmak için bilgisayara bir şey yüklemem gerekiyor mu?", c: "Hayır. Portisoft web tabanlıdır; internet tarayıcısından girersiniz. İsterseniz telefonunuza ve bilgisayarınıza uygulama gibi kurabilirsiniz." },
   { s: "KBS bildirimi gerçekten otomatik mi?", c: "Evet. Tesisinizin KBS bilgilerini bir kez tanımlarsınız; misafir girişi ve çıkışı yapıldıkça bildirimler program tarafından gönderilir. Gönderilemeyen bir bildirim olursa ekranda uyarı görürsünüz." },
   { s: "Kaç kullanıcı aynı anda çalışabilir?", c: "Paketlerde kullanıcı sınırı yoktur. Resepsiyon, sahip ve kat görevlisi aynı anda farklı cihazlardan çalışabilir. Aynı kaydı iki kişinin aynı anda bozmaması için kayıt kilidi vardır." },
   { s: "Eski programımdaki rezervasyonları aktarabilir miyim?", c: "Evet. Gelecek tarihli rezervasyonlarınızı CSV / Excel dosyasıyla toplu olarak aktarabilirsiniz; aktarım sırasında size yardımcı oluyoruz." },
   { s: "İnternet kesilirse ne olur?", c: "Veriler güvenli sunucularda tutulduğu için cihazınıza bir şey olsa da kaybolmaz. İnternet kesildiğinde telefonunuzun mobil verisiyle çalışmaya devam edebilirsiniz." },
   { s: "Verilerim güvende mi?", c: "Bağlantılar şifrelidir, veriler düzenli olarak yedeklenir. Hatalı girişlerde hesap kilitlenir, isteğe bağlı iki aşamalı doğrulama ve tüm işlemlerin kaydı tutulur." },
   { s: "Denemek için ücret ödemem gerekir mi?", c: "Hayır. Demo talebi bırakın, sizi arayıp programı kendi odalarınızla birlikte gösterelim ve deneme hesabı açalım." },
+];
+
+export const RESTORAN_OZELLIKLER: Ozellik[] = [
+  {
+    ikon: "qr",
+    baslik: "QR menüden sipariş: masadan da odadan da",
+    metin: "Misafir masadaki ya da odadaki karekodu okutur, menünüzü fotoğraflı ve kategorili görür, siparişini telefonundan verir. Sipariş ekranınıza sesli uyarıyla düşer.",
+    maddeler: ["Masa ve oda için ayrı karekod kartları", "Matbaaya hazır baskı dosyası", "Konaklayan misafir için oda numarası doğrulaması", "Tükenen ürün menüde kendiliğinden kapanır"],
+    resim: "/ekran/qr-menu.webp",
+    alt: "Telefonda QR menü",
+    tel: true,
+  },
+  {
+    ikon: "kasa",
+    baslik: "Adisyon ve POS: hesabı odaya yazın",
+    metin: "Masaları tek ekranda görün, adisyonu açın, kalemleri ekleyin. Konaklayan misafirin hesabını tek dokunuşla odasına aktarın; çıkışta hepsi tek hesapta ödenir.",
+    maddeler: ["Hesap bölme ve karma ödeme", "Odaya aktarma, ikram ve indirim", "Restoran gün sonu ve raporu", "Masa rezervasyonu ve doluluk çizelgesi"],
+    resim: "/ekran/pos.webp",
+    alt: "Restoran adisyon ekranı",
+  },
+  {
+    ikon: "zil",
+    baslik: "Mutfak ekranı: aşçının telefonunda",
+    metin: "Siparişler mutfaktaki telefona ya da tablete sesli uyarıyla gelir. Aşçı hazırlanıyor, hazır diye işaretler; bekleyen siparişin süresi görünür.",
+    maddeler: ["Sesli ve titreşimli uyarı", "Ekran kapalıyken bildirim", "Tükendi / yeniden satışta işaretleme", "İşletme sahibine anında haber"],
+    resim: "/ekran/mutfak.webp",
+    alt: "Telefonda mutfak sipariş ekranı",
+    tel: true,
+  },
+  {
+    ikon: "kutu",
+    baslik: "Depo ve stok: biten ürün sürpriz olmasın",
+    metin: "Her satış reçetesine göre depodan düşer. Azalan ürün sarı, biten ürün kırmızı uyarı verir; tek tıkla tedarikçi bazında sipariş listesi çıkar.",
+    maddeler: ["Satışta otomatik stok düşümü", "İki kademeli kritik stok uyarısı", "Sipariş listesi ve stok sayımı", "Gelen e-faturadan stok girişi (ek modül)"],
+    resim: "/ekran/depo.webp",
+    alt: "Depo ve stok ekranı",
+  },
+];
+
+export const RESTORAN_SSS = [
+  { s: "Restoran modülünü otel programı olmadan kullanabilir miyim?", c: "Restoran modülü Portisoft'un içinde çalışır; otel programıyla birlikte en çok faydayı sağlar çünkü hesaplar doğrudan odaya yazılır. Yalnız restoran işletmeleri için bizimle görüşün." },
+  { s: "QR menü için misafirin uygulama indirmesi gerekir mi?", c: "Hayır. Misafir telefonunun kamerasıyla karekodu okutur, menü tarayıcıda açılır." },
+  { s: "Menümü tek tek mi gireceğim?", c: "Hayır. Menünüzü yapıştırarak toplu yükleyebilir, hazır örnek menüden başlayabilir ya da web sitenizdeki menüyle eşitleyebilirsiniz." },
+  { s: "Yazar kasa (ÖKC) bağlantısı var mı?", c: "Şu an adisyon ve raporlar program içindedir; yazar kasa entegrasyonu için ihtiyacınızı bize yazın." },
 ];
 
 export type Cozum = { slug: string; baslik: string; h1: string; aciklama: string; giris: string; maddeler: { b: string; m: string }[]; resim: string };
@@ -102,7 +155,7 @@ export const COZUMLER: Cozum[] = [
     baslik: "Butik Otel Programı",
     h1: "Butik oteller için modern otel yönetim programı",
     aciklama: "Butik oteller için oda planı, rezervasyon, fiyat ve müsaitlik, kasa, restoran, QR menü ve raporlar tek programda. Web tabanlı, telefondan kullanılabilir.",
-    giris: "Butik otelde misafir deneyimi her şeydir. Değişim; rezervasyondan restorana, kat hizmetlerinden gün sonuna kadar işleri tek yerde toplar, size misafirle ilgilenecek zaman bırakır.",
+    giris: "Butik otelde misafir deneyimi her şeydir. Portisoft; rezervasyondan restorana, kat hizmetlerinden gün sonuna kadar işleri tek yerde toplar, size misafirle ilgilenecek zaman bırakır.",
     maddeler: [
       { b: "Fiyat ve müsaitlik", m: "Sezon fiyatlarını toplu güncelleyin; kısıtlama ve özel günler tanımlayın." },
       { b: "Restoran ve QR menü", m: "Misafir siparişi QR menüden verir, adisyon odasının hesabına yazılır." },
@@ -112,11 +165,25 @@ export const COZUMLER: Cozum[] = [
     resim: "/ekran/pos.webp",
   },
   {
+    slug: "motel-programi",
+    baslik: "Motel Programı",
+    h1: "Moteller için hızlı ve kolay motel programı",
+    aciklama: "Moteller için web tabanlı motel programı: gün içinde hızlı giriş-çıkış, kapıdan gelen misafir (walk-in), otomatik KBS, kasa ve gün sonu. Telefondan da kullanılır.",
+    giris: "Motelde misafir çoğu zaman haber vermeden kapıdan gelir. Boş odayı hemen görmek, girişi bir dakikada yapmak ve kimlik bildirimini unutmamak gerekir. Portisoft bir motelin içinde, tam da bu tempo için geliştirildi.",
+    maddeler: [
+      { b: "Kapıdan gelen misafir", m: "Boş odayı oda planında görün, girişi tek ekranda tamamlayın." },
+      { b: "Kimlik okuma", m: "Kimliğin fotoğrafını çekin, bilgiler forma dolsun, KBS kendiliğinden gitsin." },
+      { b: "Kasa ve gün sonu", m: "Vardiya değişiminde kasa teslim fişini yazdırın, kim ne kadar aldı görün." },
+      { b: "Kat hizmetleri", m: "Temizlenen oda telefondan işaretlenir, resepsiyon hemen satar." },
+    ],
+    resim: "/ekran/room-plan.webp",
+  },
+  {
     slug: "kbs-bildirim-programi",
     baslik: "KBS Bildirim Programı",
     h1: "Otomatik KBS bildirimi yapan otel programı",
     aciklama: "Kimlik Bildirim Sistemi (KBS) bildirimini otomatik yapan otel ve pansiyon programı. Misafir girişi ve çıkışı yapıldıkça bildirim kendiliğinden gönderilir.",
-    giris: "Konaklama tesisleri misafirlerinin kimlik bilgilerini KBS üzerinden bildirmek zorundadır. Bunu her gün elle yapmak hem zaman alır hem de unutulma riski taşır. Değişim bu işi sizin yerinize yapar.",
+    giris: "Konaklama tesisleri misafirlerinin kimlik bilgilerini KBS üzerinden bildirmek zorundadır. Bunu her gün elle yapmak hem zaman alır hem de unutulma riski taşır. Portisoft bu işi sizin yerinize yapar.",
     maddeler: [
       { b: "Girişte otomatik bildirim", m: "Misafir girişini kaydettiğiniz anda bildirim hazırlanır ve gönderilir." },
       { b: "Çıkışta otomatik kapanış", m: "Çıkış yapan misafirin bildirimi de program tarafından işlenir." },
@@ -130,7 +197,7 @@ export const COZUMLER: Cozum[] = [
     baslik: "Otel Rezervasyon Programı",
     h1: "Otel rezervasyon programı: oda planı, opsiyon, kapora ve hatırlatmalar",
     aciklama: "Otel ve pansiyonlar için rezervasyon programı. Sürükle bırak oda planı, opsiyon ve kapora takibi, boş oda bulma, oda değişimli konaklama önerisi.",
-    giris: "Telefonla gelen rezervasyonu saniyeler içinde girmek, uygun odayı hemen bulmak ve kaporası gelmeyeni kaçırmamak... Değişim'in rezervasyon ekranları bunun için tasarlandı.",
+    giris: "Telefonla gelen rezervasyonu saniyeler içinde girmek, uygun odayı hemen bulmak ve kaporası gelmeyeni kaçırmamak... Portisoft'un rezervasyon ekranları bunun için tasarlandı.",
     maddeler: [
       { b: "Boş oda bul", m: "Tarih ve kişi sayısını yazın, uygun odalar fiyatıyla listelensin." },
       { b: "Oda değişimli konaklama", m: "Tek oda yetmiyorsa program iki odada kalma önerisi çıkarır." },

@@ -11,9 +11,9 @@ import { TalepFormu } from "@/components/talep-formu";
 export const revalidate = 300;
 
 export const metadata = sayfaMeta({
-  baslik: "Otel Programı | Web Tabanlı Otel Yönetim Yazılımı",
-  aciklama: "Değişim Otel Programı: sürükle bırak oda planı, rezervasyon, otomatik KBS bildirimi, fiyat ve müsaitlik, kasa, gün sonu ve raporlar. Otel, motel ve pansiyonlar için, telefondan da kullanılır.",
-  yol: "/otel-programi",
+  baslik: "Otel Programı Özellikleri | Oda Planı, KBS, Kasa, Raporlar",
+  aciklama: "Portisoft otel programının özellikleri: sürükle bırak oda planı, rezervasyon, otomatik KBS bildirimi, fiyat ve müsaitlik, kasa, gün sonu ve raporlar. Otel, motel ve pansiyonlar için, telefondan da kullanılır.",
+  yol: "/ozellikler",
   resim: "/ekran/room-plan.webp",
 });
 
@@ -23,12 +23,13 @@ export default async function OtelProgrami() {
   const urun = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Değişim Otel Programı",
+    name: "Portisoft",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Otel yönetim programı (PMS)",
     operatingSystem: "Web, Android, iOS, Windows, macOS",
     inLanguage: ["tr", "en"],
-    url: `${SITE_URL}/otel-programi`,
+    url: `${SITE_URL}/ozellikler`,
+    alternateName: "PORTİS",
     image: tam("/ekran/room-plan.webp"),
     screenshot: [tam("/ekran/room-plan.webp"), tam("/ekran/kbs.webp"), tam("/ekran/kasa.webp")],
     description: "Otel, motel ve pansiyonlar için web tabanlı ön büro programı: oda planı, rezervasyon, otomatik KBS, kasa ve raporlar.",
@@ -40,15 +41,15 @@ export default async function OtelProgrami() {
   };
   return (
     <>
-      <JsonLd veri={[urun, sssJsonLd(SSS), yolJsonLd([{ ad: "Otel Programı", yol: "/otel-programi" }])]} />
+      <JsonLd veri={[urun, sssJsonLd(SSS), yolJsonLd([{ ad: "Özellikler", yol: "/ozellikler" }])]} />
       <section className="kahraman">
         <div className="kap kahraman-ic">
           <div className="kahraman-yazi">
-            <span className="rozet">Değişim Otel Programı</span>
-            <h1>Otel, motel ve pansiyonlar için <em>kolay otel programı</em></h1>
+            <span className="rozet">Özellikler</span>
+            <h1>Otel, motel ve pansiyonlar için <em>eksiksiz otel programı</em></h1>
             <p>Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar tek programda. Bilgisayardan da telefondan da kullanın, hiçbir şey kurmayın.</p>
             <div className="kahraman-dugmeler">
-              <Link href="/demo" className="btn btn-ana btn-buyuk">Ücretsiz demo iste <Ikon ad="ok" boyut={18} /></Link>
+              <Link href="/demo" className="btn btn-ana btn-buyuk">Ücretsiz deneyin <Ikon ad="ok" boyut={18} /></Link>
               <a href="#ozellikler" className="btn btn-cizgi btn-buyuk">Özellikleri görün</a>
             </div>
             <ul className="kahraman-maddeler">
@@ -63,7 +64,7 @@ export default async function OtelProgrami() {
               <img src="/ekran/ana-ekran.webp" alt="Otel programı ana ekranı: bugün giriş ve çıkış yapacaklar, doluluk" width={1400} height={875} fetchPriority="high" />
             </div>
             <div className="telefon-cerceve">
-              <img src="/ekran/tel-room-plan.webp" alt="Telefonda oda planı" width={560} height={1212} />
+              <img src="/ekran/isletme-ozeti.webp" alt="Telefonda işletme özeti" width={560} height={953} />
             </div>
           </div>
         </div>
@@ -86,6 +87,10 @@ export default async function OtelProgrami() {
             <h2>Büyüdükçe ihtiyaç duyacağınız her şey</h2>
           </div>
           <DigerOzellikler />
+          <div className="izgara izgara-2" style={{ marginTop: 40 }}>
+            <Link href="/restoran-qr-menu" className="kart yonlendir"><span className="ikon-kutu"><Ikon ad="menu" /></span><div><h3>Restoran, QR menü ve stok</h3><p>Adisyon, odaya hesap, mutfak ekranı, depo.</p></div><Ikon ad="ok" /></Link>
+            <Link href="/ek-moduller" className="kart yonlendir"><span className="ikon-kutu"><Ikon ad="yildiz" /></span><div><h3>Ek modüller</h3><p>Kanal yöneticisi, rezervasyon motoru, yapay zekâ ve daha fazlası.</p></div><Ikon ad="ok" /></Link>
+          </div>
         </div>
       </section>
 
@@ -126,7 +131,7 @@ export default async function OtelProgrami() {
       <section className="bolum bolum-koyu" id="demo">
         <div className="kap izgara izgara-2" style={{ alignItems: "center", gap: 48 }}>
           <div>
-            <span className="rozet">Ücretsiz demo</span>
+            <span className="rozet">Ücretsiz deneme</span>
             <h2>Programı kendi odalarınızla görün</h2>
             <p>Formu doldurun, sizi arayalım. Odalarınızı birlikte tanımlayalım, programı canlı gösterelim ve deneme hesabınızı açalım. Hiçbir ödeme bilgisi istemiyoruz.</p>
             <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 10, marginTop: 18 }}>

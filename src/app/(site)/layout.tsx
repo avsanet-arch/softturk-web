@@ -7,11 +7,12 @@ import { firmaJsonLd, siteJsonLd, telefonLink, whatsappLink } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 
 const MENU = [
-  { ad: "Otel Programı", yol: "/otel-programi" },
+  { ad: "Özellikler", yol: "/ozellikler" },
+  { ad: "Restoran & QR", yol: "/restoran-qr-menu" },
+  { ad: "Ek modüller", yol: "/ek-moduller" },
   { ad: "Fiyatlar", yol: "/fiyatlar" },
-  { ad: "Web Tasarım", yol: "/web-tasarim" },
-  { ad: "Referanslar", yol: "/referanslar" },
-  { ad: "Blog", yol: "/blog" },
+  { ad: "Videolar", yol: "/videolar" },
+  { ad: "Yaptığımız işler", yol: "/referanslar" },
   { ad: "İletişim", yol: "/iletisim" },
 ];
 
@@ -26,18 +27,18 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
       <a href="#icerik" className="atla">İçeriğe geç</a>
       <header className="ust">
         <div className="kap ust-ic">
-          <Link href="/" aria-label="Değişim ana sayfa"><Logo /></Link>
+          <Link href="/" aria-label="Portisoft ana sayfa"><Logo /></Link>
           <nav className="ust-menu" aria-label="Ana menü">
             {MENU.map((m) => <Link key={m.yol} href={m.yol}>{m.ad}</Link>)}
           </nav>
           <div className="ust-sag">
             {tel && <a className="ust-tel" href={tel}><Ikon ad="telefon" boyut={18} /> {a.telefon}</a>}
-            <Link className="btn btn-ana" href="/demo">Ücretsiz demo</Link>
+            <Link className="btn btn-ana" href="/demo">Ücretsiz deneyin</Link>
             <details className="mobil-menu">
               <summary aria-label="Menüyü aç"><Ikon ad="menu" /></summary>
               <nav aria-label="Mobil menü">
                 {MENU.map((m) => <Link key={m.yol} href={m.yol}>{m.ad}</Link>)}
-                <Link href="/demo" className="btn btn-ana">Ücretsiz demo</Link>
+                <Link href="/demo" className="btn btn-ana">Ücretsiz deneyin</Link>
               </nav>
             </details>
           </div>
@@ -48,28 +49,32 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
         <div className="kap alt-izgara">
           <div>
             <Logo />
-            <p className="alt-yazi">Otel ve restoranlar için yönetim yazılımları, işletmeler için hızlı ve arama motoruna uygun web siteleri.</p>
+            <p className="alt-yazi"><b>PORTİS</b>: Pansiyon Otel Rezervasyon Takip İşletme Sistemi. Otel, motel ve pansiyonlar için web tabanlı otel programı.</p>
           </div>
           <div>
             <h4>Ürün</h4>
-            <Link href="/otel-programi">Otel programı</Link>
-            <Link href="/otel-programi#ozellikler">Özellikler</Link>
+            <Link href="/ozellikler">Özellikler</Link>
+            <Link href="/restoran-qr-menu">Restoran ve QR menü</Link>
+            <Link href="/ek-moduller">Ek modüller</Link>
             <Link href="/fiyatlar">Fiyatlar ve paketler</Link>
-            <Link href="/demo">Ücretsiz demo</Link>
+            <Link href="/videolar">Yardım videoları</Link>
           </div>
           <div>
             <h4>Çözümler</h4>
             <Link href="/cozumler/pansiyon-programi">Pansiyon programı</Link>
             <Link href="/cozumler/butik-otel-programi">Butik otel programı</Link>
+            <Link href="/cozumler/motel-programi">Motel programı</Link>
             <Link href="/cozumler/kbs-bildirim-programi">KBS bildirim programı</Link>
             <Link href="/cozumler/otel-rezervasyon-programi">Rezervasyon programı</Link>
           </div>
           <div>
             <h4>Kurumsal</h4>
+            <Link href="/demo">Ücretsiz deneme</Link>
+            <Link href="/referanslar">Yaptığımız işler</Link>
             <Link href="/web-tasarim">Web tasarım</Link>
-            <Link href="/referanslar">Referanslar</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/iletisim">İletişim</Link>
+            {a.programAdresi && <a href={a.programAdresi} rel="nofollow">Müşteri girişi</a>}
           </div>
           <div>
             <h4>İletişim</h4>

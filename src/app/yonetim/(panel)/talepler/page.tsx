@@ -1,7 +1,7 @@
 import { talepler } from "@/lib/veri";
 import { talepEylemi } from "../../eylemler";
 
-const TUR: Record<string, string> = { demo: "Demo", reklam: "Demo (reklam)", web: "Web teklifi", iletisim: "İletişim" };
+const TUR: Record<string, string> = { demo: "Demo", reklam: "Demo (reklam)", deneme: "Deneme", iletisim: "İletişim", web: "Web sitesi" };
 
 export default async function Talepler() {
   const l = await talepler();

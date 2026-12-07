@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Değişim",
-    short_name: "Değişim",
+    name: "Portisoft",
+    short_name: "Portisoft",
     lang: "tr",
     start_url: "/",
     display: "standalone",
-    background_color: "#0b2a3c",
-    theme_color: "#0b2a3c",
+    background_color: "#e8480c",
+    theme_color: "#e8480c",
     icons: [{ src: "/icon.svg", type: "image/svg+xml", sizes: "any" }, { src: "/logo.png", type: "image/png", sizes: "512x512" }],
   };
 }

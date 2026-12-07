@@ -4,7 +4,7 @@ import { epostaGonder } from "@/lib/eposta";
 
 // IP başına 10 dakikada en çok 5 talep (form spamına karşı)
 const sayac = new Map<string, number[]>();
-const TURLER = ["demo", "iletisim", "web", "reklam"] as const;
+const TURLER = ["demo", "iletisim", "deneme", "reklam", "web"] as const;
 
 const kirp = (v: unknown, n: number) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 
@@ -51,10 +51,10 @@ export async function POST(req: Request) {
   });
 
   const a = await ayarlariGetir();
-  const turAdi = { demo: "Demo talebi", reklam: "Demo talebi (reklam)", web: "Web sitesi teklifi", iletisim: "İletişim mesajı" }[tur];
+  const turAdi = { demo: "Demo talebi", reklam: "Demo talebi (reklam)", deneme: "Deneme hesabı talebi", iletisim: "İletişim mesajı", web: "Web sitesi teklif talebi" }[tur];
   epostaGonder(
     a.bildirimEpostasi,
-    `Değişim: ${turAdi} – ${t.ad}`,
+    `Portisoft: ${turAdi} – ${t.ad}`,
     [`${turAdi}`, `Ad: ${t.ad}`, `Telefon: ${t.telefon}`, `E-posta: ${t.eposta || "-"}`, `İşletme: ${t.isletme || "-"}`, `Oda sayısı: ${t.odaSayisi || "-"}`, `Sayfa: ${t.sayfa}`, `Kaynak: ${t.kaynak || "-"}`, "", t.mesaj].join("\n"),
   ).catch((e) => console.error("Talep e-postası gönderilemedi:", e));
 

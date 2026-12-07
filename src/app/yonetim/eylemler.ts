@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { cikisYap, girisEngelliMi, girisYap, yoneticiGerekli } from "@/lib/oturum";
 import {
-  ayarlariKaydet, referansKaydet, referansSil, resimKaydet, talepIsaretle, talepSil, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
+  ayarlariKaydet, referansKaydet, referansSil, videoKaydet, videoSil, resimKaydet, talepIsaretle, talepSil, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
 } from "@/lib/veri";
 
 const m = (f: FormData, k: string, n = 500) => String(f.get(k) ?? "").trim().slice(0, n);
@@ -29,6 +29,40 @@ async function resimAl(f: FormData): Promise<string> {
   const dosya = f.get("resimDosya");
   if (dosya instanceof File && dosya.size > 0) return resimKaydet(dosya);
   return f.get("resimSil") === "1" ? "" : m(f, "resim", 300);
+}
+
+export async function videoKaydetEylemi(_: unknown, f: FormData) {
+  await yoneticiGerekli();
+  const baslik = m(f, "baslik", 120);
+  if (!baslik) return { hata: "Başlık zorunlu." };
+  const youtube = m(f, "youtube", 300);
+  if (youtube && !/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(youtube)) return { hata: "YouTube bağlantısı https://youtu.be/… ya da https://www.youtube.com/… olmalı." };
+  const mp4 = m(f, "mp4", 300);
+  if (mp4 && !/^(\/|https:\/\/)/.test(mp4)) return { hata: "Video dosyası adresi / ya da https:// ile başlamalı." };
+  let resim: string;
+  try { resim = await resimAl(f); } catch (e) { return { hata: (e as Error).message }; }
+  await videoKaydet({
+    id: m(f, "id", 40) || undefined,
+    baslik,
+    aciklama: m(f, "aciklama", 400),
+    bolum: m(f, "bolum", 60),
+    youtube,
+    mp4,
+    sure: m(f, "sure", 10),
+    resim,
+    oneCikan: f.get("oneCikan") === "on",
+    yayinda: f.get("yayinda") === "on",
+    sira: Number(m(f, "sira", 6)) || 0,
+  });
+  yenile();
+  redirect("/yonetim/videolar?kaydedildi=1");
+}
+
+export async function videoSilEylemi(f: FormData) {
+  await yoneticiGerekli();
+  await videoSil(m(f, "id", 40));
+  yenile();
+  redirect("/yonetim/videolar");
 }
 
 export async function referansKaydetEylemi(_: unknown, f: FormData) {
@@ -139,7 +173,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
   if (ads && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
   const sc = m(f, "searchConsoleKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
   await ayarlariKaydet({
-    firmaAdi: m(f, "firmaAdi", 80) || "Değişim",
+    firmaAdi: m(f, "firmaAdi", 80) || "Portisoft",
     slogan: m(f, "slogan", 120),
     telefon: m(f, "telefon", 30),
     whatsapp: m(f, "whatsapp", 20).replace(/\D/g, ""),

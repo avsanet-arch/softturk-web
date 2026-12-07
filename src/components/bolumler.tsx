@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Ikon, WhatsappIkon } from "./ikon";
 import type { Ayarlar, Referans, Yazi } from "@/lib/veri";
+export { VideoKart } from "./video";
 import { ANA_OZELLIKLER, DIGER_OZELLIKLER, SSS, type Ozellik } from "@/lib/urun";
 import { telefonLink, whatsappLink, tarihYaz } from "@/lib/site";
 import { FiyatKartlari } from "./fiyat-kartlari";
@@ -25,7 +26,7 @@ export function OzellikSatiri({ o, ilk }: { o: Ozellik; ilk?: boolean }) {
         <Maddeler liste={o.maddeler} />
       </div>
       <div className={`ozellik-resim${o.tel ? " tel" : ""}`}>
-        <img src={o.resim} alt={o.alt} width={o.tel ? 560 : 1400} height={o.tel ? 1212 : 875} loading={ilk ? "eager" : "lazy"} decoding="async" />
+        <img src={o.resim} alt={o.alt} width={o.tel ? 560 : 1400} height={o.tel ? 953 : 875} loading={ilk ? "eager" : "lazy"} decoding="async" />
       </div>
     </div>
   );
@@ -135,11 +136,11 @@ export function CagriBandi({ a, baslik, metin }: { a: Ayarlar; baslik?: string; 
       <div className="kap">
         <div className="cagri">
           <div>
-            <h2>{baslik ?? "Programı kendi otelinizle görün"}</h2>
-            <p>{metin ?? "Demo talebi bırakın; sizi arayalım, programı odalarınızla birlikte gösterelim ve ücretsiz deneme hesabınızı açalım."}</p>
+            <h2>{baslik ?? "Portisoft'u kendi otelinizle deneyin"}</h2>
+            <p>{metin ?? "Formu doldurun; sizi arayalım, odalarınızı birlikte tanımlayalım ve ücretsiz deneme hesabınızı açalım. Kredi kartı istemiyoruz."}</p>
           </div>
           <div className="cagri-dugmeler">
-            <Link href="/demo" className="btn btn-beyaz btn-buyuk">Ücretsiz demo iste <Ikon ad="ok" boyut={18} /></Link>
+            <Link href="/demo" className="btn btn-beyaz btn-buyuk">Ücretsiz deneyin <Ikon ad="ok" boyut={18} /></Link>
             {wa ? (
               <a href={wa} target="_blank" rel="noopener" className="btn btn-cizgi btn-buyuk"><WhatsappIkon boyut={20} /> WhatsApp</a>
             ) : tel ? (

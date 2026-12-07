@@ -12,7 +12,7 @@ export const revalidate = 300;
 // Google Ads açılış sayfası: tek hedef (demo formu), menü yok, arama sonuçlarında çıkmaz
 export const metadata = sayfaMeta({
   baslik: "Otel Programı – Ücretsiz Demo",
-  aciklama: "Otel ve pansiyonlar için kolay otel programı. Otomatik KBS, oda planı, kasa ve raporlar. Ücretsiz demo isteyin.",
+  aciklama: "Otel ve pansiyonlar için kolay otel programı. Otomatik KBS, oda planı, kasa ve raporlar. Ücretsiz deneyin.",
   yol: "/reklam/otel-programi",
   indeksleme: false,
 });
@@ -25,7 +25,7 @@ export default async function ReklamSayfasi() {
     <>
       <div className="reklam-ust">
         <div className="kap">
-          <Link href="/" aria-label="Değişim"><Logo /></Link>
+          <Link href="/" aria-label="Portisoft"><Logo /></Link>
           {tel ? <a className="btn btn-cizgi" href={tel}><Ikon ad="telefon" boyut={18} /> {a.telefon}</a> : <a className="btn btn-cizgi" href="#form">Demo iste</a>}
         </div>
       </div>
@@ -47,7 +47,7 @@ export default async function ReklamSayfasi() {
               </div>
             </div>
             <div id="form">
-              <TalepFormu tur="reklam" baslik="Ücretsiz demo isteyin" aciklama="Bilgilerinizi bırakın, sizi arayıp programı kendi odalarınızla gösterelim." />
+              <TalepFormu tur="reklam" baslik="Ücretsiz deneme isteyin" aciklama="Bilgilerinizi bırakın, sizi arayıp programı kendi odalarınızla gösterelim." />
             </div>
           </div>
           <Dalga renk="#ffffff" />

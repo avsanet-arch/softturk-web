@@ -23,7 +23,7 @@ export default async function YaziDuzenle({ params }: { params: Promise<{ id: st
           <label>Özet <small>Google açıklaması olarak da kullanılır (150–160 karakter ideal)</small><textarea className="girdi" name="ozet" defaultValue={y?.ozet} maxLength={300} style={{ minHeight: 70 }} /></label>
           <label>
             İçerik
-            <small>Boş satır = yeni paragraf · “## Başlık” · “- madde” · **kalın** · [bağlantı](/otel-programi)</small>
+            <small>Boş satır = yeni paragraf · “## Başlık” · “- madde” · **kalın** · [bağlantı](/ozellikler)</small>
             <textarea className="girdi" name="icerik" defaultValue={y?.icerik} style={{ minHeight: 380 }} />
           </label>
           <label>Etiketler <small>Virgülle ayırın</small><input className="girdi" name="etiketler" defaultValue={y?.etiketler.join(", ")} /></label>

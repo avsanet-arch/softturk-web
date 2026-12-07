@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import type { Ayarlar } from "./veri";
 
 /** Sitenin kalıcı adresi (canonical, sitemap, yapısal veri için). Sunucuda SITE_URL ile değiştirilir. */
-export const SITE_URL = (process.env.SITE_URL || "https://www.degisim.com").replace(/\/$/, "");
-export const MARKA = "Değişim";
+export const SITE_URL = (process.env.SITE_URL || "https://www.portisoft.com").replace(/\/$/, "");
+export const MARKA = "Portisoft";
 
 export const tam = (yol: string) => (yol.startsWith("http") ? yol : `${SITE_URL}${yol.startsWith("/") ? "" : "/"}${yol}`);
 
@@ -33,7 +33,7 @@ export function telefonLink(t: string) {
   return r ? `tel:${r}` : "";
 }
 
-export function whatsappLink(numara: string, mesaj = "Merhaba, Değişim hakkında bilgi almak istiyorum.") {
+export function whatsappLink(numara: string, mesaj = "Merhaba, Portisoft otel programı hakkında bilgi almak istiyorum.") {
   const r = numara.replace(/\D/g, "");
   return r ? `https://wa.me/${r}?text=${encodeURIComponent(mesaj)}` : "";
 }
@@ -48,7 +48,7 @@ export function firmaJsonLd(a: Ayarlar) {
     name: a.firmaAdi,
     url: SITE_URL,
     logo: tam("/logo.png"),
-    description: "Otel ve restoranlar için web tabanlı yönetim yazılımları, kurumsal web sitesi tasarımı ve dijital çözümler.",
+    description: "Portisoft (PORTİS: Pansiyon Otel Rezervasyon Takip İşletme Sistemi): otel, motel ve pansiyonlar için web tabanlı otel programı.",
     ...(a.eposta ? { email: a.eposta } : {}),
     ...(a.telefon ? { telephone: a.telefon } : {}),
     ...(a.adres || a.il
