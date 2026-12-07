@@ -77,9 +77,10 @@ export async function cikisYap() {
 export async function oturumVarMi(): Promise<boolean> {
   const deger = (await cookies()).get(CEREZ)?.value;
   if (!deger) return false;
-  const parca = deger.split(".");
-  if (parca.length !== 3) return false;
-  const [bitis, iz, imza] = parca;
+  // iz (bcrypt özetinin son 12 karakteri) "." içerebilir: ilk ve son noktaya göre ayır
+  const i1 = deger.indexOf("."), i2 = deger.lastIndexOf(".");
+  if (i1 < 1 || i2 <= i1) return false;
+  const bitis = deger.slice(0, i1), iz = deger.slice(i1 + 1, i2), imza = deger.slice(i2 + 1);
   const beklenen = imzala(`${bitis}.${iz}`, await gizliAnahtar());
   const a = Buffer.from(imza), b = Buffer.from(beklenen);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
