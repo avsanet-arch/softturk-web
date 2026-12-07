@@ -33,6 +33,11 @@ export default async function VideoDuzenle({ params }: { params: Promise<{ id: s
           <label>Video dosyası adresi <small>YouTube yoksa kullanılır. Örn. /video/03-room-plan.mp4</small><input className="girdi" name="mp4" defaultValue={v?.mp4} /></label>
         </fieldset>
         <fieldset>
+          <legend>Video sayfası <small style={{ fontWeight: 400 }}>(arama motorları için)</small></legend>
+          <label>Sayfa adresi <small>/videolar/… Boşsa dosya adından oluşur, ör. room-plan</small><input className="girdi" name="slug" defaultValue={v?.slug} maxLength={80} /></label>
+          <label>Sayfa metni <small>Boşsa hazır anlatım metni kullanılır. ## başlık, - madde, 1. adım, **kalın**, [bağlantı](/adres)</small><textarea className="girdi" name="metin" defaultValue={v?.metin} style={{ minHeight: 220 }} /></label>
+        </fieldset>
+        <fieldset>
           <legend>Kapak resmi <small style={{ fontWeight: 400 }}>(boşsa YouTube kapağı)</small></legend>
           <ResimSec mevcut={v?.resim ?? ""} />
         </fieldset>

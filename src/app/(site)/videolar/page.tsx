@@ -1,6 +1,6 @@
 import { ayarlariGetir, videolar } from "@/lib/veri";
 import { sayfaMeta, tam, yolJsonLd } from "@/lib/site";
-import { videoKapak, youtubeKimlik } from "@/lib/video";
+import { videoYolu } from "@/lib/video";
 import { JsonLd } from "@/components/json-ld";
 import { CagriBandi, SayfaUst, VideoKart } from "@/components/bolumler";
 
@@ -15,18 +15,15 @@ export const metadata = sayfaMeta({
 export default async function Videolar() {
   const [a, l] = await Promise.all([ayarlariGetir(), videolar()]);
   const bolumler = [...new Set(l.map((v) => v.bolum || "Diğer"))];
-  const yapisal = l.map((v) => ({
+  const yapisal = {
     "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: v.baslik,
-    description: v.aciklama || v.baslik,
-    thumbnailUrl: tam(videoKapak(v) || "/og.jpg"),
-    uploadDate: "2026-12-07",
-    ...(youtubeKimlik(v.youtube) ? { embedUrl: `https://www.youtube.com/embed/${youtubeKimlik(v.youtube)}` } : { contentUrl: tam(v.mp4) }),
-  }));
+    "@type": "ItemList",
+    name: "Portisoft yardım videoları",
+    itemListElement: l.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: tam(videoYolu(v)), name: v.baslik })),
+  };
   return (
     <>
-      <JsonLd veri={[...yapisal, yolJsonLd([{ ad: "Videolar", yol: "/videolar" }])]} />
+      <JsonLd veri={[yapisal, yolJsonLd([{ ad: "Videolar", yol: "/videolar" }])]} />
       <SayfaUst baslik="Yardım videoları" metin="Programın her ekranı adım adım, sesli anlatımla. Videolardaki bütün isimler ve kayıtlar örnektir." yol={[{ ad: "Videolar", yol: "/videolar" }]} />
       {bolumler.length > 1 && (
         <nav className="bolum-sec kap" aria-label="Video bölümleri">

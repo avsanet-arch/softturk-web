@@ -1,0 +1,534 @@
+{
+ "giris-ve-ekran-tanitimi": {
+  "baslik": "Programa giriş ve ekran tanıtımı",
+  "kisa": "İnternet tarayıcısından, bilgisayar ya da telefondan",
+  "bolumler": [
+   "Giriş yapma",
+   "Ana ekran: bugünün özeti",
+   "Günlük rutinler ve günün listesi",
+   "Giriş / çıkış listeleri",
+   "Sol menü, zil, gece modu, dil"
+  ],
+  "anlatim": [
+   "Size verilen adrese girin. Kullanıcı adınızı ve şifrenizi yazın.",
+   "\"Giriş yap\"a tıklayın",
+   "Ana ekran, otelinizin bugünkü özetidir",
+   "Bu gece doluluk oranı, boş oda sayısı, bugün giriş ve çıkış yapacaklar, otelde kalanlar...",
+   "Önümüzdeki 14 günün doluluğu. Çubuğa tıklayınca o günün listesi açılır.",
+   "Günlük rutinler: aranması gereken misafirler, opsiyonu yaklaşanlar, çıkışı yapılmayanlar...",
+   "Günün listesi: her gün yapılacak kontrolleri işaretleyin. Yapılacaklar kutusuna not ekleyin.",
+   "Aşağıda giriş yapacaklar, çıkış yapacaklar, yarın girecekler ve otelde kalanlar listelenir",
+   "Her satırdan misafiri arayabilir, tek tıkla check-in yapabilir, listeyi yazdırabilirsiniz",
+   "Sol menü: Önbüro, Satış ve kasa, Destek merkezi ve Ayarlar bölümlerinden oluşur",
+   "Zil: yeni rezervasyon, iptal talebi, opsiyon, doğum günü gibi tüm uyarılar burada toplanır",
+   "Sol alttan dili (TR/EN) ve gece modunu değiştirebilirsiniz",
+   "Gece modunda ekran koyu olur; gece vardiyasında göz yormaz",
+   "Adınıza tıklayınca hesabınız, lisansınız, şifre değiştirme ve destek merkezi açılır"
+  ]
+ },
+ "oda-tipleri-ve-odalar": {
+  "baslik": "Oda tipleri ve odaları tanımlama",
+  "kisa": "Room Plan ve fiyatlar bu tanımlara göre çalışır",
+  "bolumler": [
+   "Oda tipi ekleme (Standart, Deniz Manzaralı...)",
+   "Tek tek oda ekleme",
+   "Tüm odaları Excel listesinden tek seferde ekleme",
+   "Sonucu Room Plan'da görme"
+  ],
+  "anlatim": [
+   "Tanımlamalar › \"Oda tipleri\" sekmesine geçin",
+   "Oda tipi, aynı özellikteki ve aynı fiyattaki odaların grubudur. \"+ Oda tipi ekle\"ye tıklayın.",
+   "Oda tipinin adını yazın",
+   "En fazla kaç yetişkin ve kaç çocuk kalabileceğini girin",
+   "\"Kaydet\"e tıklayın",
+   "Aynı şekilde ikinci oda tipini ekleyelim: Deniz Manzaralı Oda",
+   "Oda tipleri listede görünüyor. Düzenlemek için adına tıklamanız yeterli.",
+   "Şimdi odaları ekleyelim: \"Odalar\" sekmesi › \"+ Oda ekle\"",
+   "Oda numarasını yazın ve oda tipini seçin",
+   "Kat, blok, yatak sayısı ve açıklama isteğe bağlıdır; kat hizmetleri ekranında işe yarar",
+   "Oda durumu: arızalı ya da bakımdaki odayı buradan satışa kapatabilirsiniz",
+   "Çok odanız varsa tek tek eklemek yerine listeyi Excel'den yapıştırın",
+   "Excel dosyasını seçebilir ya da tabloyu kopyalayıp bu kutuya yapıştırabilirsiniz",
+   "\"Dosyayı oku\"ya tıklayın: program sütunları kendisi tanır",
+   "Hangi sütunun oda no, oda tipi, kapasite olduğunu kontrol edin. Gerekirse değiştirin.",
+   "Listede olmayan oda tipleri kendiliğinden oluşturulur (burada \"Aile Odası\")",
+   "Önizlemede eklenecek odaları görün; sonra ekleme düğmesine tıklayın",
+   "Odalar eklendi. Listede hepsini görebilirsiniz.",
+   "Room Plan'ı açınca odalarınız oda tiplerine göre sıralanmış olarak görünür"
+  ]
+ },
+ "fiyatlar": {
+  "baslik": "Fiyat tipleri ve fiyat takvimi",
+  "kisa": "Fiyatları bir kez girin, rezervasyonda kendiliğinden gelsin",
+  "bolumler": [
+   "Fiyat tipi nedir (sadece oda, kahvaltı dahil...)",
+   "Hızlı fiyat: aylarca fiyatı tek seferde girme",
+   "Cuma, cumartesi ve bayram fiyatları",
+   "Tek günün fiyatını değiştirme",
+   "Kısıtlamalar: satışa kapatma, en az gece"
+  ],
+  "anlatim": [
+   "Tanımlamalar › Fiyat tipleri: her oda tipi için \"Sadece oda\" ve \"Kahvaltı dahil\" kendiliğinden oluşur",
+   "Yarım pansiyon gibi başka bir fiyat tipi gerekiyorsa \"+ Fiyat tipi ekle\" ile eklersiniz",
+   "Fiyatları girmek için menüden \"Fiyat & Müsaitlik\"i açın",
+   "Her oda tipinin altında boş oda sayısı (müsaitlik) ve her fiyat tipinin günlük fiyatı görünür",
+   "Aylarca fiyatı tek tek girmeyin: \"Hızlı Fiyat Güncelleme\"ye tıklayın",
+   "Tarih aralığını seçin: başlangıç ve bitiş",
+   "Genel gece fiyatını yazın. Cuma, cumartesi ve özel günler için farklı fiyat verebilirsiniz.",
+   "Bayramlar ve yılbaşı takvimden kendiliğinden bulunur; hangi günlerin özel sayılacağını işaretleyin",
+   "Fiyatın uygulanacağı oda tipini ve fiyat tipini seçin. Burada Standart Oda, sadece oda.",
+   "\"Uygula\"ya tıklayın",
+   "Kaç gün güncellendiği yazar. \"Kapat\" ile pencereyi kapatın.",
+   "Fiyatlar takvime yazıldı. Cuma ve cumartesi farklı görünüyor.",
+   "Diğer oda tipleri için aynı işlemi yapın. Yüzde ile toplu artırma/indirme de yapabilirsiniz.",
+   "Tek bir günün fiyatını değiştirmek için hücreye tıklayıp yeni fiyatı yazın, Enter'a basın",
+   "\"Kısıtlamalar\" ile belirli günleri satışa kapatabilir, en az gece sayısı koyabilirsiniz",
+   "Rezervasyon girerken oda ve tarih seçilince fiyat buradan kendiliğinden gelir"
+  ]
+ },
+ "satis-kanallari": {
+  "baslik": "Satış kanalları",
+  "kisa": "Rezervasyonun nereden geldiğini takip edin",
+  "bolumler": [
+   "Kanal ekleme (Walk-in, telefon, web, acenta...)",
+   "Room Plan'daki harf ve renk",
+   "Komisyon oranı"
+  ],
+  "anlatim": [
+   "Tanımlamalar › \"Kanallar\" sekmesi. Kanal, rezervasyonun geldiği yerdir.",
+   "\"+ Kanal ekle\"ye tıklayın",
+   "Kanalın adını yazın",
+   "Harf: Room Plan'da rezervasyon çubuğunun üstünde bu harf ve renk görünür",
+   "Acenta komisyon alıyorsa oranını yazın; raporlarda net gelir hesaplanır",
+   "Diğer kanalları da aynı şekilde ekleyelim",
+   "Kanallar hazır. Rezervasyon girerken \"Kanal\" listesinden seçilir.",
+   "Kullanmadığınız bir kanalı silmek yerine \"Düzenle\"den pasif yapabilirsiniz; eski kayıtlar bozulmaz"
+  ]
+ },
+ "kullanicilar-ve-yetkiler": {
+  "baslik": "Kullanıcı ekleme ve yetkiler",
+  "kisa": "Her çalışan kendi adıyla girsin, yalnız izin verdiğiniz yeri görsün",
+  "bolumler": [
+   "Yeni kullanıcı ekleme",
+   "Hazır \"Resepsiyon\" yetkisi",
+   "Bölüm bölüm yetki verme",
+   "Kat görevlisi için kullanıcı",
+   "Kilitlenen kullanıcıyı açma"
+  ],
+  "anlatim": [
+   "Tanımlamalar › \"Kullanıcılar\" › \"+ Kullanıcı ekle\"",
+   "Ad soyad, kullanıcı adı ve e-posta yazın. E-posta, şifre unutulunca sıfırlamak için gereklidir.",
+   "İlk şifreyi verin (en az 8 karakter). Kullanıcı sonra kendi şifresini değiştirebilir.",
+   "Yetki: \"Resepsiyon\" hazır bölümlerle gelir. \"Personel\" seçerseniz bölümleri tek tek işaretlersiniz.",
+   "Girebileceği bölümleri işaretleyin. Örneğin resepsiyon + kasa, ama fiyat ve rapor yok.",
+   "\"İptal onayı\" verilmezse, bu kullanıcının iptalleri yöneticinin onayına düşer",
+   "\"Eski kayıtları gizle\": geçici çalışan için, seçtiğiniz tarihten önceki kayıtları göstermez",
+   "\"Kaydet\"e tıklayın",
+   "Kat görevlisi için de kullanıcı açalım: yetki \"Kat hizmetleri\"",
+   "Bu kullanıcı telefondan girince yalnız oda temizliği ekranını görür",
+   "Kullanıcı listesi. Şifresini çok kez yanlış giren kullanıcı kilitlenir; \"Düzenle\"den kilidi açabilirsiniz.",
+   "Herkes ne yaptıysa \"Yapılan işlemler\" ekranında kullanıcı adıyla görünür"
+  ]
+ },
+ "yeni-rezervasyon": {
+  "baslik": "Yeni rezervasyon ekleme",
+  "kisa": "Telefonla ya da kapıdan gelen misafir için",
+  "bolumler": [
+   "Misafir adı ve telefonu",
+   "Kanal, giriş ve çıkış tarihi",
+   "Oda ve kişi sayısı",
+   "Fiyat: fiyat takviminden otomatik",
+   "Kesin ya da opsiyonlu kayıt",
+   "Kaydetme ve Room Plan'da görme"
+  ],
+  "anlatim": [
+   "Sol menüden \"Yeni rezervasyon\"a tıklayın (ana ekrandaki düğme de aynı yere gider)",
+   "Misafirin adını, soyadını ve telefonunu yazın",
+   "Daha önce gelmiş bir misafirse program onu tanır ve bilgilerini doldurmayı önerir",
+   "Kanal: rezervasyonun nereden geldiğini seçin",
+   "Giriş tarihine tıklayın ve takvimden giriş gününü seçin",
+   "Takvim açık kalır: şimdi çıkış gününü seçin. Gece sayısı kendiliğinden hesaplanır.",
+   "Gece sayısını − / + düğmeleriyle de değiştirebilirsiniz",
+   "Odayı seçin. Saatler otelin standart giriş-çıkış saatidir; gerekirse değiştirin.",
+   "Yetişkin ve çocuk sayısını girin",
+   "Fiyat tipini seçin: gece ücreti fiyat takviminden kendiliğinden gelir",
+   "İndirim yapacaksanız fiyat tipini \"Elle fiyat\" yapıp gece ücretini kendiniz yazın",
+   "Sağdaki özet: konaklama tutarı, toplam, alınan ödeme ve kalan bakiye anında hesaplanır",
+   "Durum: misafir kapora gönderecekse \"Opsiyonlu\" seçin",
+   "Opsiyon tarihi: kaporanın en geç geleceği gün. O gün yaklaşınca ana ekranda uyarı çıkar.",
+   "Kat hizmetleri notu (ör. bebek yatağı) temizlik ekranında görünür. Genel not alanı da var.",
+   "\"Kaydet\" kaydedip Room Plan'a döner; \"Kaydet ve kal\" rezervasyon ekranında kalır",
+   "Kaydedildi. Bu ekrandan ödeme alır, misafir ekler, WhatsApp onayı gönderir ve yazdırırsınız.",
+   "Room Plan'da kayıt yerini aldı. Opsiyonlu kayıtlar sarı renkte görünür."
+  ]
+ },
+ "room-plan": {
+  "baslik": "Room Plan (doluluk çizelgesi)",
+  "kisa": "Programın en çok kullanılan ekranı",
+  "bolumler": [
+   "Çizelgeyi okumak: odalar, günler, renkler",
+   "İki tıkla rezervasyon",
+   "Sürükleyerek oda veya tarih değiştirme",
+   "Kenarından çekerek uzatma",
+   "İşlem menüsü, süzgeçler ve arama",
+   "Temiz / kirli oda ve görünüm ayarları"
+  ],
+  "anlatim": [
+   "Menüden \"Room Plan\"ı açın",
+   "Her satır bir oda, her sütun bir gün. Renkli çubuklar rezervasyonlardır.",
+   "Oda tipi satırındaki sayılar: o gün kaç oda boş ve en düşük fiyat",
+   "Renklerin anlamı en altta: opsiyonlu, ödeme yok, kapora alındı, ödendi, konaklıyor, çıkış yaptı...",
+   "Çubuğun harfi kanalı gösterir (W walk-in, T telefon...). Üzerine gelince özet kart açılır.",
+   "İki tıkla rezervasyon: boş bir günde, önce giriş gününe tıklayın...",
+   "...sonra çıkış gününe. Oda ve tarihler dolu olarak form açılır.",
+   "Adı, soyadı ve telefonu yazıp \"Kaydet\"e tıklayın",
+   "Yeni kayıt çizelgede",
+   "Oda değiştirmek için çubuğu tutup başka odaya sürükleyin",
+   "Taşımadan önce program onay sorar",
+   "Rezervasyon yeni odasına taşındı",
+   "Çubuğun sağ kenarından tutup sağa çekerseniz konaklama uzar, sola çekerseniz kısalır",
+   "Çubuğa tıklayınca işlem menüsü açılır",
+   "Düzenle, ödeme al, check-in / check-out, oda değiştir, böl, odayı sabitle, iptal",
+   "Oda numarasının yanındaki kırmızı nokta: oda kirli. Numaraya tıklayınca temiz/kirli değişir.",
+   "Üstteki kısayollarla süzün: bugün girecekler, çıkacaklar, giriş yapmamış, bakiyesi olanlar...",
+   "Arama: misafir adı, rezervasyon no ya da telefonla kayıt bulun",
+   "\"ODA\" başlığına tıklayınca görünüm ayarları: kaç gün görüneceği, sıralama, gruplama",
+   "Oklarla günler arasında gezinin; \"Bugün\" ile bugüne dönün"
+  ]
+ },
+ "oda-degistir-bol-bos-oda": {
+  "baslik": "Oda değiştirme, bölme ve boş oda bulma",
+  "kisa": "Misafiri başka odaya almanın ve boş oda aramanın yolları",
+  "bolumler": [
+   "Room Plan'da \"Oda değiştir\"",
+   "Konaklamayı bölmek (ortasında oda değiştirmek)",
+   "Boş oda bul: tarih ve kişi sayısına göre",
+   "Oda planlama: boşlukları kapatan öneriler"
+  ],
+  "anlatim": [
+   "Room Plan'ı açın. Sürükle-bırak dışında menüden de oda değiştirebilirsiniz.",
+   "Örnek: Irmak Lacivert şu an 105 numaralı odada. Çubuğuna tıklayın.",
+   "Menüden \"Oda değiştir\"i seçin",
+   "Listede yalnız bu tarihlerde BOŞ olan odalar çıkar. Birini seçin.",
+   "\"Tamam\" deyince rezervasyon yeni odaya geçer; ödemeler ve misafirler aynen kalır",
+   "Irmak Lacivert artık 307 numaralı odada",
+   "Misafir birkaç gece kalıyor. Ortasında oda değiştirecekse \"Böl\" kullanılır.",
+   "Hangi geceden itibaren yeni odaya geçeceğini seçin",
+   "Sonra yeni odayı seçin; yine yalnız boş odalar listelenir",
+   "Ödemeler ve konaklayanlar ilk parçada kalır. \"Böl\"e tıklayın.",
+   "Konaklama iki odaya bölündü; iki parça birbirine bağlıdır",
+   "Telefonda \"şu tarihlerde boş odanız var mı?\" sorusu için menüden \"Boş oda bul\"",
+   "Giriş ve çıkış tarihini takvimden seçin",
+   "Kişi sayısını yazıp \"Ara\"ya tıklayın",
+   "\"Önerilen\" odalar boşluğa en iyi oturanlardır: ara gece bırakmaz, satışı kolaylaştırır",
+   "Altta kişi sayısına göre uygun odalar ve en düşük fiyat görünür",
+   "\"Oda tiplerine göre fiyat ve müsaitlik\" açılınca her tipin gece fiyatı listelenir",
+   "Bir odaya tıklayınca o oda ve tarihlerle yeni rezervasyon formu açılır",
+   "Menüden \"Oda planlama\": dolu dönemde odaları en verimli yerleştirmenin yardımcısı",
+   "Hiçbir şey kendiliğinden değişmez; her öneriyi siz onaylarsınız",
+   "\"Yeni misafiri tek odada konaklat\": boş tek oda yoksa, birkaç kaydı kaydırarak yer açan plan önerir",
+   "\"Ara geceleri azalt\": iki rezervasyon arasında kalan 1-2 gecelik satılmaz boşlukları kapatır",
+   "Her satırda kimin hangi odadan hangi odaya geçeceği ve kaç gece kazanılacağı yazar",
+   "\"Taşı\" ile tek tek, \"Hepsini uygula\" ile hepsini birden uygularsınız",
+   "Uygulanan değişiklik Room Plan'a yansır ve işlem kayıtlarına yazılır"
+  ]
+ },
+ "check-in": {
+  "baslik": "Check-in: misafiri odaya yerleştirme",
+  "kisa": "Misafir geldiğinde yapılacaklar",
+  "bolumler": [
+   "Bugün gelecekler listesi",
+   "Misafir (kimlik) bilgilerini girme",
+   "Online ön kayıt linki",
+   "Check-in yapma: listeden ya da Room Plan'dan",
+   "Konaklayan misafirin görünümü"
+  ],
+  "anlatim": [
+   "Ana ekrandaki \"Giriş yapacak\" kutusu bugün gelecek misafir sayısını gösterir",
+   "Aşağıdaki \"Günün listesi\"nde bugün gelecekler tek tek sıralanır",
+   "Her satırda oda, misafir, kişi sayısı, tarihler ve kalan bakiye var. Sağda \"Check-in\" düğmesi.",
+   "Misafir gelince önce kimlik bilgilerini girin. Adına tıklayıp rezervasyonu açın.",
+   "Rezervasyonun altındaki \"Misafir bilgileri\" bölümüne inin",
+   "KBS bildirimi için her kişinin kimlik bilgisi gerekir. Program kaç kişinin eksik olduğunu yazar.",
+   "Daha önce gelmiş misafiri \"Misafir ara\" kutusundan bulup bilgilerini tek tıkla doldurabilirsiniz",
+   "Belge türünü seçin, kimlik numarasını yazın (örnek numara)",
+   "Ad ve soyad rezervasyondan gelir; gerekirse düzeltin",
+   "T.C. vatandaşları için doğum tarihi gerekmez; Jandarma kimlik numarasından alır",
+   "Yabancı misafirde \"Pasaport\" seçip uyruk, doğum tarihi ve cinsiyeti girin",
+   "Kimlik okuyucu ek modülü açıksa kimliğin fotoğrafını çekip bilgileri otomatik doldurabilirsiniz",
+   "\"Kişiyi kaydet\"e tıklayın",
+   "İkinci kişi için tekrar \"Misafir ekle\"",
+   "İki kişi de kaydedildi; eksik uyarısı kalktı",
+   "İsterseniz \"Link oluştur\" ile misafire link gönderin: kimlik bilgilerini gelmeden kendi telefonundan girer",
+   "Şimdi check-in yapalım. Room Plan'da misafirin çubuğuna tıklayın.",
+   "Menüden \"Check-in\"i seçin",
+   "Çubuğun rengi \"konaklıyor\" rengine döndü",
+   "Ana ekrandaki listeden de tek tıkla check-in yapabilirsiniz",
+   "Kimlik bilgisi eksik misafiri unutmayın: KBS ekranı eksikleri ayrıca listeler",
+   "Durumu \"Konaklıyor\" yapmak da check-in demektir (rezervasyon ekranındaki Durum alanı)"
+  ]
+ },
+ "check-out": {
+  "baslik": "Check-out: misafiri çıkarma",
+  "kisa": "Hesabı kapatıp odayı boşaltmak",
+  "bolumler": [
+   "Bugün çıkacaklar listesi",
+   "Hesabı kontrol etme",
+   "Kalan bakiyeyi tahsil etme",
+   "Check-out yapma",
+   "Oda kirliye düşer, kat hizmetleri görür"
+  ],
+  "anlatim": [
+   "Ana ekrandaki \"Çıkış yapacak\" kutusu bugün çıkacak misafir sayısıdır",
+   "\"Çıkış yapacaklar\" sekmesine geçin",
+   "Bakiye sütununda kırmızı tutar: misafirin hâlâ ödemesi var. Çıkıştan önce kapatın.",
+   "Rezervasyonu açalım",
+   "Sağdaki özet: konaklama, ekstralar, tahsilat ve kalan bakiye",
+   "Hesap (folyo) bölümünde tüm satışlar ve ödemeler tarih sırasıyla listelenir",
+   "Sağdaki \"Ödeme al\" kutusunda ödeme türünü seçin (nakit, kredi kartı, havale...)",
+   "\"Kalanın tamamı\" tutarı kendiliğinden yazar",
+   "\"Ödemeyi kaydet\"e tıklayın. Makbuz numarası otomatik verilir.",
+   "Bakiye sıfırlandı",
+   "Misafir isterse \"Yazdır\" menüsünden hesap dökümü verin; fatura gerekiyorsa \"Fatura kes\"",
+   "Şimdi check-out: Room Plan'da çubuğa tıklayıp \"Check-out\"",
+   "Çubuk \"çıkış yaptı\" rengine döndü; oda numarasının yanında kırmızı nokta: oda kirli",
+   "Kat hizmetleri telefon ekranında bu oda \"temizlenecek\" olarak görünür",
+   "Ana ekrandaki listeden de tek tıkla check-out yapılabilir",
+   "Erken ya da geç çıkışta önce çıkış tarihini düzeltin, fiyat yeniden hesaplanır"
+  ]
+ },
+ "hesap-odeme-iade-ekstra-makbuz": {
+  "baslik": "Hesap: ödeme, iade, ekstra satış ve makbuz",
+  "kisa": "Misafirin hesabını yönetmek",
+  "bolumler": [
+   "Hesap (folyo) özeti",
+   "Ekstra satış ekleme (transfer, minibar...)",
+   "Ödeme alma ve makbuz",
+   "Döviz ile ödeme",
+   "İade",
+   "Hesapları birleştirme"
+  ],
+  "anlatim": [
+   "Her rezervasyonun bir hesabı (folyosu) vardır. Rezervasyonu açıp aşağı inin.",
+   "Üstteki kutular: konaklama, ekstra satış, restoran, tahsilat ve kalan bakiye",
+   "Altta her hareket tarih sırasıyla; son sütun o andaki bakiyedir",
+   "Sağdaki \"Ekstra satış\" kutusundan ürün seçin. Ürünler Tanımlamalar › Ürün / hizmet'ten eklenir.",
+   "Adet ve fiyat kendiliğinden gelir; gerekirse değiştirin. \"Satış ekle\"ye tıklayın.",
+   "Minibar tüketimi de aynı şekilde: ürün ve adet",
+   "Listede olmayan bir şeyi \"Açıklama\" kutusuna yazıp fiyatını girerek satabilirsiniz",
+   "Satışlar hesaba eklendi, bakiye büyüdü",
+   "Ödeme almak için \"Ödeme al\" kutusu. \"Tahsilat\" seçili olsun.",
+   "Ödeme türünü seçin: nakit, havale, kredi kartı, mail order, indirim",
+   "Tutarı yazın ya da \"Kalanın tamamı\"na tıklayın",
+   "Döviz ile ödemede para birimini EUR / USD seçin; program kuru sorar ve TL karşılığını hesaplar",
+   "\"Ödemeyi kaydet\": her ödemeye sıra numaralı makbuz verilir (M-000001 gibi)",
+   "Fazla alınan parayı geri verirken \"İade\" sekmesine geçin",
+   "İade için sebep ve şifre istenir (silme şifresi; tanımlı değilse yöneticinin giriş şifresi)",
+   "İade hesapta eksi tutar olarak görünür, kasa raporuna da öyle yansır",
+   "Her ödeme satırındaki yazıcı simgesi makbuzu yazdırır",
+   "Makbuz: otel bilgileri, misafir, tutar ve yazıyla tutar. Yazdır ya da PDF olarak kaydedin.",
+   "Aynı aileden iki oda tek hesapta ödenecekse \"Folyo birleştir\" kullanılır",
+   "Bağlanan odanın borcu bu hesapta görünür, tek ödemeyle iki hesap kapanır",
+   "Cari hesaba aktar: şirket ya da acenta ödeyecekse bakiyeyi cari hesaba borç yazar (Cari modülü)",
+   "Hesaptan bir kalemi silmek için silme şifresi ve sebep istenir; her işlem kayda geçer"
+  ]
+ },
+ "iptal-ve-iptal-onayi": {
+  "baslik": "Rezervasyon iptali ve iptal onayı",
+  "kisa": "İptal nasıl yapılır, kim onaylar",
+  "bolumler": [
+   "Resepsiyonun iptali yöneticinin onayına düşer",
+   "Yönetici onaylar ya da reddeder",
+   "Yöneticinin doğrudan iptali",
+   "İptaller ekranı ve telefon uyarısı"
+  ],
+  "anlatim": [
+   "Şu an \"Resepsiyon\" kullanıcısıyla girdik. Resepsiyonun iptal yetkisi yoksa iptal onaya düşer.",
+   "Rezervasyonu açın ve \"Rezervasyon iptali\"ne tıklayın",
+   "İptal sebebini seçin ya da yazın (zorunlu). Sebepler Tanımlamalar'dan düzenlenir.",
+   "Gönderin: rezervasyon hemen silinmez, yöneticinin onayına gider",
+   "Room Plan'da onay bekleyen kayıt çizgili renkte ve ⏳ işaretiyle görünür",
+   "Yönetici menüden İptaller › \"Onay bekleyenler\"i açar",
+   "Kim, ne zaman, hangi sebeple iptal istedi: hepsi yazılı",
+   "\"Onayla, iptal et\" ile iptal kesinleşir; \"Reddet\" ile rezervasyon kalır",
+   "Yönetici (ya da iptal yetkisi olan kullanıcı) doğrudan iptal eder",
+   "Para ile ilgili işlemlerde şifre sorulur; kim, ne zaman, neden yaptı kaydedilir",
+   "Ödeme alınmış rezervasyon iptal edilemez: önce ödeme iade edilir ya da silinir",
+   "Menüden \"İptaller\": iptal edilen tüm rezervasyonlar sebebiyle listelenir",
+   "Aynı telefonla tekrar rezervasyon girilirse form \"daha önce iptal etmiş\" diye uyarır",
+   "Kullanıcılara iptal yetkisi Tanımlamalar › Kullanıcılar'dan verilir (\"İptal onayı\")"
+  ]
+ },
+ "yazdirma": {
+  "baslik": "Yazdırma: onay, kayıt formu, bilgi fişi, hesap dökümü",
+  "kisa": "Misafire verilecek belgeler",
+  "bolumler": [
+   "Rezervasyon onayı",
+   "Kayıt formu (misafir imzası)",
+   "Bilgi fişi",
+   "Hesap dökümü (folyo)",
+   "Günün listesini yazdırma"
+  ],
+  "anlatim": [
+   "Rezervasyon ekranının sağındaki \"Yazdır\" düğmesine tıklayın",
+   "Dört belge var. Hepsi A4 yazıcıya ya da PDF'e uygundur.",
+   "Rezervasyon onayı: üstte WhatsApp ile gönderilecek hazır mesaj, altta yazdırılacak onay belgesi",
+   "\"Yazdır\" düğmesi yazıcı penceresini açar; oradan \"PDF olarak kaydet\" de seçilebilir",
+   "Kayıt formu: misafirin kimlik bilgileri ve imza alanı, Türkçe ve İngilizce",
+   "\"Yazdır\" düğmesi yazıcı penceresini açar; oradan \"PDF olarak kaydet\" de seçilebilir",
+   "Bilgi fişi: oda numarası, tarihler ve çıkış saatini içeren dar fiş (fiş yazıcısına uygun)",
+   "\"Yazdır\" düğmesi yazıcı penceresini açar; oradan \"PDF olarak kaydet\" de seçilebilir",
+   "Hesap dökümü: tüm satışlar, ödemeler ve kalan bakiye. Çıkışta misafire verilir.",
+   "\"Yazdır\" düğmesi yazıcı penceresini açar; oradan \"PDF olarak kaydet\" de seçilebilir",
+   "Ana ekrandaki giriş / çıkış listeleri de \"Yazdır\" ile kâğıda dökülür",
+   "Tarih seçerek geçmiş ya da gelecek bir günün listesini de yazdırabilirsiniz"
+  ]
+ },
+ "kat-hizmetleri": {
+  "baslik": "Kat hizmetleri: oda temizliği ekranı",
+  "kisa": "Temizlik personeli için telefon ekranı",
+  "bolumler": [
+   "Temizlik personeline kullanıcı açmak",
+   "Kirli / önce temizlenecek odalar",
+   "\"Temizlendi\" ile odayı temize çekmek",
+   "Arıza ve bulunan eşya bildirmek",
+   "Room Plan ile anlık bağlantı"
+  ],
+  "anlatim": [
+   "Temizlik personeline Tanımlamalar › Kullanıcılar'dan \"Kat hizmetleri\" rolüyle kullanıcı açın",
+   "Bu kullanıcı telefondan girince yalnız bu ekranı görür; rezervasyon ve kasa bilgisine erişemez",
+   "Menüden \"Kat hizmetleri\"ni açalım",
+   "Üstte özet: kaç oda kirli, kaçı önce temizlenmeli, kaçı temiz, bugün kaç giriş var",
+   "\"Önce bu\": bugün misafir girecek kirli oda. Kırmızı çerçeveyle en başta görünür.",
+   "Her kartta odanın durumu: bugün giriş, çıkış + giriş, konaklıyor...",
+   "Temizlik bitince \"Temizlendi\"ye basın",
+   "Oda temize geçti; kim ve ne zaman temizledi kaydedilir. Resepsiyonun ekranı da 20 saniyede yenilenir.",
+   "Sekmeler: yalnız kirli odalar, önce temizlenecekler ya da tüm odalar",
+   "Odada bozuk bir şey varsa \"Arıza bildir\": teknik servise iş açılır (Arıza modülü)",
+   "Oda kendiliğinden seçilir. Arıza türünü seçip kısaca yazın; isterseniz fotoğraf ekleyin.",
+   "Gönderince teknik göreve zil ve telefon bildirimi gider",
+   "Misafirin unuttuğu eşya için \"Eşya bulundu\": kayıp eşya defterine yazılır",
+   "Aynı bilgi Room Plan'da: oda numarasının yanındaki kırmızı nokta = kirli",
+   "Resepsiyon de oda numarasına tıklayarak temiz / kirli durumunu değiştirebilir",
+   "Check-out yapılan oda otomatik kirliye düşer"
+  ]
+ },
+ "dogum-gunleri-ve-toplu-mesaj": {
+  "baslik": "Doğum günleri, önemli günler ve toplu mesaj",
+  "kisa": "Misafirle bağı koparmamak",
+  "bolumler": [
+   "Doğum günü listesini açmak",
+   "Kutlama mesajı ve hediye kodu",
+   "WhatsApp ile tek tıkla kutlama",
+   "Önemli günlerde toplu mesaj",
+   "Ticari ileti onayı"
+  ],
+  "anlatim": [
+   "Menüden \"Doğum günleri\"ni açın",
+   "İlk kullanımda özellik kapalıdır. \"Misafirlerin doğum günlerini listele\" kutusunu işaretleyin.",
+   "Mesaj metnini yazın. {ad} yerine misafirin adı, {otel} yerine otelinizin adı gelir.",
+   "İsterseniz hediye yazın: her misafire kendine özel indirim kodu üretilir",
+   "Bugün doğum günü olan misafirler listelenir (geçmişte otelde kalmış herkes)",
+   "\"WhatsApp ile kutla\": hazır mesajla WhatsApp açılır, siz Gönder'e basarsınız",
+   "Misafir \"Kutlandı\" olarak işaretlendi; aynı kişiye iki kez gönderilmez",
+   "Ana ekranda ve zilde de \"bugün doğum günü olan misafirler\" uyarısı çıkar",
+   "Bayramlar, yılbaşı gibi günlerde ana ekranda kutlama gösterilir (Tanımlamalar › Otel bilgileri)",
+   "Menüden \"Toplu mesaj\": rezervasyonlardaki telefonlardan kendiliğinden oluşan misafir rehberi",
+   "Üstte: rehberdeki kişi sayısı, ticari ileti onayı veren ve mesaj istemeyenler",
+   "Yaklaşan önemli günlerden birine dokunun: hazır mesaj forma gelir",
+   "Mesajı dilediğiniz gibi değiştirin. Altta örnek görünür.",
+   "Kanunen yalnız ticari ileti onayı verenlere gönderilir (önerilen ayar açık)",
+   "\"Sırayla WhatsApp\" ücretsizdir: program her kişi için mesajı hazırlar, siz gönderirsiniz",
+   "Gönderim ekranı: sıradaki kişi, hazır mesaj ve büyük \"WhatsApp'ta aç\" düğmesi",
+   "Gönderdikten sonra program kendiliğinden sıradaki kişiye geçer; \"Atla\" ile geçebilirsiniz",
+   "Otomatik gönderim (SMS / WhatsApp Business) için \"WhatsApp / SMS mesajları\" ek modülü gerekir"
+  ]
+ },
+ "kbs-jandarma-bildirimi": {
+  "baslik": "KBS: Jandarma kimlik bildirimi",
+  "kisa": "Konaklayanları yasal olarak bildirmek",
+  "bolumler": [
+   "KBS ekranındaki özet kutular",
+   "Girişi yapılmamış kayıtlar",
+   "Elle ya da otomatik bildirim",
+   "Kimlik bilgisi eksik misafirler",
+   "Jandarma bağlantı ayarları"
+  ],
+  "anlatim": [
+   "Menüden \"KBS\"yi açın",
+   "Üstte dört kutu: KBS'den çıkışı yapılmamış, girişi yapılmamış, konaklayan ve kimliği eksik kişi sayısı",
+   "Listede Jandarma'ya henüz bildirilmemiş misafirler. Giriş saati check-in saatinden gelir.",
+   "Bağlantı kuruluysa \"Girişi bildir\" misafiri Jandarma'ya gönderir; sonuç \"Durum\" sütununda görünür",
+   "Bildirimi KBS sitesinden kendiniz yaptıysanız \"Bildirildi say\" ile işaretleyin",
+   "Kayıt listeden düştü, sayı azaldı",
+   "\"Sıradakileri şimdi gönder\": bekleyen tüm girişleri ve çıkışları tek seferde gönderir",
+   "Check-out yapılan misafirin çıkışı da bildirilir; yapılamayanlar burada listelenir",
+   "\"Kimlik bilgisi eksik konaklayanlar\": rezervasyonda kimliği girilmemiş kişiler. Hepsi tamamsa boş kalır.",
+   "Bağlantı bilgileri: tesis kodu, yetkili T.C. kimlik no ve web servis şifresi",
+   "Bunlar Jandarma KBS sitesinde \"Web Servis İşlemleri\" bölümünden alınır (KBS giriş şifresi değildir)",
+   "Kaydedip \"Bağlantıyı test et\" ile deneyin. Otomatik bildirim modunu program yöneticisi açar.",
+   "Otomatik modda check-in ve check-out yapıldığında bildirim kendiliğinden gider"
+  ]
+ },
+ "kasa-ve-gun-sonu": {
+  "baslik": "Kasa ve gün sonu",
+  "kisa": "Para hesabı ve günün kapatılması",
+  "bolumler": [
+   "Kasa defteri: nakit giriş-çıkış",
+   "Gider ve bankaya yatan para",
+   "Vardiya sonu: kasamı kapat ve teslim et",
+   "Gün sonundan önce açık işler",
+   "Günü kapatmak ve çıktı almak"
+  ],
+  "anlatim": [
+   "Menüden \"Kasa\"yı açın",
+   "Kasa = nakit tahsilatlar + kasaya girişler − giderler − bankaya yatanlar",
+   "Kart, havale ve mail order kasaya değil bankaya gider; onlar Tahsilat raporunda görünür",
+   "Gider girmek için: işlem \"Kasadan çıkış\", tutar ve açıklama",
+   "Gider listeye eklendi, kasa bakiyesi düştü. Bankaya yatırılan nakit de buradan girilir.",
+   "Tarih aralığı seçip \"Yazdır\" ile kasa defterinin çıktısını alabilirsiniz",
+   "Menüden \"Gün sonu\": her kullanıcı vardiya sonunda kendi kasasını kapatır",
+   "\"Kasam\": son teslimden beri sizin aldığınız ödemeler, türlerine göre",
+   "Kasadaki parayı sayın ve \"Sayılan nakit\"e yazın; fark varsa program gösterir",
+   "\"Kasamı kapat ve teslim et\": teslim kaydı ve fişi oluşur, yeni vardiya sıfırdan başlar",
+   "Kasa teslim fişi açılır: sayılan para, fark ve imza alanları. Yazdırıp imzalatın.",
+   "Teslim edilmemiş diğer kullanıcıların kasaları da listede görünür",
+   "\"Gün sonundan önce\": çıkışı yapılmamış, girişi yapılmamış misafirler gibi açık işler",
+   "Misafir ayrıldıysa \"Çıkış yap\", kalıyorsa \"Yarına uzat\"",
+   "Gelmeyen misafirler için rezervasyonu açıp \"No show\" ya da iptal işlemi yapılır",
+   "Kontrol raporları: check-out folyoları, konaklayanlar, ekstra satış ve tahsilat",
+   "\"Gün kapanışı çıktısı\": günün özeti, tahsilatlar ve kasa tek sayfada",
+   "Her şey tamamsa \"Günü kapat\": program iş gününü yarına geçirir. Gerekirse geri alınabilir.",
+   "Gün kapandı; listeler, yeni rezervasyon ve gün kapanışı artık yarına göre açılır",
+   "En altta: \"Gün sonu aldınız mı?\" hatırlatmasının saati ayarlanır (otel ve restoran ayrı)"
+  ]
+ },
+ "raporlar": {
+  "baslik": "Raporlar",
+  "kisa": "Otelin rakamlarını görmek",
+  "bolumler": [
+   "Raporlar ekranı",
+   "Tahsilat ve kullanıcı performansı",
+   "Kanal ve oda performansı",
+   "Doluluk ve ADR (rapor şifresi)",
+   "Geçen yılla karşılaştırma"
+  ],
+  "anlatim": [
+   "Menüden \"Raporlar\"ı açın. Raporlar gruplar hâlinde kutularda.",
+   "Önbüro, kasa ve restoran raporları tek ekranda; kutuya tıklayınca rapor açılır",
+   "Seçilen tarihlerde alınan tüm ödemeler: nakit, kart, havale ayrı ayrı",
+   "Üstteki tarih kutularından aralığı değiştirip \"Göster\"e basın; \"Yazdır\" ile çıktı alın",
+   "Hangi kullanıcı kaç rezervasyon girdi, ne kadar ödeme aldı",
+   "Rezervasyonların hangi kanaldan geldiği: walk-in, telefon, web sitesi, acenta...",
+   "Komisyonlu kanallarda ödenen komisyon da görünür",
+   "Her odanın kaç gece dolu kaldığı, doluluk oranı ve getirdiği gelir",
+   "Herhangi bir günün giriş ve çıkış listesi; yazdırıp resepsiyonda kullanabilirsiniz",
+   "Gelir raporları: \"Doluluk ve ADR\" ve \"Geçen yılla karşılaştırma\" ayrı bir rapor şifresiyle korunabilir",
+   "Rapor şifresini yazın (yönetici Şifre değiştir ekranından belirler)",
+   "Gece gece doluluk yüzdesi, oda geliri ve ortalama oda fiyatı (ADR)",
+   "Şifre belirlenmemişse sarı uyarı çıkar: \"Rapor şifresi belirle\" ile yalnız yöneticinin görmesini sağlayın",
+   "Şifre girilince rapor 2 saat açık kalır, sonra yeniden sorulur",
+   "Raporlar varsayılan olarak son 3 ayı gösterir; eski kayıtlar silinmez"
+  ]
+ }
+}
