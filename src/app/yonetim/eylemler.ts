@@ -171,11 +171,16 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
     });
   }
   const bitis = m(f, "kampanyaBitis", 10);
-  const ga = m(f, "gaOlcumKimligi", 30), ads = m(f, "adsKimligi", 30);
-  if (ga && !/^G-[A-Z0-9]+$/.test(ga)) return { hata: "Analytics ölçüm kimliği G- ile başlamalı (ör. G-ABC123XYZ)." };
-  const gtm = m(f, "gtmKimligi", 30).toUpperCase().replace(/.*(GTM-[A-Z0-9]+).*/, "$1");
-  if (gtm && !/^GTM-[A-Z0-9]+$/.test(gtm)) return { hata: "Google etiketi kimliği GTM- ile başlamalı (ör. GTM-K7N3ZZGQ)." };
-  if (ads && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
+  // Kimlikler: kodun tamamı yapıştırılsa da içinden ayıklanır; GTM- kodu Analytics kutusuna yazılsa da doğru yere gider
+  const ham = (k: string) => m(f, k, 3000).toUpperCase();
+  const bul = (re: RegExp, ...k: string[]) => k.map((x) => ham(x).match(re)?.[0] ?? "").find(Boolean) ?? "";
+  const gtm = bul(/GTM-[A-Z0-9]+/, "gtmKimligi", "gaOlcumKimligi");
+  const ga = bul(/\bG-[A-Z0-9]+/, "gaOlcumKimligi", "gtmKimligi");
+  const ads = bul(/AW-\d+/, "adsKimligi");
+  const gaHam = m(f, "gaOlcumKimligi", 3000), gtmHam = m(f, "gtmKimligi", 3000);
+  if (gaHam && !ga && !gtm) return { hata: "Analytics ölçüm kimliği G- ile başlamalı (ör. G-ABC123XYZ)." };
+  if (gtmHam && !gtm && !ga) return { hata: "Google etiketi kimliği GTM- ile başlamalı (ör. GTM-K7N3ZZGQ)." };
+  if (m(f, "adsKimligi") && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
   const sc = m(f, "searchConsoleKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
   await ayarlariKaydet({
     firmaAdi: m(f, "firmaAdi", 80) || "Portisoft",
