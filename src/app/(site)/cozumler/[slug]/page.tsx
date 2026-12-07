@@ -24,8 +24,8 @@ export default async function CozumSayfasi({ params }: { params: Promise<{ slug:
   const a = await ayarlariGetir();
   return (
     <>
-      <JsonLd veri={yolJsonLd([{ ad: "Otel Programı", yol: "/otel-programi" }, { ad: c.baslik, yol: `/cozumler/${c.slug}` }])} />
-      <SayfaUst baslik={c.h1} metin={c.giris} yol={[{ ad: "Otel Programı", yol: "/otel-programi" }, { ad: c.baslik, yol: `/cozumler/${c.slug}` }]} />
+      <JsonLd veri={yolJsonLd([{ ad: "Özellikler", yol: "/ozellikler" }, { ad: c.baslik, yol: `/cozumler/${c.slug}` }])} />
+      <SayfaUst baslik={c.h1} metin={c.giris} yol={[{ ad: "Özellikler", yol: "/ozellikler" }, { ad: c.baslik, yol: `/cozumler/${c.slug}` }]} />
       <section className="bolum bolum-beyaz">
         <div className="kap izgara izgara-2" style={{ alignItems: "center", gap: 48 }}>
           <div className="izgara" style={{ gap: 18 }}>
@@ -35,14 +35,14 @@ export default async function CozumSayfasi({ params }: { params: Promise<{ slug:
                 <div><h2 style={{ fontSize: "1.15rem", marginBottom: 4 }}>{m.b}</h2><p>{m.m}</p></div>
               </div>
             ))}
-            <div><Link href="/demo" className="btn btn-ana btn-buyuk">Ücretsiz demo iste</Link></div>
+            <div><Link href="/demo" className="btn btn-ana btn-buyuk">Ücretsiz deneyin</Link></div>
           </div>
           <div className="ozellik-resim"><img src={c.resim} alt={`${c.baslik} ekranı`} width={1400} height={875} /></div>
         </div>
       </section>
       <section className="bolum">
         <div className="kap">
-          <div className="ust-baslik"><h2>Programdaki diğer özellikler</h2><p><Link href="/otel-programi">Tüm özellikleri ve paketleri görün</Link></p></div>
+          <div className="ust-baslik"><h2>Programdaki diğer özellikler</h2><p><Link href="/ozellikler">Tüm özellikleri ve paketleri görün</Link></p></div>
           <DigerOzellikler />
         </div>
       </section>

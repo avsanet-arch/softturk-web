@@ -1,18 +1,18 @@
-# Softturk web sitesini derler ve "softturk-web-derleme" sürümüne yükler.
+# Portisoft web sitesini derler ve "portisoft-web-derleme" sürümüne yükler.
 # Sunucu hazır derlemeyi indirir: deploy/guncelle.sh
-name: Softturk web sitesi
+name: Portisoft web sitesi
 
 on:
   push:
     branches: [main]
-    paths-ignore: ["referans-listesi.txt", "**.md"]
+    paths-ignore: ["**.md"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: softturk-web
+  group: portisoft-web
   cancel-in-progress: true
 
 jobs:
@@ -39,16 +39,16 @@ jobs:
           mkdir -p "$S/node_modules" && rm -rf "$S/node_modules/bcryptjs" && cp -r node_modules/bcryptjs "$S/node_modules/"
           cp deploy/baslat.js "$S/"
           echo "$GITHUB_SHA" > "$S/KAYNAK"
-          tar czf /tmp/softturk-web.tar.gz -C "$S" .
+          tar czf /tmp/portisoft-web.tar.gz -C "$S" .
       - name: Yükle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view softturk-web-derleme >/dev/null 2>&1 || \
-            gh release create softturk-web-derleme --title "Softturk web sitesi derlemesi" --notes "main dalının son derlemesi (otomatik)." --latest=false
+          gh release view portisoft-web-derleme >/dev/null 2>&1 || \
+            gh release create portisoft-web-derleme --title "Portisoft web sitesi derlemesi" --notes "main dalının son derlemesi (otomatik)." --latest=false
           for i in 1 2 3 4 5; do
-            gh release upload softturk-web-derleme /tmp/softturk-web.tar.gz --clobber && break
+            gh release upload portisoft-web-derleme /tmp/portisoft-web.tar.gz --clobber && break
             if [ "$i" = 5 ]; then echo "Yükleme 5 denemede başarısız"; exit 1; fi
             echo "Yükleme başarısız, $((i * 15)) sn sonra yeniden denenecek ($i/5)"; sleep $((i * 15))
           done
-          gh release edit softturk-web-derleme --target "$GITHUB_SHA" --notes "Softturk web sitesi son derlemesi. Kaynak: $GITHUB_SHA"
+          gh release edit portisoft-web-derleme --target "$GITHUB_SHA" --notes "Portisoft web sitesi son derlemesi. Kaynak: $GITHUB_SHA"

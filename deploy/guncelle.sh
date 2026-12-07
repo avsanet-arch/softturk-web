@@ -1,17 +1,17 @@
 #!/bin/sh
-# Softturk web sitesini sunucuda kurar / günceller.
+# Portisoft web sitesini sunucuda kurar / günceller.
 # Site sunucuda derlenmez: GitHub'da derlenen hazır paket indirilir (bkz. .github/workflows/derleme.yml).
 #
 # Kullanım (Terminal'de):
-#   sh ~/softturk-web-kod/deploy/guncelle.sh
+#   sh ~/portisoft-web-kod/deploy/guncelle.sh
 #
-# Site klasörü varsayılan ~/softturk-site (SITE_KLASORU ile değişir).
-# Klasördeki "veri" (referanslar, yazılar, talepler, yüklenen resimler) ve ".env" dosyasına dokunulmaz.
+# Site klasörü varsayılan ~/portisoft-site (SITE_KLASORU ile değişir).
+# Klasördeki "veri" (yazılar, videolar, talepler, yüklenen resimler) ve ".env" dosyasına dokunulmaz.
 set -e
 
-HEDEF="${SITE_KLASORU:-$HOME/softturk-site}"
+HEDEF="${SITE_KLASORU:-$HOME/portisoft-site}"
 UYGULAMA=$(basename "$HEDEF")   # cPanel > Setup Node.js App'teki "Application root"
-API="https://api.github.com/repos/avsanet-arch/softturk-web/releases/tags/softturk-web-derleme"
+API="https://api.github.com/repos/avsanet-arch/softturk-web/releases/tags/portisoft-web-derleme"
 TOKEN_FILE="${GITHUB_TOKEN_FILE:-$HOME/.github-token}"
 if [ ! -s "$TOKEN_FILE" ]; then
   echo "GitHub anahtarı bulunamadı: $TOKEN_FILE (otel programı kurulumundaki anahtar kullanılır)"
@@ -22,7 +22,7 @@ TOKEN=$(cat "$TOKEN_FILE")
 echo "1/3 Hazır derleme indiriliyor"
 TMP=$(mktemp -d)
 ASSET=$(curl -fsSL -H "Authorization: Bearer $TOKEN" "$API" | grep -o '"url": *"https://api.github.com/repos/[^"]*/releases/assets/[0-9]*"' | head -1 | sed 's/.*"\(https[^"]*\)"/\1/')
-if [ -z "$ASSET" ]; then echo "Hazır derleme bulunamadı (GitHub > Actions > Softturk web sitesi)."; rm -rf "$TMP"; exit 1; fi
+if [ -z "$ASSET" ]; then echo "Hazır derleme bulunamadı (GitHub > Actions > Portisoft web sitesi)."; rm -rf "$TMP"; exit 1; fi
 LOC=$(curl -fsS -o /dev/null -w '%{redirect_url}' -H "Authorization: Bearer $TOKEN" -H "Accept: application/octet-stream" "$ASSET")
 if [ -z "$LOC" ]; then echo "Hazır derleme indirilemedi."; rm -rf "$TMP"; exit 1; fi
 curl -fsSL -o "$TMP/s.tgz" "$LOC"
@@ -53,6 +53,15 @@ rm -rf "$TMP"
 chmod 700 "$HEDEF/veri"
 
 echo "3/3 Site yeniden başlatılıyor"
+# VPS (systemd, bkz. deploy/vps/kur.sh): servis yeniden başlatılır, cPanel adımları atlanır
+if [ -f /etc/systemd/system/portisoft-web.service ]; then
+  if [ "$(id -u)" = 0 ]; then systemctl restart portisoft-web; else sudo -n systemctl restart portisoft-web; fi \
+    && echo "   portisoft-web servisi yeniden başlatıldı." \
+    || echo "   Uyarı: servis yeniden başlatılamadı (sudo systemctl restart portisoft-web)."
+  [ -s "$HEDEF/veri/yonetici.json" ] || echo "Yönetim şifresi henüz yok: cd $HEDEF && node scripts/sifre.mjs"
+  echo "Tamam."
+  exit 0
+fi
 # Node'u bul: önce PATH, sonra cPanel uygulamasının sanal ortamı, sonra CloudLinux'un hazır sürümleri
 NODE=$(command -v node 2>/dev/null || true)
 if [ -z "$NODE" ]; then

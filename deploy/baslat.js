@@ -1,6 +1,6 @@
-// cPanel "Application startup file": siteyi başlatır, başlama / çökme / kapatılma olaylarını softturk.log'a yazar.
+// cPanel "Application startup file": siteyi başlatır, başlama / çökme / kapatılma olaylarını portisoft.log'a yazar.
 // (Bu sunucudaki Node yükleyicisi cPanel'deki log dosyası ayarını kullanmıyor.)
-const fs = require("fs"), dosya = __dirname + "/softturk.log";
+const fs = require("fs"), dosya = __dirname + "/portisoft.log";
 const yaz = (s) => { try { fs.appendFileSync(dosya, new Date().toISOString() + " " + s + "\n"); } catch {} };
 for (const k of ["log", "info", "warn", "error"]) { const o = console[k]; console[k] = (...a) => { yaz(k + ": " + a.map(String).join(" ")); o(...a); }; }
 process.on("uncaughtException", (e) => { yaz("CÖKME: " + ((e && e.stack) || e)); process.exit(1); });

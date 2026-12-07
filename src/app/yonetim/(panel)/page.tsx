@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { referanslar, talepler, yazilar, ayarlariGetir } from "@/lib/veri";
+import { videolar, talepler, yazilar, ayarlariGetir } from "@/lib/veri";
 
-const TUR: Record<string, string> = { demo: "Demo", reklam: "Demo (reklam)", web: "Web teklifi", iletisim: "İletişim" };
+const TUR: Record<string, string> = { demo: "Demo", reklam: "Demo (reklam)", deneme: "Deneme", iletisim: "İletişim", web: "Web sitesi" };
 
 export default async function Ozet() {
-  const [t, r, y, a] = await Promise.all([talepler(), referanslar(true), yazilar(true), ayarlariGetir()]);
+  const [t, r, y, a] = await Promise.all([talepler(), videolar(true), yazilar(true), ayarlariGetir()]);
   const otuzGun = Date.now() - 30 * 864e5;
   const son30 = t.filter((x) => Date.parse(x.tarih) > otuzGun);
   const eksik = [
@@ -26,7 +26,7 @@ export default async function Ozet() {
       <div className="ozet-kartlar">
         <div className="kart"><b>{t.filter((x) => !x.okundu).length}</b>Okunmamış talep</div>
         <div className="kart"><b>{son30.length}</b>Son 30 gün talep</div>
-        <div className="kart"><b>{r.length}</b>Referans / proje</div>
+        <div className="kart"><b>{r.length}</b>Video</div>
         <div className="kart"><b>{y.length}</b>Blog yazısı</div>
       </div>
       <h2 style={{ fontSize: "1.2rem" }}>Son talepler</h2>

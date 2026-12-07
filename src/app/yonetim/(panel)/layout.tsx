@@ -15,7 +15,8 @@ export default async function Panel({ children }: { children: React.ReactNode })
         <nav>
           <Link href="/yonetim"><Ikon ad="grafik" boyut={18} /> Özet</Link>
           <Link href="/yonetim/talepler"><Ikon ad="mesaj" boyut={18} /> Talepler {yeni > 0 && <span className="sayac">{yeni}</span>}</Link>
-          <Link href="/yonetim/referanslar"><Ikon ad="web" boyut={18} /> Referanslar / projeler</Link>
+          <Link href="/yonetim/referanslar"><Ikon ad="web" boyut={18} /> Yaptığımız işler</Link>
+          <Link href="/yonetim/videolar"><Ikon ad="oynat" boyut={18} /> Videolar</Link>
           <Link href="/yonetim/yazilar"><Ikon ad="fatura" boyut={18} /> Blog yazıları</Link>
           <Link href="/yonetim/ayarlar"><Ikon ad="kod" boyut={18} /> Ayarlar</Link>
         </nav>

@@ -8,7 +8,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.googleadservices.com",
-  "frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com",
+  "frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com",
+  "media-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -43,7 +44,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/admin", destination: "/yonetim", permanent: false }];
+    return [
+      { source: "/admin", destination: "/yonetim", permanent: false },
+      { source: "/otel-programi", destination: "/ozellikler", permanent: true },
+      { source: "/deneme", destination: "/demo", permanent: true },
+    ];
   },
 };
 

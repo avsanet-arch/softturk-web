@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const a = await ayarlariGetir();
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${MARKA} | Otel Programı ve Web Tasarım`, template: `%s | ${MARKA}` },
-    description: "Otel, motel ve pansiyonlar için web tabanlı otel yönetim programı: oda planı, rezervasyon, otomatik KBS, kasa ve raporlar. Kurumsal web sitesi tasarımı ve SEO.",
+    title: { default: `${MARKA} | Otel ve Pansiyon Programı`, template: `%s | ${MARKA}` },
+    description: "Portisoft: otel, motel ve pansiyonlar için web tabanlı otel programı. Oda planı, rezervasyon, otomatik KBS, kasa, raporlar, restoran ve QR menü.",
     applicationName: MARKA,
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
     ...(a.searchConsoleKodu ? { verification: { google: a.searchConsoleKodu } } : {}),
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b2a3c" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f5661c" };
 
 export default function KokSablon({ children }: { children: React.ReactNode }) {
   return (

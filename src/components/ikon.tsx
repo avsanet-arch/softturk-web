@@ -32,6 +32,10 @@ const yollar: Record<string, string> = {
   hediye: "M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z",
   sihir: "M5 19L15 9M14 4v3M12.5 5.5h3M19 9v3M17.5 10.5h3M8 4v2M7 5h2",
   dunya: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9",
+  oynat: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM10 8.5v7l6-3.5z",
+  bilet: "M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v16",
+  anahtar: "M15 3a6 6 0 1 1-5.6 8.2L3 17.6V21h3.4v-2h2v-2h2l1.2-1.2A6 6 0 0 1 15 3zM16.5 7.5h.01",
+  kasik: "M7 3v8a2 2 0 0 0 4 0V3M9 13v8M17 3c-2 0-3 2.5-3 5.5S15 13 17 13v8",
 };
 
 export function Ikon({ ad, boyut = 22 }: { ad: keyof typeof yollar | string; boyut?: number }) {

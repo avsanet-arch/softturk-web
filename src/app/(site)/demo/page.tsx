@@ -4,19 +4,19 @@ import { SayfaUst } from "@/components/bolumler";
 import { TalepFormu } from "@/components/talep-formu";
 
 export const metadata = sayfaMeta({
-  baslik: "Ücretsiz Demo İste | Otel Programı",
-  aciklama: "Değişim Otel Programı'nı kendi odalarınızla görün. Formu doldurun, sizi arayalım ve ücretsiz deneme hesabınızı açalım.",
+  baslik: "Ücretsiz Deneme | Otel Programı 15 Gün Ücretsiz",
+  aciklama: "Portisoft otel programını kendi odalarınızla ücretsiz deneyin. Formu doldurun, sizi arayalım, deneme hesabınızı açalım. Kredi kartı gerekmez.",
   yol: "/demo",
 });
 
 export default function Demo() {
   return (
     <>
-      <SayfaUst baslik="Ücretsiz demo isteyin" metin="Programı kendi odalarınızla birlikte gösterelim. Formu doldurun, genellikle aynı gün içinde arıyoruz." yol={[{ ad: "Ücretsiz demo", yol: "/demo" }]} />
+      <SayfaUst baslik="Ücretsiz deneyin" metin="Programı kendi odalarınızla birlikte kuralım ve gösterelim. Formu doldurun ya da WhatsApp'tan yazın, genellikle aynı gün içinde arıyoruz." yol={[{ ad: "Ücretsiz deneme", yol: "/demo" }]} />
       <section className="bolum">
         <div className="kap izgara izgara-2" style={{ gap: 48, alignItems: "start" }}>
           <div>
-            <h2>Demoda neler olacak?</h2>
+            <h2>Denemede neler olacak?</h2>
             <div className="izgara" style={{ gap: 18, marginTop: 20 }}>
               {[
                 { i: "takvim", b: "Oda planınızı birlikte kuralım", m: "Oda tiplerinizi ve odalarınızı tanımlayıp programı kendi otelinizle görün." },

@@ -2,20 +2,21 @@
 import { useEffect, useState } from "react";
 import { donusumFormu } from "./olcum";
 
-type Tur = "demo" | "iletisim" | "web" | "reklam";
+type Tur = "demo" | "iletisim" | "deneme" | "reklam" | "web";
 
 const BASLIKLAR: Record<Tur, string> = {
-  demo: "Ücretsiz demo isteyin",
+  demo: "Ücretsiz deneme isteyin",
   iletisim: "Bize yazın",
+  deneme: "Ücretsiz deneme hesabı",
   web: "Web sitesi teklifi alın",
-  reklam: "Ücretsiz demo isteyin",
+  reklam: "Ücretsiz deneme isteyin",
 };
 
 export function TalepFormu({ tur, baslik, aciklama, sade }: { tur: Tur; baslik?: string; aciklama?: string; sade?: boolean }) {
   const [durum, setDurum] = useState<"bos" | "gonderiliyor" | "tamam" | "hata">("bos");
   const [hata, setHata] = useState("");
   const [kaynak, setKaynak] = useState("");
-  const otel = tur === "demo" || tur === "reklam";
+  const otel = tur !== "iletisim" && tur !== "web";
 
   useEffect(() => {
     // Reklam kaynağı (utm / gclid) talebe eklensin: hangi reklamdan geldiği görülsün
@@ -108,7 +109,7 @@ export function TalepFormu({ tur, baslik, aciklama, sade }: { tur: Tur; baslik?:
       </p>
       {durum === "hata" && <p className="form-hata" role="alert">{hata}</p>}
       <button className="btn btn-ana btn-buyuk" disabled={durum === "gonderiliyor"}>
-        {durum === "gonderiliyor" ? "Gönderiliyor…" : tur === "iletisim" ? "Gönder" : tur === "web" ? "Teklif iste" : "Demo iste"}
+        {durum === "gonderiliyor" ? "Gönderiliyor…" : tur === "iletisim" ? "Gönder" : tur === "web" ? "Teklif iste" : "Ücretsiz deneme iste"}
       </button>
     </form>
   );
