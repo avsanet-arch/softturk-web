@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Video } from "@/lib/veri";
 import { videoKapak, videoYolu, youtubeKimlik } from "@/lib/video";
@@ -9,13 +9,29 @@ export function VideoOynatici({ v, buyuk = true }: { v: Video; buyuk?: boolean }
   const [acik, setAcik] = useState(false);
   const yt = youtubeKimlik(v.youtube);
   const kapak = videoKapak(v);
+  const alan = useRef<HTMLDivElement>(null);
+  const tamEkran = () => {
+    const a = alan.current;
+    if (!a) return;
+    if (document.fullscreenElement) return void document.exitFullscreen();
+    // Filigran tam ekranda da görünsün diye videoyu değil kutuyu tam ekran yapıyoruz;
+    // iPhone yalnız videonun kendi tam ekranını destekler.
+    if (a.requestFullscreen) a.requestFullscreen().catch(() => {});
+    else (a.querySelector("video") as HTMLVideoElement & { webkitEnterFullscreen?: () => void })?.webkitEnterFullscreen?.();
+  };
   return (
-    <div className="video-alan">
+    <div className="video-alan" ref={alan} onContextMenu={(e) => e.preventDefault()}>
       {acik ? (
         yt ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`} title={v.baslik} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
         ) : (
-          <video src={v.mp4} controls autoPlay playsInline preload="metadata" poster={kapak || undefined} />
+          <>
+            <video src={v.mp4} controls autoPlay playsInline preload="metadata" poster={kapak || undefined} controlsList="nodownload nofullscreen" disablePictureInPicture disableRemotePlayback onDragStart={(e) => e.preventDefault()} />
+            <span className="video-filigran" aria-hidden="true">portisoft.com</span>
+            <button type="button" className="video-tamekran" onClick={tamEkran} aria-label="Tam ekran">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+            </button>
+          </>
         )
       ) : (
         <button className={`video-kapak${buyuk ? " video-kapak-buyuk" : ""}`} onClick={() => setAcik(true)} aria-label={`${v.baslik} videosunu oynat`}>
