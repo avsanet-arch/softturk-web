@@ -6,12 +6,14 @@ import { ayarlariGetir } from "@/lib/veri";
 import { firmaJsonLd, siteJsonLd, telefonLink, whatsappLink } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { Belirme } from "@/components/belirme";
+import { MobilMenu, UstGolge, UstMenu } from "@/components/ust-menu";
 
 const MENU = [
   { ad: "Otel programı", yol: "/otel-programi" },
   { ad: "Restoran & QR", yol: "/restoran-qr-menu" },
   { ad: "Web tasarım", yol: "/web-tasarim" },
   { ad: "Fiyatlar", yol: "/fiyatlar" },
+  { ad: "Canlı demo", yol: "/demo-otel" },
   { ad: "Videolar", yol: "/videolar" },
   { ad: "Yaptığımız işler", yol: "/referanslar" },
   { ad: "İletişim", yol: "/iletisim" },
@@ -29,22 +31,16 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
       <header className="ust">
         <div className="kap ust-ic">
           <Link href="/" aria-label="Portisoft ana sayfa"><Logo /></Link>
-          <nav className="ust-menu" aria-label="Ana menü">
-            {MENU.map((m) => <Link key={m.yol} href={m.yol}>{m.ad}</Link>)}
-          </nav>
+          <UstMenu menu={MENU} />
           <div className="ust-sag">
             {tel && <a className="ust-tel" href={tel}><Ikon ad="telefon" boyut={18} /> {a.telefon}</a>}
+            {a.programAdresi && <a className="ust-giris" href={a.programAdresi} rel="nofollow" title="Portisoft programına giriş"><Ikon ad="kilit" boyut={17} /> <span>Giriş</span></a>}
             <Link className="btn btn-ana" href="/demo">Ücretsiz deneyin</Link>
-            <details className="mobil-menu">
-              <summary aria-label="Menüyü aç"><Ikon ad="menu" /></summary>
-              <nav aria-label="Mobil menü">
-                {MENU.map((m) => <Link key={m.yol} href={m.yol}>{m.ad}</Link>)}
-                <Link href="/demo" className="btn btn-ana">Ücretsiz deneyin</Link>
-              </nav>
-            </details>
+            <MobilMenu menu={MENU} programAdresi={a.programAdresi} />
           </div>
         </div>
       </header>
+      <UstGolge />
       <main id="icerik">{children}</main>
       <Belirme />
       <footer className="alt">
@@ -75,6 +71,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
             <Link href="/web-tasarim">Web tasarım ve SEO</Link>
             <Link href="/referanslar">Yaptığımız işler</Link>
             <Link href="/demo">Ücretsiz deneme</Link>
+            <Link href="/demo-otel">Canlı demo (demo / demo)</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/iletisim">İletişim</Link>
             {a.programAdresi && <a href={a.programAdresi} rel="nofollow">Müşteri girişi</a>}
