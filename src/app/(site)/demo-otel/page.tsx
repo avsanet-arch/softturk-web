@@ -54,7 +54,7 @@ export default async function DemoOtel() {
               <p>Kendi odalarınızla denemek ister misiniz? Sizin için ayrı ve ücretsiz bir deneme hesabı açalım.</p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <Link className="btn btn-ana" href="/demo">Ücretsiz deneme hesabı</Link>
-                <Link className="btn btn-cizgi" href="/videolar">Yardım videoları</Link>
+                <Link className="btn btn-cizgi" href="/egitim-videolari">Eğitim videoları</Link>
               </div>
             </div>
           </div>

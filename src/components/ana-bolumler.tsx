@@ -149,7 +149,7 @@ export function Baslangic() {
   const adimlar = [
     { i: "mesaj", b: "Formu doldurun ya da arayın", m: "Oda sayınızı ve nasıl çalıştığınızı konuşalım. Size uygun paketi birlikte seçelim." },
     { i: "anahtar", b: "Kurulumu biz yapalım", m: "Odalarınızı, fiyatlarınızı ve kullanıcılarınızı tanımlıyoruz. Eski kayıtlarınızı da aktarabiliriz." },
-    { i: "oynat", b: "Ekibinize eğitim", m: "Uzaktan bağlanıp personelinize gösteriyoruz. Her ekranın sesli yardım videosu da hazır." },
+    { i: "oynat", b: "Ekibinize eğitim", m: "Uzaktan bağlanıp personelinize gösteriyoruz. Her ekranın sesli eğitim videosu da hazır." },
     { i: "hiz", b: "Aynı gün kullanmaya başlayın", m: "Program internetten çalışır. Bilgisayar, tablet ya da telefon; hiçbir şey kurmazsınız." },
   ];
   return (

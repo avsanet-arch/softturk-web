@@ -96,7 +96,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ ad: stri
   const ip = ipBul(req);
   if (videoMu) {
     if (!sitedenMi(req)) {
-      if (req.headers.get("sec-fetch-dest") === "document") return new Response(null, { status: 302, headers: { Location: "/videolar" } });
+      if (req.headers.get("sec-fetch-dest") === "document") return new Response(null, { status: 302, headers: { Location: "/egitim-videolari" } });
       return new Response("Bu video yalnız portisoft.com üzerinde izlenebilir.", { status: 403 });
     }
     const g = gunluk.get(ip);

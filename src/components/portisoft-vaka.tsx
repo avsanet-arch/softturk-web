@@ -23,7 +23,7 @@ const ZAMAN = [
   { t: "03", i: "kasa", b: "Önbüro, kasa ve raporlar", m: "Room Plan, rezervasyon, folyo, tahsilat, makbuz, gün sonu, kullanıcı yetkileri, kayıt kilidi, işlem geçmişi, iki aşamalı giriş ve gece yedeği." },
   { t: "04", i: "kalkan", b: "Resmî bildirimler", m: "Jandarma / Emniyet KBS web servisiyle otomatik kimlik bildirimi ve turizm veri bildirimi." },
   { t: "05", i: "kasik", b: "Restoran ve ek modüller", m: "QR menüden sipariş, POS, mutfak ekranı, depo ve stok; kanal e-postaları, kanal yöneticisi, rezervasyon motoru, WhatsApp / SMS, cari ve e-fatura." },
-  { t: "06", i: "yildiz", b: "Portisoft markası", m: "Program Portisoft adıyla ürünleşti: turuncu kimlik, kendi sunucusu, sesli yardım videoları ve bu web sitesi." },
+  { t: "06", i: "yildiz", b: "Portisoft markası", m: "Program Portisoft adıyla ürünleşti: turuncu kimlik, kendi sunucusu, sesli eğitim videoları ve bu web sitesi." },
 ];
 
 const GALERI = [
@@ -162,7 +162,7 @@ export function PortisoftVaka() {
             </ul>
             <div className="kahraman-dugmeler" style={{ marginTop: 26 }}>
               <Link href="/ozellikler" className="btn btn-ana">Bütün özellikler <Ikon ad="ok" boyut={18} /></Link>
-              <Link href="/videolar" className="btn btn-ince"><Ikon ad="oynat" boyut={18} /> Yardım videoları</Link>
+              <Link href="/egitim-videolari" className="btn btn-ince"><Ikon ad="oynat" boyut={18} /> Eğitim videoları</Link>
             </div>
           </div>
           <div className="vaka-sonuc-gorsel">

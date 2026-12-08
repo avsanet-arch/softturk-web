@@ -19,4 +19,4 @@ export function videoAdresi(v: { slug?: string; mp4: string; baslik: string; id:
   const dosya = v.mp4.split("/").pop()?.replace(/\.[a-z0-9]+$/i, "") || "";
   return dosya.replace(/^[a-z]?\d+[-_]/i, "") || slugYap(v.baslik) || v.id;
 }
-export const videoYolu = (v: Parameters<typeof videoAdresi>[0]) => `/videolar/${videoAdresi(v)}`;
+export const videoYolu = (v: Parameters<typeof videoAdresi>[0]) => `/egitim-videolari/${videoAdresi(v)}`;

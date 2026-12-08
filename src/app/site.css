@@ -295,11 +295,17 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .bos-kutu { text-align: center; padding: 48px 24px; border: 2px dashed var(--cizgi); border-radius: var(--r); color: var(--soluk); background: #fff; }
 
 /* Yazı / içerik sayfası */
-.sayfa-ust { background: radial-gradient(800px 300px at 90% -20%, rgba(255,214,120,.4), transparent 60%), linear-gradient(140deg, #ff9133, #f5661c 55%, #d9430a); color: #fff6ef; padding: 64px 0 56px; }
-.sayfa-ust h1 { color: #fff; max-width: 860px; }
-.sayfa-ust p { font-size: 1.12rem; max-width: 720px; margin: 0; }
-.yol { font-size: .88rem; margin-bottom: 14px; color: #ffe3cf; }
-.yol a { color: #ffe9da; text-decoration: none; }
+.sayfa-ust { position: relative; overflow: hidden; isolation: isolate; color: #d4d6e2; padding: 64px 0 70px; background: radial-gradient(760px 360px at 88% -10%, rgba(255,106,19,.45), transparent 62%), radial-gradient(520px 300px at 6% 120%, rgba(255,154,61,.18), transparent 60%), linear-gradient(155deg, #141729, #1b1f33 55%, #2a1f2a); }
+.sayfa-ust::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 0%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 70% 0%, #000 20%, transparent 75%); }
+.sayfa-ust::after { content: ""; position: absolute; z-index: -1; right: -60px; top: 50%; width: 340px; height: 340px; transform: translateY(-50%); border-radius: 50%; border: 1px solid rgba(255,154,61,.25); box-shadow: 0 0 0 40px rgba(255,154,61,.04), 0 0 0 90px rgba(255,154,61,.03); animation: sayfa-halka 14s ease-in-out infinite alternate; }
+@keyframes sayfa-halka { to { transform: translateY(-46%) scale(1.06); } }
+.sayfa-ust h1 { color: #fff; max-width: 860px; font-size: clamp(2rem, 4.4vw, 3.2rem); letter-spacing: -.02em; margin-bottom: 14px; }
+.sayfa-ust h1::after { content: ""; display: block; width: 72px; height: 5px; margin-top: 16px; border-radius: 4px; background: linear-gradient(90deg, #ff9a3d, #e8480c); }
+.sayfa-ust p { font-size: 1.12rem; max-width: 720px; margin: 0; color: #d4d6e2; }
+.yol { font-size: .88rem; margin-bottom: 16px; color: #b9bdd0; display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); }
+.yol a { color: #e6e7ef; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .sayfa-ust::after { animation: none; } }
+@media (max-width: 640px) { .sayfa-ust { padding: 44px 0 50px; } .sayfa-ust::after { width: 220px; height: 220px; right: -110px; } }
 .yol a:hover { text-decoration: underline; }
 .makale { max-width: 760px; margin: 0 auto; }
 .makale h2 { font-size: 1.55rem; margin-top: 1.6em; }
@@ -959,3 +965,83 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .duyuru-bandi button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; opacity: .75; }
 .duyuru-bandi button:hover { opacity: 1; background: rgba(255,255,255,.12); }
 @media (max-width: 640px) { .duyuru-bandi { font-size: .82rem; justify-content: flex-start; padding: 0 40px 0 12px; } .duyuru-bandi a { text-align: left; } }
+
+/* ---- Eğitim videoları merkezi ---- */
+.egitim-kahraman { position: relative; overflow: hidden; color: #fff; padding: 46px 0 120px; background: radial-gradient(900px 420px at 85% 0%, rgba(255,106,19,.38), transparent 60%), radial-gradient(700px 380px at 0% 100%, rgba(255,154,61,.16), transparent 60%), linear-gradient(160deg, #141729, #1b1f33 55%, #2a1f2a); }
+.egitim-kahraman::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(180deg, #000, transparent 85%); pointer-events: none; }
+.egitim-kahraman .kap { position: relative; z-index: 1; }
+
+.egitim-kahraman h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 14px 0 12px; letter-spacing: -.02em; }
+.egitim-kahraman p { color: #d4d6e2; font-size: 1.12rem; max-width: 720px; }
+.rozet-koyu { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; background: rgba(255,255,255,.1); color: #ffc49a; border: 1px solid rgba(255,255,255,.14); }
+.egitim-sayilar { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.egitim-sayilar div { display: flex; flex-direction: column; padding: 14px 20px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); min-width: 130px; }
+.egitim-sayilar b { font: 800 1.7rem/1.1 Manrope, system-ui, sans-serif; color: #fff; }
+.egitim-sayilar span { color: #b9bdd0; font-size: .86rem; }
+.egitim-kahraman-dugme { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.program-kartlari { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: -80px; position: relative; z-index: 2; }
+.program-kart { position: relative; display: flex; flex-direction: column; padding: 26px; border-radius: 22px; background: #fff; border: 1px solid #eceef3; box-shadow: 0 20px 50px rgba(27,31,51,.12); text-decoration: none; color: var(--yazi); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.program-kart::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, #ff9a3d, #e8480c); }
+.program-restoran::before { background: linear-gradient(90deg, #f5b301, #e86a0c); }
+.program-yurt::before { background: linear-gradient(90deg, #7c8cff, #4b5bd6); }
+a.program-kart:hover { transform: translateY(-4px); box-shadow: 0 28px 60px rgba(27,31,51,.18); }
+.program-kart.pasif { opacity: .85; }
+.program-ikon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #ff9a3d, #e8480c); box-shadow: 0 10px 22px rgba(232,72,12,.3); }
+.program-restoran .program-ikon { background: linear-gradient(135deg, #f5b301, #e86a0c); }
+.program-yurt .program-ikon { background: linear-gradient(135deg, #7c8cff, #4b5bd6); box-shadow: 0 10px 22px rgba(75,91,214,.3); }
+.program-kisa { margin-top: 16px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--soluk); }
+.program-kart h2 { font-size: 1.45rem; margin: 4px 0 8px; }
+.program-kart p { color: var(--soluk); font-size: .95rem; flex: 1; }
+.program-alt { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0f2f5; font-size: .9rem; color: var(--soluk); }
+.program-alt b { color: var(--lacivert); }
+.program-alt .yakinda { color: #4b5bd6; background: #eef0ff; padding: 3px 10px; border-radius: 99px; font-size: .8rem; }
+.program-git { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #e8480c; }
+a.program-kart:hover .program-git svg { transform: translateX(3px); }
+.program-git svg { transition: transform .2s; }
+.egitim-baslangic { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; margin: 44px 0 10px; padding: 26px 30px; border-radius: 22px; background: linear-gradient(120deg, #fff6ef, #fff); border: 1px solid #ffe1cc; }
+.egitim-baslangic h2 { margin: 8px 0 4px; font-size: 1.5rem; }
+.egitim-baslangic p { color: var(--soluk); margin: 0; }
+.egitim-baslangic ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.egitim-baslangic a { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #f1e3d8; text-decoration: none; color: var(--yazi); transition: border-color .2s, transform .2s; }
+.egitim-baslangic a:hover { border-color: #ff6a13; transform: translateY(-2px); }
+.egitim-baslangic a > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.egitim-baslangic small { color: var(--soluk); }
+.sira { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff9a3d, #e8480c); }
+.egitim-liste { margin-top: 40px; }
+.egitim-arac { position: sticky; top: 70px; z-index: 5; display: grid; gap: 12px; padding: 14px 0; background: linear-gradient(180deg, var(--zemin, #f6f8fa) 80%, transparent); }
+.egitim-ara { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 16px; background: #fff; border: 1.5px solid #e1e8ed; box-shadow: 0 8px 24px rgba(27,31,51,.06); color: var(--soluk); transition: border-color .2s, box-shadow .2s; }
+.egitim-ara:focus-within { border-color: #ff6a13; box-shadow: 0 0 0 4px rgba(255,106,19,.12); }
+.egitim-ara input { flex: 1; border: 0; outline: 0; background: transparent; padding: 15px 0; font-size: 1.02rem; color: var(--yazi); }
+.egitim-sekme { display: flex; flex-wrap: wrap; gap: 8px; }
+.egitim-sekme button { border: 1.5px solid #e1e8ed; background: #fff; color: var(--lacivert); padding: 8px 14px; border-radius: 99px; font-weight: 700; cursor: pointer; transition: all .2s; }
+.egitim-sekme button small { margin-left: 4px; font-weight: 700; color: var(--soluk); }
+.egitim-sekme button.secili { background: #1b1f33; border-color: #1b1f33; color: #fff; }
+.egitim-sekme button.secili small { color: #ffb37a; }
+.egitim-sekme button:disabled { opacity: .55; cursor: default; }
+.egitim-sonuc { color: var(--soluk); margin: 6px 0 0; }
+.egitim-grup { margin-top: 34px; scroll-margin-top: 170px; }
+.egitim-grup header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2px solid #f0f2f5; }
+.egitim-grup h2 { font-size: 1.35rem; margin: 0; }
+.egitim-grup header span { color: var(--soluk); font-size: .9rem; }
+.egitim-grup header b { color: #e8480c; margin-right: 6px; }
+.ders-izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.ders-kart { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #eceef3; text-decoration: none; color: var(--yazi); transition: transform .2s, box-shadow .2s; }
+.ders-kart:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(27,31,51,.12); }
+.ders-kapak { position: relative; aspect-ratio: 16 / 9; background: #1b1f33; overflow: hidden; }
+.ders-kapak img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.ders-kart:hover .ders-kapak img { transform: scale(1.05); }
+.ders-oynat { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; transform: translate(-50%, -50%) scale(.9); background: rgba(255,106,19,.92); color: #fff; opacity: 0; transition: opacity .2s, transform .2s; }
+.ders-kart:hover .ders-oynat { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.ders-govde { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.ders-govde b { font-size: .98rem; line-height: 1.3; }
+.ders-govde small { color: var(--soluk); font-size: .84rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.egitim-mufredat { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.egitim-mufredat a { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #eceef3; text-decoration: none; color: var(--yazi); transition: border-color .2s; }
+.egitim-mufredat a:hover { border-color: #ff6a13; }
+.egitim-mufredat a > span:last-child { display: flex; flex-direction: column; }
+.egitim-mufredat small { color: var(--soluk); }
+@media (max-width: 1100px) { .ders-izgara { grid-template-columns: repeat(3, 1fr); } .egitim-baslangic { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .program-kartlari { grid-template-columns: 1fr; } .egitim-baslangic ol { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .ders-izgara { grid-template-columns: repeat(2, 1fr); gap: 12px; } .egitim-arac { top: 62px; } }
+@media (max-width: 420px) { .ders-izgara { grid-template-columns: 1fr; } }
+.egitim-kahraman.program-otel, .egitim-kahraman.program-restoran, .egitim-kahraman.program-yurt { padding-bottom: 64px; }

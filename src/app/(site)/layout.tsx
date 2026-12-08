@@ -15,7 +15,7 @@ const MENU = [
   { ad: "Web tasarım", yol: "/web-tasarim" },
   { ad: "Fiyatlar", yol: "/fiyatlar" },
   { ad: "Canlı demo", yol: "/demo-otel" },
-  { ad: "Videolar", yol: "/videolar" },
+  { ad: "Eğitim videoları", yol: "/egitim-videolari" },
   { ad: "Yaptığımız işler", yol: "/referanslar" },
   { ad: "İletişim", yol: "/iletisim" },
 ];
@@ -58,7 +58,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
             <Link href="/restoran-qr-menu">Restoran ve QR menü</Link>
             <Link href="/ek-moduller">Ek modüller</Link>
             <Link href="/fiyatlar">Fiyatlar ve paketler</Link>
-            <Link href="/videolar">Yardım videoları</Link>
+            <Link href="/egitim-videolari">Eğitim videoları</Link>
           </div>
           <div>
             <h4>Çözümler</h4>

@@ -29,7 +29,7 @@ export default async function Restoran() {
             <p>Otelinizin restoranı, barı ve oda servisi Portisoft'un içinde. Misafir karekodu okutur, siparişini verir; mutfak sesli uyarıyla görür, hesap odasına yazılır, stok kendiliğinden düşer.</p>
             <div className="kahraman-dugmeler">
               <Link href="/demo" className="btn btn-ana btn-buyuk">Ücretsiz deneyin <Ikon ad="ok" boyut={18} /></Link>
-              <Link href="/videolar" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Videoları izleyin</Link>
+              <Link href="/egitim-videolari/program/restoran" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Eğitim videolarını izleyin</Link>
             </div>
             <ul className="kahraman-maddeler">
               <li><Ikon ad="tik" boyut={16} /> Uygulama indirmeden QR menü</li>

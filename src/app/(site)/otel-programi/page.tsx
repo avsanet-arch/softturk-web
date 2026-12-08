@@ -67,7 +67,7 @@ export default async function OtelProgrami() {
             <div className="kahraman-dugmeler">
               <Link href="/demo" className="btn btn-ana btn-buyuk">{a.denemeGun ? `${a.denemeGun} gün ücretsiz deneyin` : "Ücretsiz deneyin"} <Ikon ad="ok" boyut={18} /></Link>
               <Link href="/demo-otel" className="btn btn-cizgi btn-buyuk"><span className="canli-nokta" /> Programı hemen deneyin</Link>
-              <Link href="/videolar" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Nasıl çalıştığını izleyin</Link>
+              <Link href="/egitim-videolari/program/otel" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Nasıl çalıştığını izleyin</Link>
             </div>
             <ul className="kahraman-maddeler">
               <li><Ikon ad="tik" boyut={16} /> Otomatik KBS</li>
@@ -197,13 +197,13 @@ export default async function OtelProgrami() {
         <section className="bolum">
           <div className="kap">
             <div className="ust-baslik">
-              <span className="rozet">Yardım videoları</span>
+              <span className="rozet">Eğitim videoları</span>
               <h2>Satın almadan önce izleyin</h2>
               <p>Programın her ekranı için sesli anlatımlı kısa videolar. Personelinize program öğretmek bir saati geçmez.</p>
             </div>
             <div className="izgara izgara-3">{oneVideo.map((v) => <VideoKart key={v.id} v={v} />)}</div>
             <p style={{ textAlign: "center", marginTop: 32 }}>
-              <Link href="/videolar" className="btn btn-ince">Bütün videolar ({vid.length}) <Ikon ad="ok" boyut={18} /></Link>
+              <Link href="/egitim-videolari" className="btn btn-ince">Bütün eğitim videoları ({vid.length}) <Ikon ad="ok" boyut={18} /></Link>
             </p>
           </div>
         </section>
