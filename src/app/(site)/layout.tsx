@@ -7,6 +7,7 @@ import { firmaJsonLd, siteJsonLd, telefonLink, whatsappLink } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { Belirme } from "@/components/belirme";
 import { MobilMenu, UstGolge, UstMenu } from "@/components/ust-menu";
+import { DuyuruBandi } from "@/components/duyuru-bandi";
 
 const MENU = [
   { ad: "Otel programı", yol: "/otel-programi" },
@@ -28,6 +29,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
     <>
       <JsonLd veri={[firmaJsonLd(a), siteJsonLd(a)]} />
       <a href="#icerik" className="atla">İçeriğe geç</a>
+      <DuyuruBandi />
       <header className="ust">
         <div className="kap ust-ic">
           <Link href="/" aria-label="Portisoft ana sayfa"><Logo /></Link>

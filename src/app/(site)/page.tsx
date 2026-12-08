@@ -72,6 +72,7 @@ export default async function AnaSayfa() {
             <div className="kahraman-dugmeler">
               <Link href="/iletisim" className="btn btn-ana btn-buyuk">Projenizi konuşalım <Ikon ad="ok" boyut={18} /></Link>
               <Link href="/otel-programi" className="btn btn-cizgi btn-buyuk">Portisoft Otel Programı</Link>
+              <Link href="/demo-otel" className="btn btn-cizgi btn-buyuk"><span className="canli-nokta" /> Programı hemen deneyin</Link>
             </div>
             <div className="k-mini-sayilar">
               <div><b>{webIsler.length}+</b><span>tamamlanan proje</span></div>
@@ -151,6 +152,7 @@ export default async function AnaSayfa() {
             </div>
             <div className="kahraman-dugmeler">
               <Link href="/otel-programi" className="btn btn-ana btn-buyuk">Programı inceleyin <Ikon ad="ok" boyut={18} /></Link>
+              <Link href="/demo-otel" className="btn btn-cizgi btn-buyuk"><span className="canli-nokta" /> Programı hemen deneyin</Link>
               <Link href="/demo" className="btn btn-cizgi btn-buyuk">{a.denemeGun ? `${a.denemeGun} gün ücretsiz deneyin` : "Ücretsiz deneyin"}</Link>
             </div>
           </div>

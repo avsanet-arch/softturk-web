@@ -36,7 +36,7 @@ export default async function DemoOtel() {
               <div><small>Şifre</small><code>demo</code><Kopyala deger="demo" etiket="Şifreyi" /></div>
             </div>
             <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener">
-              Demo otele giriş yap <Ikon ad="ok" boyut={18} />
+              Demoya giriş yap <Ikon ad="ok" boyut={18} />
             </a>
             <p className="demo-not"><Ikon ad="kalkan" boyut={16} /> "Demo Otel"deki tüm misafir ve kayıtlar uydurmadır ve her gece sıfırlanır; dilediğiniz gibi deneyin. Lütfen gerçek kişi bilgisi girmeyin. Demoda KBS, SMS ve e-posta gibi dış gönderimler kapalıdır.</p>
           </div>
