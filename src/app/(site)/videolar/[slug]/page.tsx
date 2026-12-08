@@ -14,7 +14,26 @@ import { CagriBandi, SayfaUst, Sss, VideoKart } from "@/components/bolumler";
 export const revalidate = 300;
 export const generateStaticParams = async () => (await videolar()).map((v) => ({ slug: videoAdresi(v) }));
 
-type Anlatim = { baslik: string; kisa: string; bolumler: string[]; anlatim: string[] };
+type Anlatim = { baslik: string; kisa: string; bolumler: string[]; anlatim: string[]; yer?: string };
+
+function ozetUret(baslik: string, aciklama: string, an?: Anlatim) {
+  if (!an) return "";
+  const t = `${baslik}: ${an.kisa.replace(/\s*\(ek modül\)\s*/i, "")}. ${an.bolumler.join(", ")}. Portisoft otel programı sesli yardım videosu.`;
+  return t.length > 160 ? t.slice(0, 157).replace(/[ ,.]+\S*$/, "") + "…" : t;
+}
+
+/** Elle yazılmış sayfa metni olmayan videolar için anlatımdan kısa bir tanıtım metni üretir */
+function otomatikMetin(baslik: string, bolum: string, an?: Anlatim) {
+  if (!an) return "";
+  const ek = /ek modül/i.test(an.kisa) || /ek modül/i.test(bolum);
+  const p: string[] = [];
+  p.push(`**${baslik}** videosu, Portisoft otel programında bu işin nasıl yapıldığını gerçek ekranlar üzerinde adım adım gösterir. ${an.kisa.replace(/\s*\(ek modül\)\s*/i, "")}.`);
+  if (an.yer) p.push(`## Programdaki yeri\n${an.yer.replace(/›/g, "›")}`);
+  if (an.bolumler.length) p.push(`## Videoda anlatılanlar\n${an.bolumler.map((b) => `- ${b}`).join("\n")}`);
+  if (ek) p.push("## Ek modül\nBu özellik Portisoft'un ücretli ek modüllerinden biridir; ihtiyacınız olduğunda otelinize açtırabilirsiniz. Ayrıntılar için [ek modüller sayfasına](/ek-moduller) göz atın.");
+  p.push("Videodaki isimler ve kayıtlar örnektir, gerçek misafir bilgisi değildir. Programı kendi otelinizde denemek için [ücretsiz deneme isteyin](/demo).");
+  return p.join("\n\n");
+}
 const anlatimBul = (adres: string) => (ANLATIM as Record<string, Anlatim>)[adres];
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -23,8 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const adres = videoAdresi(v);
   const h = VIDEO_METINLERI[adres];
   return sayfaMeta({
-    baslik: h?.seoBaslik || `${v.baslik} | Yardım videosu`,
-    aciklama: h?.ozet || duzMetin(v.aciklama || v.metin || v.baslik),
+    baslik: h?.seoBaslik || `${v.baslik} | Otel Programı Yardım Videosu`,
+    aciklama: h?.ozet || ozetUret(v.baslik, v.aciklama, anlatimBul(adres)) || duzMetin(v.aciklama || v.metin || v.baslik),
     yol: videoYolu(v),
     resim: videoKapak(v) || undefined,
     tur: "article",
@@ -53,7 +72,7 @@ export default async function VideoSayfasi({ params }: { params: Promise<{ slug:
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: v.baslik,
-    description: h?.ozet || v.aciklama || v.baslik,
+    description: h?.ozet || ozetUret(v.baslik, v.aciklama, an) || v.aciklama || v.baslik,
     thumbnailUrl: [tam(kapak || "/og.jpg")],
     uploadDate: "2026-12-07T12:00:00+03:00",
     ...(isoSure(v.sure) ? { duration: isoSure(v.sure) } : {}),
@@ -92,7 +111,7 @@ export default async function VideoSayfasi({ params }: { params: Promise<{ slug:
             ) : null}
 
             <article className="makale video-metin">
-              {v.metin ? <Metin metin={v.metin} /> : h ? <Metin metin={h.metin} /> : v.aciklama ? <p>{v.aciklama}</p> : null}
+              {v.metin ? <Metin metin={v.metin} /> : h ? <Metin metin={h.metin} /> : an ? <Metin metin={otomatikMetin(v.baslik, v.bolum, an)} /> : v.aciklama ? <p>{v.aciklama}</p> : null}
             </article>
 
             {an?.anlatim.length ? (
