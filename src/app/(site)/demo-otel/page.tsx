@@ -22,7 +22,7 @@ const DENE = [
 
 export default async function DemoOtel() {
   const a = await ayarlariGetir();
-  const giris = a.programAdresi || "https://otel.portisoft.com";
+  const giris = `${(a.programAdresi || "https://otel.portisoft.com").replace(/\/+$/, "")}/giris`;
   return (
     <>
       <SayfaUst baslik="Canlı demo otel" metin="Kayıt yok, form yok. Aşağıdaki bilgilerle programa girin ve tüm ekranları örnek bir otel üzerinde kendiniz deneyin." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
@@ -38,7 +38,7 @@ export default async function DemoOtel() {
             <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener">
               Demo otele giriş yap <Ikon ad="ok" boyut={18} />
             </a>
-            <p className="demo-not"><Ikon ad="kalkan" boyut={16} /> Demo oteldeki tüm misafir ve kayıtlar uydurmadır. Lütfen gerçek kişi bilgisi girmeyin; demo veriler her gece sıfırlanır.</p>
+            <p className="demo-not"><Ikon ad="kalkan" boyut={16} /> "Demo Otel"deki tüm misafir ve kayıtlar uydurmadır ve her gece sıfırlanır; dilediğiniz gibi deneyin. Lütfen gerçek kişi bilgisi girmeyin. Demoda KBS, SMS ve e-posta gibi dış gönderimler kapalıdır.</p>
           </div>
           <div>
             <h2>Neleri deneyebilirsiniz?</h2>
