@@ -454,6 +454,15 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .video-kart { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .video-alan { aspect-ratio: 16 / 9; background: #1b1f33; position: relative; }
 .video-alan iframe, .video-alan video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.video-alan:fullscreen { aspect-ratio: auto; width: 100vw; height: 100vh; background: #000; }
+.video-alan:fullscreen video { object-fit: contain; }
+.video-alan video { -webkit-user-select: none; user-select: none; }
+/* Ekran kaydına karşı: yavaşça köşeden köşeye gezen yarı saydam filigran (alttaki denetim çubuğuna inmez) */
+.video-filigran { position: absolute; top: 5%; left: 4%; z-index: 2; pointer-events: none; user-select: none; font: 800 clamp(11px, 1.6vw, 18px)/1 Manrope, system-ui, sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.55); text-shadow: 0 1px 3px rgba(0,0,0,.6); padding: .35em .6em; border-radius: 99px; background: rgba(232,72,12,.28); animation: filigran-gez 48s linear infinite; }
+@keyframes filigran-gez { 0%, 22% { top: 5%; left: 4%; transform: none; } 25%, 47% { top: 18%; left: 96%; transform: translateX(-100%); } 50%, 72% { top: 62%; left: 96%; transform: translateX(-100%); } 75%, 97% { top: 62%; left: 4%; transform: none; } 100% { top: 5%; left: 4%; transform: none; } }
+.video-tamekran { position: absolute; right: 10px; top: 10px; z-index: 3; width: 36px; height: 36px; border-radius: 10px; border: 0; background: rgba(27,31,51,.6); color: #fff; display: grid; place-items: center; cursor: pointer; opacity: .75; transition: opacity .2s; }
+.video-tamekran:hover { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .video-filigran { animation: none; } }
 .video-kapak { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
 .video-kapak img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .video-kapak:hover img { transform: scale(1.04); }
