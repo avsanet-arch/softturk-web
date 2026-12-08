@@ -57,7 +57,7 @@ export function UstMenu({ menu }: { menu: Oge[] }) {
   return (
     <nav className="ust-menu" aria-label="Ana menü">
       {menu.map((m) => (
-        <Link key={m.yol} href={m.yol} className={yol === m.yol || yol.startsWith(m.yol + "/") ? "etkin" : ""} aria-current={yol === m.yol ? "page" : undefined}>{m.ad}</Link>
+        <Link key={m.yol} href={m.yol} className={[yol === m.yol || yol.startsWith(m.yol + "/") ? "etkin" : "", m.yol === "/demo-otel" ? "menu-demo" : ""].join(" ").trim() || undefined} aria-current={yol === m.yol ? "page" : undefined}>{m.ad}</Link>
       ))}
     </nav>
   );

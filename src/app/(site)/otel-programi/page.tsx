@@ -66,6 +66,7 @@ export default async function OtelProgrami() {
             </p>
             <div className="kahraman-dugmeler">
               <Link href="/demo" className="btn btn-ana btn-buyuk">{a.denemeGun ? `${a.denemeGun} gün ücretsiz deneyin` : "Ücretsiz deneyin"} <Ikon ad="ok" boyut={18} /></Link>
+              <Link href="/demo-otel" className="btn btn-cizgi btn-buyuk"><span className="canli-nokta" /> Programı hemen deneyin</Link>
               <Link href="/videolar" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Nasıl çalıştığını izleyin</Link>
             </div>
             <ul className="kahraman-maddeler">
