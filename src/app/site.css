@@ -1045,3 +1045,7 @@ a.program-kart:hover .program-git svg { transform: translateX(3px); }
 @media (max-width: 760px) { .ders-izgara { grid-template-columns: repeat(2, 1fr); gap: 12px; } .egitim-arac { top: 62px; } }
 @media (max-width: 420px) { .ders-izgara { grid-template-columns: 1fr; } }
 .egitim-kahraman.program-otel, .egitim-kahraman.program-restoran, .egitim-kahraman.program-yurt { padding-bottom: 64px; }
+.demo-uyari { position: relative; margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #fff4c2; color: #3d2f00; border: 2px solid #ffcc33; box-shadow: 0 0 0 4px rgba(255,204,51,.18); }
+.demo-uyari strong { display: flex; align-items: center; gap: 8px; font: 800 1.02rem/1.2 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #7a4b00; margin-bottom: 6px; }
+.demo-uyari p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; }
+.demo-uyari b { color: #b33a00; }
