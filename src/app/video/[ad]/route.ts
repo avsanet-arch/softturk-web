@@ -14,8 +14,8 @@ const TURLER: Record<string, string> = { mp4: "video/mp4", webm: "video/webm", j
 // 2) Her parça izlemeye yetecek hızla (oynatmadan ~10 kat hızlı) gönderilir; toplu indirme yavaşlar.
 // 3) Bir IP aynı anda en çok AYNI_ANDA parça çekebilir ve günde en çok GUNLUK_MB indirebilir.
 const HIZ = 600 * 1024; // bayt/sn, ilk 1 MB sınırsız (hızlı başlangıç)
-const AYNI_ANDA = 4;
-const GUNLUK_MB = 800;
+const AYNI_ANDA = 24; // tarayıcı ileri-geri sararken çok sayıda kısa istek açar; yalnız kötüye kullanıma karşı
+const GUNLUK_MB = 1500;
 const acik = new Map<string, number>();
 const gunluk = new Map<string, { gun: string; bayt: number }>();
 
@@ -40,7 +40,7 @@ function sitedenMi(req: Request) {
   }
 }
 
-function yavaslat(kaynak: Readable, ip: string): ReadableStream {
+function yavaslat(kaynak: Readable, ip: string, sinyal: AbortSignal): ReadableStream {
   const bugun = new Date().toISOString().slice(0, 10);
   let gonderilen = 0;
   const bas = Date.now();
@@ -51,8 +51,11 @@ function yavaslat(kaynak: Readable, ip: string): ReadableStream {
     const n = (acik.get(ip) || 1) - 1;
     if (n <= 0) acik.delete(ip); else acik.set(ip, n);
   };
+  // İzleyici ileri sarınca / sayfadan çıkınca bağlantı kopar: sayaç hemen bırakılır, dosya okuma durur
+  sinyal.addEventListener("abort", () => { kaynak.destroy(); birak(); }, { once: true });
   return new ReadableStream({
     async pull(c) {
+      if (sinyal.aborted) { birak(); try { c.close(); } catch {} return; }
       const parca: Buffer | null = await new Promise((tamam) => {
         const oku = () => {
           const b = kaynak.read();
@@ -105,7 +108,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ ad: stri
     const k = createReadStream(dosya, bas === undefined ? {} : { start: bas, end: son, highWaterMark: 256 * 1024 });
     if (!videoMu) return Readable.toWeb(k) as ReadableStream;
     acik.set(ip, (acik.get(ip) || 0) + 1);
-    return yavaslat(k, ip);
+    return yavaslat(k, ip, req.signal);
   };
   const ortak = { "Content-Type": tur, "Accept-Ranges": "bytes", "Cache-Control": videoMu ? "private, max-age=86400" : "public, max-age=604800" };
   const aralik = req.headers.get("range")?.match(/bytes=(\d*)-(\d*)/);

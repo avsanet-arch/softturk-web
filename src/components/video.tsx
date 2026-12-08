@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Video } from "@/lib/veri";
 import { videoKapak, videoYolu, youtubeKimlik } from "@/lib/video";
@@ -7,6 +7,16 @@ import { videoKapak, videoYolu, youtubeKimlik } from "@/lib/video";
 /** Kapak + oynat düğmesi; tıklanınca aynı yerde oynar (YouTube varsa YouTube, yoksa MP4) */
 export function VideoOynatici({ v, buyuk = true }: { v: Video; buyuk?: boolean }) {
   const [acik, setAcik] = useState(false);
+  // Aynı anda tek video: biri açılınca diğerleri kapanır (indirmeleri de durur)
+  useEffect(() => {
+    const kapat = (e: Event) => { if ((e as CustomEvent).detail !== v.id) setAcik(false); };
+    window.addEventListener("portisoft-video-acildi", kapat);
+    return () => window.removeEventListener("portisoft-video-acildi", kapat);
+  }, [v.id]);
+  const ac = () => {
+    window.dispatchEvent(new CustomEvent("portisoft-video-acildi", { detail: v.id }));
+    setAcik(true);
+  };
   const yt = youtubeKimlik(v.youtube);
   const kapak = videoKapak(v);
   const alan = useRef<HTMLDivElement>(null);
@@ -34,7 +44,7 @@ export function VideoOynatici({ v, buyuk = true }: { v: Video; buyuk?: boolean }
           </>
         )
       ) : (
-        <button className={`video-kapak${buyuk ? " video-kapak-buyuk" : ""}`} onClick={() => setAcik(true)} aria-label={`${v.baslik} videosunu oynat`}>
+        <button className={`video-kapak${buyuk ? " video-kapak-buyuk" : ""}`} onClick={ac} aria-label={`${v.baslik} videosunu oynat`}>
           {kapak ? <img src={kapak} alt={`${v.baslik} videosundan bir ekran`} loading={buyuk ? "eager" : "lazy"} decoding="async" width={640} height={360} /> : <span className="video-bos" />}
           <span className="oynat-dugme" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
