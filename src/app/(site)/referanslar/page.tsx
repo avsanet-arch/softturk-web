@@ -20,8 +20,8 @@ const DIGER_URUNLER = [
   {
     yol: "/restoran-programi",
     baslik: "Portisoft Restoran Programı",
-    ozet: "Restoran, kafe ve barlar için adisyon, QR menüden masadan sipariş, mutfak ekranı, depo ve stok. Otelde hesap tek dokunuşla odaya yazılır.",
-    resim: "/ekran/pos.webp",
+    ozet: "Otel gerektirmeyen restoran, kafe ve bar programı: adisyon, QR menüden sipariş, paket servis ve platform siparişleri, mutfak ekranı, stok ve gün sonu.",
+    resim: "/ekran/restoran/pos.webp",
   },
   {
     yol: "/yurt-programi",
