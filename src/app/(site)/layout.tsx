@@ -12,6 +12,7 @@ import { DuyuruBandi } from "@/components/duyuru-bandi";
 const MENU = [
   { ad: "Otel programı", yol: "/otel-programi" },
   { ad: "Restoran & QR", yol: "/restoran-qr-menu" },
+  { ad: "Yurt programı", yol: "/yurt-programi" },
   { ad: "Web tasarım", yol: "/web-tasarim" },
   { ad: "Fiyatlar", yol: "/fiyatlar" },
   { ad: "Canlı demo", yol: "/demo-otel" },
@@ -67,6 +68,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
             <Link href="/cozumler/motel-programi">Motel programı</Link>
             <Link href="/cozumler/kbs-bildirim-programi">KBS bildirim programı</Link>
             <Link href="/cozumler/otel-rezervasyon-programi">Rezervasyon programı</Link>
+            <Link href="/yurt-programi">Yurt yönetim programı</Link>
           </div>
           <div>
             <h4>Kurumsal ve hizmetler</h4>

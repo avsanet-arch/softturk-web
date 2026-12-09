@@ -801,6 +801,8 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .k-serit:hover .k-serit-ic { animation-play-state: paused; }
 @keyframes k-kay { to { transform: translateX(-50%); } }
 .k-hizmetler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* Kart sayısı sütuna bölünmezse son kart satırı boydan boya kaplar */
+.k-hizmetler > .k-hizmet:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 .k-hizmet { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--cizgi); border-radius: 20px; padding: 30px 28px 26px; transition: transform .25s, box-shadow .25s, border-color .25s; overflow: hidden; }
 .k-hizmet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #ff9a3d, #e8480c); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
 .k-hizmet:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -24px rgba(27,31,51,.35); border-color: #ffd0ad; }
@@ -852,12 +854,15 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
   .k-kahraman-ic, .k-urun-ic, .k-neden { grid-template-columns: 1fr; gap: 40px; }
   .k-kolaj { height: 380px; }
   .k-hizmetler, .k-isler { grid-template-columns: 1fr 1fr; }
+  .k-hizmetler > .k-hizmet:last-child:nth-child(3n+1) { grid-column: auto; }
+  .k-hizmetler > .k-hizmet:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .k-surec { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
   .k-kolaj { height: 270px; }
   .yuzen-kart.k-y2 { right: 0; }
   .k-hizmetler, .k-isler, .k-surec, .k-neden-kartlar, .k-urun-ozellik { grid-template-columns: 1fr; }
+  .k-hizmetler > .k-hizmet:last-child:nth-child(odd) { grid-column: auto; }
   .k-mini-sayilar { gap: 22px; }
 }
 

@@ -58,12 +58,14 @@ export default async function EgitimVideolari() {
                   <p>{p.aciklama}</p>
                   <span className="program-alt">
                     {pl.length ? <><b>{pl.length} video</b> · {toplamSure(pl)}</> : <b className="yakinda">Yakında</b>}
-                    {pl.length > 0 && <span className="program-git">Eğitime başla <Ikon ad="ok" boyut={16} /></span>}
+                    {pl.length > 0 ? <span className="program-git">Eğitime başla <Ikon ad="ok" boyut={16} /></span> : p.sayfa ? <span className="program-git">Programı tanıyın <Ikon ad="ok" boyut={16} /></span> : null}
                   </span>
                 </>
               );
               return pl.length ? (
                 <Link key={p.kod} href={programYolu(p.kod)} className={`program-kart program-${p.kod}`}>{ic}</Link>
+              ) : p.sayfa ? (
+                <Link key={p.kod} href={p.sayfa} className={`program-kart program-${p.kod}`}>{ic}</Link>
               ) : (
                 <div key={p.kod} className={`program-kart program-${p.kod} pasif`}>{ic}</div>
               );

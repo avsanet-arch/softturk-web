@@ -14,7 +14,7 @@ export type Program = {
 export const PROGRAMLAR: Program[] = [
   { kod: "otel", ad: "Otel programı", kisa: "Otel, pansiyon, motel", ikon: "bina", sayfa: "/otel-programi", aciklama: "Kurulumdan gün sonuna, KBS'den raporlara kadar otel programının her ekranı." },
   { kod: "restoran", ad: "Restoran programı", kisa: "Restoran, kafe, QR menü", ikon: "kasik", sayfa: "/restoran-qr-menu", aciklama: "Adisyon, masa ve oda servisi, QR menü, mutfak ekranı, depo ve gün sonu." },
-  { kod: "yurt", ad: "Yurt programı", kisa: "Öğrenci yurtları", ikon: "kimlik", yakinda: true, aciklama: "Öğrenci kayıt, oda-yatak yerleşimi, aidat ve veli bilgilendirme. Eğitim videoları hazırlanıyor." },
+  { kod: "yurt", ad: "Yurt programı", kisa: "Öğrenci yurtları", ikon: "kimlik", sayfa: "/yurt-programi", yakinda: true, aciklama: "Öğrenci kayıt, oda-yatak yerleşimi, aidat ve veli bilgilendirme. Eğitim videoları hazırlanıyor." },
 ];
 
 export const programKodu = (v: Pick<Video, "program" | "bolum">) => v.program || (/^restoran/i.test(v.bolum) ? "restoran" : "otel");
