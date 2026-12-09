@@ -25,7 +25,7 @@ export default async function DemoOtel() {
   const giris = `${(a.programAdresi || "https://otel.portisoft.com").replace(/\/+$/, "")}/giris`;
   return (
     <>
-      <SayfaUst baslik="Canlı demo otel" metin="Kayıt yok, form yok. Aşağıdaki bilgilerle programa girin ve tüm ekranları örnek bir DEMO otel üzerinde kendiniz deneyin. Kayıtlar örnektir, her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
+      <SayfaUst baslik="Canlı demo otel" metin="Aşağıdaki bilgilerle programa girin, kısa formda adınızı ve otelinizi yazın, tüm ekranları örnek bir DEMO otel üzerinde kendiniz deneyin. Kayıtlar örnektir, her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
       <section className="bolum">
         <div className="kap demo-izgara">
           <div className="demo-kart">
@@ -59,6 +59,7 @@ export default async function DemoOtel() {
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <Link className="btn btn-ana" href="/demo">Ücretsiz deneme hesabı</Link>
                 <Link className="btn btn-cizgi" href="/egitim-videolari">Eğitim videoları</Link>
+                <Link className="btn btn-cizgi" href="/demo-restoran">Demo restoranı deneyin</Link>
               </div>
             </div>
           </div>
