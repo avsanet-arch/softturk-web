@@ -903,6 +903,11 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .rg-urun h2 { margin: 14px 0 10px; }
 .rg-urun p { color: var(--soluk); font-size: 1.05rem; }
 .rg-urun-resim img { border-radius: 14px; box-shadow: var(--golge-buyuk); border: 1px solid var(--cizgi); }
+.rg-urun-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.rg-urun-kucuk { grid-template-columns: 1fr; gap: 22px; padding: 28px; align-items: start; }
+.rg-urun-kucuk h3 { margin: 12px 0 8px; font-size: 1.35rem; }
+.rg-urun-kucuk p { font-size: 1rem; }
+.rg-urun-kucuk .rg-urun-resim img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
 .rg-filtre { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 34px; }
 .rg-filtre button { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .92rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--cizgi); background: #fff; color: var(--lacivert); cursor: pointer; transition: all .2s; }
 .rg-filtre button span { font-size: .76rem; background: #f1f4f7; color: var(--soluk); padding: 1px 8px; border-radius: 999px; }
@@ -929,7 +934,7 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .rg-govde p { color: var(--soluk); font-size: .94rem; margin: 10px 0 12px; }
 .rg-alt { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--cizgi); font-weight: 700; font-size: .9rem; }
 .rg-alt a { text-decoration: none; }
-@media (max-width: 980px) { .rg-izgara { grid-template-columns: 1fr 1fr; } .rg-urun { grid-template-columns: 1fr; padding: 28px; } }
+@media (max-width: 980px) { .rg-izgara { grid-template-columns: 1fr 1fr; } .rg-urun { grid-template-columns: 1fr; padding: 28px; } .rg-urun-izgara { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .rg-izgara { grid-template-columns: 1fr; } }
 
 /* Canlı demo otel sayfası */
