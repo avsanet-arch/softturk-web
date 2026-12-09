@@ -25,7 +25,7 @@ export default async function DemoOtel() {
   const giris = `${(a.programAdresi || "https://otel.portisoft.com").replace(/\/+$/, "")}/giris`;
   return (
     <>
-      <SayfaUst baslik="Canlı demo otel" metin="Kayıt yok, form yok. Aşağıdaki bilgilerle programa girin ve tüm ekranları örnek bir otel üzerinde kendiniz deneyin." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
+      <SayfaUst baslik="Canlı demo otel" metin="Kayıt yok, form yok. Aşağıdaki bilgilerle programa girin ve tüm ekranları örnek bir DEMO otel üzerinde kendiniz deneyin. Kayıtlar örnektir, her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
       <section className="bolum">
         <div className="kap demo-izgara">
           <div className="demo-kart">
@@ -38,7 +38,11 @@ export default async function DemoOtel() {
             <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener">
               Demoya giriş yap <Ikon ad="ok" boyut={18} />
             </a>
-            <p className="demo-not"><Ikon ad="kalkan" boyut={16} /> "Demo Otel"deki tüm misafir ve kayıtlar uydurmadır ve her gece sıfırlanır; dilediğiniz gibi deneyin. Lütfen gerçek kişi bilgisi girmeyin. Demoda KBS, SMS ve e-posta gibi dış gönderimler kapalıdır.</p>
+            <div className="demo-uyari" role="note">
+              <strong><Ikon ad="kalkan" boyut={18} /> Burası bir DEMO otel</strong>
+              <p>Tüm kayıtlar örnektir ve <b>her gece sıfırlanır</b>; dilediğiniz gibi deneyin.</p>
+              <p>Şifre, kullanıcı ve otel ayarları ile KBS, SMS, e-posta gibi dış gönderimler demoda <b>kapalıdır</b>. Lütfen gerçek kişi bilgisi girmeyin.</p>
+            </div>
           </div>
           <div>
             <h2>Neleri deneyebilirsiniz?</h2>
@@ -54,7 +58,7 @@ export default async function DemoOtel() {
               <p>Kendi odalarınızla denemek ister misiniz? Sizin için ayrı ve ücretsiz bir deneme hesabı açalım.</p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <Link className="btn btn-ana" href="/demo">Ücretsiz deneme hesabı</Link>
-                <Link className="btn btn-cizgi" href="/videolar">Yardım videoları</Link>
+                <Link className="btn btn-cizgi" href="/egitim-videolari">Eğitim videoları</Link>
               </div>
             </div>
           </div>

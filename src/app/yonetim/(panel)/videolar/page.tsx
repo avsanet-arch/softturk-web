@@ -11,7 +11,7 @@ export default async function VideoListesi({ searchParams }: { searchParams: Pro
         <Link href="/yonetim/videolar/yeni" className="btn btn-ana">+ Yeni video</Link>
       </div>
       <p className="uyari" style={{ marginBottom: 16 }}>Videoyu YouTube'a (liste dışı da olabilir) yükleyip bağlantısını yapıştırmanız yeterli. YouTube bağlantısı varsa site onu oynatır, yoksa sunucudaki video dosyasını.</p>
-      {kaydedildi && <p className="basari" style={{ marginBottom: 16 }}>Kaydedildi. <a href="/videolar" target="_blank" rel="noopener">Sitede görün</a></p>}
+      {kaydedildi && <p className="basari" style={{ marginBottom: 16 }}>Kaydedildi. <a href="/egitim-videolari" target="_blank" rel="noopener">Sitede görün</a></p>}
       {l.length === 0 ? (
         <div className="bos-kutu">Henüz video yok.</div>
       ) : (

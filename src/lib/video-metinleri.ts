@@ -1,5 +1,5 @@
 /*
- * Yardım videolarının ayrı sayfalarında (/videolar/<adres>) gösterilen anlatım metinleri.
+ * Eğitim videolarının ayrı sayfalarında (/videolar/<adres>) gösterilen anlatım metinleri.
  * Anahtar: video dosyasının adı (numara öneki olmadan), ör. "02-yeni-rezervasyon" -> "yeni-rezervasyon".
  * Yönetim › Videolar'da "Sayfa metni" doldurulursa buradaki metin yerine o kullanılır.
  * Metin biçimi: ## başlık, ### alt başlık, - madde, 1. numaralı adım, **kalın**, [bağlantı](/adres)
@@ -375,7 +375,7 @@ export const VIDEO_METINLERI: Record<string, VideoMetni> = {
     sss: [
       { s: "İptal edilen rezervasyon geri alınabilir mi?", c: "Evet, oda o tarihlerde hâlâ boşsa iptal edilen rezervasyon yeniden aktif yapılabilir." },
     ],
-    ilgili: [{ ad: "Kullanıcılar ve yetkiler videosu", yol: "/videolar/kullanicilar-ve-yetkiler" }],
+    ilgili: [{ ad: "Kullanıcılar ve yetkiler videosu", yol: "/egitim-videolari/kullanicilar-ve-yetkiler" }],
     anahtar: ["rezervasyon iptali", "iptal onayı", "iptal sebebi"],
   },
 
@@ -490,7 +490,7 @@ export const VIDEO_METINLERI: Record<string, VideoMetni> = {
     sss: [
       { s: "Gün sonu almazsam ne olur?", c: "Program akşam saatinde sizi uyarır. Gün sonu, açık giriş ve çıkışları kapatıp raporları o güne kilitlemenizi sağlar." },
     ],
-    ilgili: [{ ad: "Raporlar videosu", yol: "/videolar/raporlar" }],
+    ilgili: [{ ad: "Raporlar videosu", yol: "/egitim-videolari/raporlar" }],
     anahtar: ["otel kasa", "gün sonu", "kasa defteri"],
   },
 

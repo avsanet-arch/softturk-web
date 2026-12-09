@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/admin", destination: "/yonetim", permanent: false },
       { source: "/deneme", destination: "/demo", permanent: true },
+      { source: "/videolar", destination: "/egitim-videolari", permanent: true },
+      { source: "/videolar/:slug", destination: "/egitim-videolari/:slug", permanent: true },
     ];
   },
 };

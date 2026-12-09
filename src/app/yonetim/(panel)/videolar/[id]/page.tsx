@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROGRAMLAR } from "@/lib/egitim";
 import { notFound } from "next/navigation";
 import { videoId } from "@/lib/veri";
 import { videoKaydetEylemi, videoSilEylemi } from "../../../eylemler";
@@ -27,6 +28,12 @@ export default async function VideoDuzenle({ params }: { params: Promise<{ id: s
               <input className="girdi" name="bolum" defaultValue={v?.bolum ?? "Günlük işler"} list="bolumler" />
               <datalist id="bolumler">{BOLUMLER.map((b) => <option key={b} value={b} />)}</datalist>
             </label>
+            <label>Program
+              <select className="girdi" name="program" defaultValue={v?.program ?? ""}>
+                <option value="">Bölüme göre (Restoran → restoran, diğerleri otel)</option>
+                {PROGRAMLAR.map((p) => <option key={p.kod} value={p.kod}>{p.ad}</option>)}
+              </select>
+            </label>
             <label>Süre <small>Örn. 3:40</small><input className="girdi" name="sure" defaultValue={v?.sure} maxLength={10} /></label>
           </div>
           <label>YouTube bağlantısı <small>https://youtu.be/… Doluysa bu oynatılır.</small><input className="girdi" name="youtube" defaultValue={v?.youtube} placeholder="https://youtu.be/" /></label>
@@ -34,7 +41,7 @@ export default async function VideoDuzenle({ params }: { params: Promise<{ id: s
         </fieldset>
         <fieldset>
           <legend>Video sayfası <small style={{ fontWeight: 400 }}>(arama motorları için)</small></legend>
-          <label>Sayfa adresi <small>/videolar/… Boşsa dosya adından oluşur, ör. room-plan</small><input className="girdi" name="slug" defaultValue={v?.slug} maxLength={80} /></label>
+          <label>Sayfa adresi <small>/egitim-videolari/… Boşsa dosya adından oluşur, ör. room-plan</small><input className="girdi" name="slug" defaultValue={v?.slug} maxLength={80} /></label>
           <label>Sayfa metni <small>Boşsa hazır anlatım metni kullanılır. ## başlık, - madde, 1. adım, **kalın**, [bağlantı](/adres)</small><textarea className="girdi" name="metin" defaultValue={v?.metin} style={{ minHeight: 220 }} /></label>
         </fieldset>
         <fieldset>

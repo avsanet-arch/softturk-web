@@ -47,6 +47,7 @@ export async function videoKaydetEylemi(_: unknown, f: FormData) {
     baslik,
     aciklama: m(f, "aciklama", 400),
     bolum: m(f, "bolum", 60),
+    program: m(f, "program", 20) || undefined,
     youtube,
     mp4,
     sure: m(f, "sure", 10),

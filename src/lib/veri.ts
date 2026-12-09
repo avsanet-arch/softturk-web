@@ -98,7 +98,8 @@ export type Video = {
   oneCikan: boolean; // ana sayfada göster
   yayinda: boolean;
   sira: number;
-  slug?: string; // sayfa adresi /videolar/<slug> (boşsa dosya adından)
+  slug?: string; // sayfa adresi /egitim-videolari/<slug> (boşsa dosya adından)
+  program?: string; // otel | restoran | yurt (boşsa bölümden: Restoran → restoran, diğerleri otel)
   metin?: string; // sayfa metni (boşsa hazır anlatım metni)
 };
 

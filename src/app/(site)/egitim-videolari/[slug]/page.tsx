@@ -10,6 +10,7 @@ import { Metin, duzMetin } from "@/components/metin";
 import { Ikon, WhatsappIkon } from "@/components/ikon";
 import { VideoOynatici } from "@/components/video";
 import { CagriBandi, SayfaUst, Sss, VideoKart } from "@/components/bolumler";
+import { programBul, programKodu, programYolu } from "@/lib/egitim";
 
 export const revalidate = 300;
 export const generateStaticParams = async () => (await videolar()).map((v) => ({ slug: videoAdresi(v) }));
@@ -18,7 +19,7 @@ type Anlatim = { baslik: string; kisa: string; bolumler: string[]; anlatim: stri
 
 function ozetUret(baslik: string, aciklama: string, an?: Anlatim) {
   if (!an) return "";
-  const t = `${baslik}: ${an.kisa.replace(/\s*\(ek modül\)\s*/i, "")}. ${an.bolumler.join(", ")}. Portisoft otel programı sesli yardım videosu.`;
+  const t = `${baslik}: ${an.kisa.replace(/\s*\(ek modül\)\s*/i, "")}. ${an.bolumler.join(", ")}. Portisoft sesli eğitim videosu.`;
   return t.length > 160 ? t.slice(0, 157).replace(/[ ,.]+\S*$/, "") + "…" : t;
 }
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const adres = videoAdresi(v);
   const h = VIDEO_METINLERI[adres];
   return sayfaMeta({
-    baslik: h?.seoBaslik || `${v.baslik} | Otel Programı Yardım Videosu`,
+    baslik: h?.seoBaslik || `${v.baslik} | Portisoft Eğitim Videosu`,
     aciklama: h?.ozet || ozetUret(v.baslik, v.aciklama, anlatimBul(adres)) || duzMetin(v.aciklama || v.metin || v.baslik),
     yol: videoYolu(v),
     resim: videoKapak(v) || undefined,
@@ -58,6 +59,7 @@ export default async function VideoSayfasi({ params }: { params: Promise<{ slug:
   const h = VIDEO_METINLERI[adres];
   const an = anlatimBul(adres);
   const yol = videoYolu(v);
+  const prog = programBul(programKodu(v)) ?? { kod: "otel", ad: "Otel programı" };
   const sira = tum.findIndex((x) => x.id === v.id);
   const onceki = sira > 0 ? tum[sira - 1] : null;
   const sonraki = sira >= 0 && sira < tum.length - 1 ? tum[sira + 1] : null;
@@ -87,8 +89,8 @@ export default async function VideoSayfasi({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <JsonLd veri={[videoLd, yolJsonLd([{ ad: "Videolar", yol: "/videolar" }, { ad: v.baslik, yol }]), ...(sss.length ? [sssJsonLd(sss)] : [])]} />
-      <SayfaUst baslik={v.baslik} metin={an?.kisa ? `${an.kisa}. ${v.aciklama}` : v.aciklama} yol={[{ ad: "Videolar", yol: "/videolar" }, { ad: v.baslik, yol }]} />
+      <JsonLd veri={[videoLd, yolJsonLd([{ ad: "Eğitim videoları", yol: "/egitim-videolari" }, { ad: prog.ad, yol: programYolu(prog.kod) }, { ad: v.baslik, yol }]), ...(sss.length ? [sssJsonLd(sss)] : [])]} />
+      <SayfaUst baslik={v.baslik} metin={an?.kisa && !v.aciklama.toLocaleLowerCase("tr").startsWith(an.kisa.toLocaleLowerCase("tr").slice(0, 20)) ? `${an.kisa}. ${v.aciklama}` : v.aciklama || an?.kisa} yol={[{ ad: "Eğitim videoları", yol: "/egitim-videolari" }, { ad: prog.ad, yol: programYolu(prog.kod) }, { ad: v.baslik, yol }]} />
 
       <section className="bolum video-sayfa" style={{ paddingTop: 0 }}>
         <div className="kap video-duzen">
@@ -158,7 +160,7 @@ export default async function VideoSayfasi({ params }: { params: Promise<{ slug:
                   </li>
                 ))}
               </ul>
-              <Link href="/videolar" className="yan-hepsi">Tüm videolar <Ikon ad="ok" boyut={14} /></Link>
+              <Link href={programYolu(prog.kod)} className="yan-hepsi">{prog.ad}: tüm eğitim videoları <Ikon ad="ok" boyut={14} /></Link>
             </div>
           </aside>
         </div>
