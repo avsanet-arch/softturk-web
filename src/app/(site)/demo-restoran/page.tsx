@@ -3,11 +3,13 @@ import { sayfaMeta } from "@/lib/site";
 import { Ikon } from "@/components/ikon";
 import { SayfaUst } from "@/components/bolumler";
 import { Kopyala } from "@/components/kopyala";
-import { ayarlariGetir } from "@/lib/veri";
+
+// Restoran programı otel programından ayrı kurulumdur (kendi veritabanı); demo restoran orada durur
+const RESTORAN_ADRESI = "https://restaurant.portisoft.com";
 
 export const metadata = sayfaMeta({
   baslik: "Canlı Demo Restoran | Restoran Programını Hemen Deneyin (restoran / demo)",
-  aciklama: "Portisoft restoran programının canlı demo restoranına kullanıcı adı restoran, şifre demo ile girin; masa planı, adisyon, QR menü, mutfak ekranı, masa rezervasyonu ve depo ekranlarını kendiniz deneyin.",
+  aciklama: "Portisoft restoran programının canlı demo restoranına kullanıcı adı restoran, şifre demo ile girin; masa planı, adisyon, QR menü, paket servis, mutfak ekranı, masa rezervasyonu ve depo ekranlarını kendiniz deneyin.",
   yol: "/demo-restoran",
 });
 
@@ -15,14 +17,15 @@ const DENE = [
   { i: "kasa", b: "Masa planı ve adisyon", m: "Masaya dokunup adisyon açın, ürün ekleyin, hesabı nakit ya da kartla kapatın." },
   { i: "qr", b: "QR menü", m: "Masaların karekodlarını görün, misafir gözüyle menüden sipariş verin." },
   { i: "zil", b: "Mutfak ekranı", m: "Gelen siparişleri hazırlanıyor ve hazır diye işaretleyin." },
+  { i: "hiz", b: "Paket servis", m: "Telefon, gel-al, Getir ve Yemeksepeti siparişlerini hazırlayın, kuryeye verin." },
   { i: "takvim", b: "Masa rezervasyonu", m: "Bugünün ve yarının rezervasyonlarını görün, yenisini ekleyin." },
   { i: "kutu", b: "Depo ve stok", m: "Azalan ve biten ürün uyarılarına, sipariş listesine bakın." },
+  { i: "fatura", b: "Gün sonu ve raporlar", m: "Günün cirosunu, ödeme türlerini ve satılan ürünleri görün." },
   { i: "telefon", b: "Telefonda", m: "Aynı bilgilerle telefonunuzdan girin; garson ve aşçı ekranları telefona göre açılır." },
 ];
 
 export default async function DemoRestoran() {
-  const a = await ayarlariGetir();
-  const giris = `${(a.programAdresi || "https://otel.portisoft.com").replace(/\/+$/, "")}/giris`;
+  const giris = `${RESTORAN_ADRESI}/giris`;
   return (
     <>
       <SayfaUst baslik="Canlı demo restoran" metin="Aşağıdaki bilgilerle programa girin, kısa formda adınızı ve restoranınızı yazın, tüm ekranları örnek bir DEMO restoran üzerinde kendiniz deneyin. Kayıtlar örnektir, her gece sıfırlanır." yol={[{ ad: "Canlı demo restoran", yol: "/demo-restoran" }]} />
@@ -41,7 +44,7 @@ export default async function DemoRestoran() {
             <div className="demo-uyari" role="note">
               <strong><Ikon ad="kalkan" boyut={18} /> Burası bir DEMO restoran</strong>
               <p>Tüm kayıtlar örnektir ve <b>her gece sıfırlanır</b>; dilediğiniz gibi deneyin.</p>
-              <p>Şifre, kullanıcı ve işletme ayarları ile SMS, e-posta gibi dış gönderimler demoda <b>kapalıdır</b>. Lütfen gerçek müşteri bilgisi girmeyin.</p>
+              <p>Şifre, kullanıcı ve işletme ayarları ile e-fatura gibi dış gönderimler demoda <b>kapalıdır</b>. Lütfen gerçek müşteri bilgisi girmeyin.</p>
             </div>
           </div>
           <div>

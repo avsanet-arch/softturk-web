@@ -8,14 +8,14 @@ import { CagriBandi, Dalga, OzellikSatiri, Sss } from "@/components/bolumler";
 
 export const revalidate = 300;
 
-const BASLIK = "Restoran Programı | Adisyon, QR Menü, Mutfak Ekranı ve Stok – Portisoft";
+const BASLIK = "Restoran Programı | Adisyon, QR Menü, Paket Servis ve Stok – Portisoft";
 
 export const metadata = {
   ...sayfaMeta({
     baslik: BASLIK,
-    aciklama: "Restoran, kafe ve barlar için web tabanlı restoran programı: masa planı ve adisyon, QR menüden masadan sipariş, mutfak ekranı, masa rezervasyonu, depo ve stok takibi, gün sonu raporları. Kurulum gerektirmez.",
+    aciklama: "Restoran, kafe ve barlar için bağımsız, web tabanlı restoran programı: masa planı ve adisyon, QR menüden sipariş, paket servis ve Yemeksepeti, Getir, Trendyol siparişleri, mutfak ekranı, stok, gün sonu ve e-arşiv. Kurulum gerektirmez.",
     yol: "/restoran-programi",
-    resim: "/ekran/pos.webp",
+    resim: "/ekran/restoran/pos.webp",
   }),
   title: { absolute: BASLIK },
 };
@@ -31,8 +31,8 @@ export default async function RestoranProgrami() {
     operatingSystem: "Web, Android, iOS, Windows, macOS",
     inLanguage: "tr",
     url: `${SITE_URL}/restoran-programi`,
-    image: tam("/ekran/pos.webp"),
-    description: "Restoran, kafe ve barlar için web tabanlı program: masa planı, adisyon, QR menü, mutfak ekranı, masa rezervasyonu, depo ve stok, gün sonu.",
+    image: tam("/ekran/restoran/pos.webp"),
+    description: "Restoran, kafe ve barlar için web tabanlı program: masa planı, adisyon, QR menü, paket servis ve sipariş platformları, mutfak ekranı, masa rezervasyonu, depo ve stok, gün sonu, e-arşiv.",
     publisher: { "@id": `${SITE_URL}/#firma` },
   };
   return (
@@ -44,21 +44,21 @@ export default async function RestoranProgrami() {
           <div className="kahraman-yazi">
             <span className="rozet">Restoran · Kafe · Bar</span>
             <h1>Restoranınızı <em>tek programdan</em> yönetin</h1>
-            <p>Masa planı, adisyon, QR menü, mutfak ekranı ve stok bir arada. Misafir masadaki karekodu okutup siparişini verir, mutfak sesli uyarıyla görür, satılan ürün depodan kendiliğinden düşer. Bilgisayarda, tablette ve telefonda çalışır; kurulum gerekmez.</p>
+            <p>Otel gerektirmeyen, restoran, kafe ve barlar için yazılmış ayrı bir program. Masa planı, adisyon, QR menü, paket servis, mutfak ekranı, stok ve gün sonu bir arada. Misafir masadaki karekodu okutup siparişini verir, Yemeksepeti ve Getir siparişleri aynı ekrana düşer, satılan ürün depodan kendiliğinden düşer. Bilgisayarda, tablette ve telefonda çalışır; kurulum gerekmez.</p>
             <div className="kahraman-dugmeler">
               <Link href="/iletisim" className="btn btn-ana btn-buyuk">Teklif alın <Ikon ad="ok" boyut={18} /></Link>
               <Link href="/demo-restoran" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Canlı demoyu deneyin</Link>
             </div>
             <ul className="kahraman-maddeler">
               <li><Ikon ad="tik" boyut={16} /> Uygulama indirmeden QR menü</li>
-              <li><Ikon ad="tik" boyut={16} /> Mutfak ekranı</li>
-              <li><Ikon ad="tik" boyut={16} /> Stok takibi</li>
+              <li><Ikon ad="tik" boyut={16} /> Paket servis ve platform siparişleri</li>
+              <li><Ikon ad="tik" boyut={16} /> Lisans masa sayısına göre</li>
             </ul>
           </div>
           <div className="kahraman-gorsel">
             <div className="ekran-cerceve">
               <div className="cubuk"><i /><i /><i /><span>portisoft · Restoran</span></div>
-              <img src="/ekran/pos.webp" alt="Restoran masa ve adisyon ekranı" width={1400} height={875} fetchPriority="high" />
+              <img src="/ekran/restoran/pos.webp" alt="Restoran masa ve adisyon ekranı" width={1400} height={875} fetchPriority="high" />
             </div>
             <div className="telefon-cerceve">
               <img src="/ekran/qr-menu.webp" alt="Misafirin telefonunda QR menü" width={560} height={953} />
@@ -102,8 +102,8 @@ export default async function RestoranProgrami() {
         <div className="kap">
           <div className="ust-baslik">
             <span className="rozet">Oteliniz de mi var?</span>
-            <h2>Otel restoranında hesap doğrudan odaya</h2>
-            <p>Aynı restoran programı Portisoft Otel Programı ile birlikte çalışır. Konaklayan misafirin adisyonu tek dokunuşla odasına yazılır, çıkışta tek hesapta ödenir.</p>
+            <h2>Otel restoranı için otel programımız</h2>
+            <p>Restoran programı otelsiz işletmeler içindir. Oteliniz varsa Portisoft Otel Programı'nın içindeki restoran bölümünü kullanırsınız: konaklayan misafirin adisyonu tek dokunuşla odasına yazılır, çıkışta tek hesapta ödenir.</p>
           </div>
           <div style={{ textAlign: "center" }}>
             <Link href="/restoran-qr-menu" className="btn btn-cizgi">Otel restoranı için inceleyin <Ikon ad="ok" boyut={18} /></Link>
