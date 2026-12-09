@@ -126,7 +126,7 @@ export const RESTORAN_OZELLIKLER: Ozellik[] = [
 ];
 
 export const RESTORAN_SSS = [
-  { s: "Restoran modülünü otel programı olmadan kullanabilir miyim?", c: "Restoran modülü Portisoft'un içinde çalışır; otel programıyla birlikte en çok faydayı sağlar çünkü hesaplar doğrudan odaya yazılır. Yalnız restoran işletmeleri için bizimle görüşün." },
+  { s: "Restoran modülünü otel programı olmadan kullanabilir miyim?", c: "Evet. Otelsiz restoran, kafe ve barlar için aynı program tek başına da kurulur; ayrıntılar Restoran programı sayfamızda. Otel restoranında ise otel programıyla birlikte en çok faydayı sağlar, çünkü hesaplar doğrudan odaya yazılır." },
   { s: "QR menü için misafirin uygulama indirmesi gerekir mi?", c: "Hayır. Misafir telefonunun kamerasıyla karekodu okutur, menü tarayıcıda açılır." },
   { s: "Menümü tek tek mi gireceğim?", c: "Hayır. Menünüzü yapıştırarak toplu yükleyebilir, hazır örnek menüden başlayabilir ya da web sitenizdeki menüyle eşitleyebilirsiniz." },
   { s: "Yazar kasa (ÖKC) bağlantısı var mı?", c: "Şu an adisyon ve raporlar program içindedir; yazar kasa entegrasyonu için ihtiyacınızı bize yazın." },
@@ -206,4 +206,52 @@ export const COZUMLER: Cozum[] = [
     ],
     resim: "/ekran/bos-oda-oneri.webp",
   },
+];
+
+// Otelsiz restoran, kafe ve barlar için restoran programı (/restoran-programi).
+// Aynı restoran modülü, tek başına kurulduğunda.
+export const RESTORAN_PROGRAMI_OZELLIKLER: Ozellik[] = [
+  {
+    ikon: "kasa",
+    baslik: "Adisyon ve masa planı: salonu tek ekranda görün",
+    metin: "Bütün masaları bölüm bölüm tek ekranda görün; dolu masa, açık hesap ve bekleyen sipariş renklerden anlaşılır. Adisyonu açın, kalemleri ekleyin, hesabı nakit, kart ya da havaleyle kapatın.",
+    maddeler: ["Salon, bahçe, teras gibi bölümler", "Masasız adisyon: paket ve gel-al", "Hesap bölme, karma ödeme, ikram ve indirim", "Masa rezervasyonu ve günün rezervasyonları"],
+    resim: "/ekran/pos.webp",
+    alt: "Restoran masa ve adisyon ekranı",
+  },
+  {
+    ikon: "qr",
+    baslik: "QR menü: misafir masadan sipariş versin",
+    metin: "Her masanın kendi karekodu olur. Misafir telefonuyla okutur, uygulama indirmeden fotoğraflı menünüzü görür ve siparişini gönderir. Sipariş ekranınıza sesli uyarıyla düşer, onaylayınca masanın adisyonuna eklenir.",
+    maddeler: ["Masa başına karekod, matbaaya hazır baskı", "Türkçe ve İngilizce menü", "Tükenen ürün menüde kendiliğinden kapanır", "Fiyatlar her zaman sunucudan, misafir değiştiremez"],
+    resim: "/ekran/qr-menu.webp",
+    alt: "Telefonda QR menü",
+    tel: true,
+  },
+  {
+    ikon: "zil",
+    baslik: "Mutfak ekranı: sipariş kâğıtsız mutfağa",
+    metin: "Siparişler mutfaktaki telefona ya da tablete sesli uyarıyla gelir. Aşçı hazırlanıyor, hazır diye işaretler; servis ekibi hangi masanın hazır olduğunu anında görür.",
+    maddeler: ["Sesli ve titreşimli uyarı", "Bekleyen siparişin süresi görünür", "Tükendi / yeniden satışta işaretleme", "İşletme sahibine anında haber"],
+    resim: "/ekran/mutfak.webp",
+    alt: "Telefonda mutfak sipariş ekranı",
+    tel: true,
+  },
+  {
+    ikon: "kutu",
+    baslik: "Depo ve stok: biten ürün sürpriz olmasın",
+    metin: "Her satış reçetesine göre depodan düşer. Azalan ürün sarı, biten ürün kırmızı uyarı verir; tek tıkla tedarikçi bazında sipariş listesi çıkar.",
+    maddeler: ["Satışta otomatik stok düşümü", "İki kademeli kritik stok uyarısı", "Sipariş listesi ve stok sayımı", "Gelen e-faturadan stok girişi (ek modül)"],
+    resim: "/ekran/depo.webp",
+    alt: "Depo ve stok ekranı",
+  },
+];
+
+export const RESTORAN_PROGRAMI_SSS = [
+  { s: "Otel programı olmadan kullanabilir miyim?", c: "Evet. Restoran programı tek başına kurulur; masalar, adisyon, QR menü, mutfak ekranı ve stok için otel programına ihtiyacınız yok. Otel restoranıysanız aynı program otel programıyla birlikte çalışır ve hesap odaya yazılır." },
+  { s: "Kurulum gerekir mi?", c: "Hayır. Program web tabanlıdır; bilgisayar, tablet ve telefondan tarayıcıyla açılır, telefona uygulama olarak da kurulur." },
+  { s: "QR menü için misafirin uygulama indirmesi gerekir mi?", c: "Hayır. Misafir telefonunun kamerasıyla karekodu okutur, menü tarayıcıda açılır." },
+  { s: "Menümü tek tek mi gireceğim?", c: "Hayır. Menünüzü yapıştırarak toplu yükleyebilir, hazır örnek menüden başlayabilir ya da web sitenizdeki menüyle eşitleyebilirsiniz." },
+  { s: "Yazar kasa (ÖKC) bağlantısı var mı?", c: "Şu an adisyon ve raporlar program içindedir; yazar kasa entegrasyonu için ihtiyacınızı bize yazın." },
+  { s: "Fiyatı ne kadar?", c: "İşletmenizin büyüklüğüne ve kullanacağınız ekranlara göre teklif hazırlıyoruz. Bizi arayın ya da iletişim formunu doldurun." },
 ];

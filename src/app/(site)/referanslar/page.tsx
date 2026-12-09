@@ -18,9 +18,9 @@ export const metadata = sayfaMeta({
 // Otel programının yanındaki kendi ürünlerimiz. Ürün sayfaları sitede sabit olduğu için burada da sabit tutuluyor.
 const DIGER_URUNLER = [
   {
-    yol: "/restoran-qr-menu",
-    baslik: "Portisoft Restoran ve QR Menü",
-    ozet: "Karekoddan masadan ve odadan sipariş, adisyon, mutfak ekranı, depo ve stok. Hesap tek dokunuşla odaya yazılır.",
+    yol: "/restoran-programi",
+    baslik: "Portisoft Restoran Programı",
+    ozet: "Restoran, kafe ve barlar için adisyon, QR menüden masadan sipariş, mutfak ekranı, depo ve stok. Otelde hesap tek dokunuşla odaya yazılır.",
     resim: "/ekran/pos.webp",
   },
   {

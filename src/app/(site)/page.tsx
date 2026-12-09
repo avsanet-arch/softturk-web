@@ -20,7 +20,7 @@ export const metadata = {
 
 const HIZMETLER = [
   { i: "bina", b: "Otel yönetim yazılımı", m: "Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar. Otel, motel ve pansiyonlar için Portisoft Otel Programı.", yol: "/otel-programi", etiket: "Ürün" },
-  { i: "kasik", b: "Restoran ve QR menü", m: "Karekoddan sipariş, adisyon, mutfak ekranı, depo ve stok. Hesap tek dokunuşla odaya yazılır.", yol: "/restoran-qr-menu", etiket: "Ürün" },
+  { i: "kasik", b: "Restoran programı", m: "Restoran, kafe ve barlar için adisyon, QR menüden sipariş, mutfak ekranı, depo ve stok. Otelde hesap tek dokunuşla odaya yazılır.", yol: "/restoran-programi", etiket: "Ürün" },
   { i: "kimlik", b: "Yurt yönetim yazılımı", m: "Öğrenci yurtları için yatak planı, sözleşme, tahsilat, kasa, yemekhane ve QR, öğrenci ve veli portalı.", yol: "/yurt-programi", etiket: "Ürün" },
   { i: "web", b: "Kurumsal web tasarım", m: "Hızlı açılan, telefonda kusursuz görünen, yönetim panelli kurumsal web siteleri ve otel siteleri.", yol: "/web-tasarim", etiket: "Hizmet" },
   { i: "arama", b: "SEO ve Google Ads", m: "Teknik SEO, yapısal veri, Search Console ve Analytics; dönüşüm takipli Google Ads kurulumu.", yol: "/web-tasarim", etiket: "Hizmet" },
