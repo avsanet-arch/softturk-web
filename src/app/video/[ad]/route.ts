@@ -83,7 +83,7 @@ function yavaslat(kaynak: Readable, ip: string, sinyal: AbortSignal): ReadableSt
 
 export async function GET(req: Request, { params }: { params: Promise<{ ad: string }> }) {
   const { ad } = await params;
-  if (!/^[a-z0-9-]+\.(mp4|webm|jpg|webp)$/.test(ad)) return new Response("Bulunamadı", { status: 404 });
+  if (!/^[A-Za-z0-9-]+\.(mp4|webm|jpg|webp)$/.test(ad)) return new Response("Bulunamadı", { status: 404 });
   const dosya = path.join(KLASOR, ad);
   let boyut: number;
   try {
