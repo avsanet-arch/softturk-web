@@ -133,6 +133,7 @@ export const ORNEK_VIDEOLAR: Video[] = [
   v("vr3", 32, "Restoran", "QR menü ve mutfak ekranı", "Misafir masadan sipariş verir, mutfak hazırlar.", "R3-qr-menu-ve-mutfak-ekrani", "3:18", true),
   v("vr4", 33, "Restoran", "Masa rezervasyonu", "Telefonla gelen masa taleplerini planlamak.", "R4-masa-rezervasyonu", "2:24"),
   v("vr5", 34, "Restoran", "Depo ve stok takibi", "Satılan ürünler depodan kendiliğinden düşsün, azalınca uyarsın.", "R5-depo-stok", "5:31"),
+  v("vn14", 35, "Restoran", "E-faturadan stok girişi", "Tedarikçi faturalarını tek tıkla depoya alın (ek modül).", "N14-efatura-stok-girisi", "2:17"),
   v("vr6", 36, "Restoran", "Restoran gün sonu ve raporlar", "Günün kasasını kapatmak, satışları görmek.", "R6-restoran-gun-sonu-ve-rapor", "2:22"),
   v("vn09", 37, "Ek modüller ve entegrasyonlar", "Kanal e-postalarından otomatik rezervasyon", "Satış sitelerinden gelen rezervasyon e-postaları programa kendiliğinden düşer.", "N09-kanal-epostalari", "3:11"),
   v("vn10", 38, "Ek modüller ve entegrasyonlar", "Kanal yöneticisi", "Booking, Airbnb, Expedia gibi sitelerle otomatik müsaitlik ve fiyat (ek modül).", "N10-kanal-yoneticisi", "2:44", true),
