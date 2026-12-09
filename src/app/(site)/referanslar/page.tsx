@@ -15,6 +15,22 @@ export const metadata = sayfaMeta({
   yol: "/referanslar",
 });
 
+// Otel programının yanındaki kendi ürünlerimiz. Ürün sayfaları sitede sabit olduğu için burada da sabit tutuluyor.
+const DIGER_URUNLER = [
+  {
+    yol: "/restoran-qr-menu",
+    baslik: "Portisoft Restoran ve QR Menü",
+    ozet: "Karekoddan masadan ve odadan sipariş, adisyon, mutfak ekranı, depo ve stok. Hesap tek dokunuşla odaya yazılır.",
+    resim: "/ekran/pos.webp",
+  },
+  {
+    yol: "/yurt-programi",
+    baslik: "Portisoft Yurt Yönetim Programı",
+    ozet: "Öğrenci yurtları için yatak planı, sözleşme, tahsilat, kasa, yemekhane ve QR, öğrenci ve veli portalı.",
+    resim: "/ekran/yurt/ozet.webp",
+  },
+];
+
 export default async function Referanslar() {
   const [a, l] = await Promise.all([ayarlariGetir(), referanslar()]);
   const urun = l.find((r) => r.id === "portisoft-otel");
@@ -36,19 +52,19 @@ export default async function Referanslar() {
           <nav className="rg-yol" aria-label="Sayfa yolu"><Link href="/">Ana sayfa</Link> / <span>Referanslar</span></nav>
           <span className="k-rozet">Yaptığımız işler</span>
           <h1>Hayata geçirdiğimiz <span className="k-vurgu">projeler</span></h1>
-          <p>Otel sitelerinden konaklama portallarına, şehir rehberlerinden kendi otel programımıza kadar yayında olan işlerimiz. Her birinin arkasında, işini büyütmek isteyen bir işletme var.</p>
+          <p>Otel sitelerinden konaklama portallarına, şehir rehberlerinden kendi otel, restoran ve yurt programlarımıza kadar yayında olan işlerimiz. Her birinin arkasında, işini büyütmek isteyen bir işletme var.</p>
           <div className="k-mini-sayilar">
             <div><b>{isler.length}+</b><span>web projesi</span></div>
             <div><b>{bolgeler.size}</b><span>farklı bölge</span></div>
             <div><b>{turler.size}</b><span>proje türü</span></div>
-            <div><b>1</b><span>kendi otel programımız</span></div>
+            <div><b>{DIGER_URUNLER.length + (urun ? 1 : 0)}</b><span>kendi yazılımımız</span></div>
           </div>
         </div>
       </section>
 
-      {urun && (
-        <section className="bolum bolum-beyaz rg-urun-bolum">
-          <div className="kap">
+      <section className="bolum bolum-beyaz rg-urun-bolum">
+        <div className="kap">
+          {urun && (
             <Link href={`/referanslar/${urun.slug}`} className="rg-urun">
               <div className="rg-urun-yazi">
                 <span className="rozet">Kendi ürünümüz</span>
@@ -60,9 +76,24 @@ export default async function Referanslar() {
                 <img src={urun.resim || "/ekran/room-plan.webp"} alt={`${urun.baslik} ekranı`} width={1400} height={875} loading="lazy" />
               </div>
             </Link>
+          )}
+          <div className="rg-urun-izgara">
+            {DIGER_URUNLER.map((u) => (
+              <Link key={u.yol} href={u.yol} className="rg-urun rg-urun-kucuk">
+                <div className="rg-urun-resim">
+                  <img src={u.resim} alt={`${u.baslik} ekranı`} width={1400} height={875} loading="lazy" />
+                </div>
+                <div className="rg-urun-yazi">
+                  <span className="rozet">Kendi ürünümüz</span>
+                  <h3>{u.baslik}</h3>
+                  <p>{u.ozet}</p>
+                  <span className="btn btn-ana">Ürünü inceleyin <Ikon ad="ok" boyut={18} /></span>
+                </div>
+              </Link>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <section className="bolum">
         <div className="kap">
