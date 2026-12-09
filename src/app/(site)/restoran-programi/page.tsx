@@ -47,7 +47,7 @@ export default async function RestoranProgrami() {
             <p>Masa planı, adisyon, QR menü, mutfak ekranı ve stok bir arada. Misafir masadaki karekodu okutup siparişini verir, mutfak sesli uyarıyla görür, satılan ürün depodan kendiliğinden düşer. Bilgisayarda, tablette ve telefonda çalışır; kurulum gerekmez.</p>
             <div className="kahraman-dugmeler">
               <Link href="/iletisim" className="btn btn-ana btn-buyuk">Teklif alın <Ikon ad="ok" boyut={18} /></Link>
-              <Link href="/egitim-videolari/program/restoran" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Eğitim videolarını izleyin</Link>
+              <Link href="/demo-restoran" className="btn btn-cizgi btn-buyuk"><Ikon ad="oynat" boyut={18} /> Canlı demoyu deneyin</Link>
             </div>
             <ul className="kahraman-maddeler">
               <li><Ikon ad="tik" boyut={16} /> Uygulama indirmeden QR menü</li>
@@ -117,7 +117,7 @@ export default async function RestoranProgrami() {
           <Sss liste={RESTORAN_PROGRAMI_SSS} />
         </div>
       </section>
-      <CagriBandi a={a} baslik="Restoranınızı Portisoft ile yönetin" metin="Formu doldurun ya da bizi arayın; işletmenize göre kurulumu birlikte yapalım ve teklifimizi iletelim." dugme={{ ad: "Teklif alın", yol: "/iletisim" }} />
+      <CagriBandi a={a} baslik="Önce demo restoranda deneyin" metin="Kullanıcı adı restoran, şifre demo. Masa, adisyon, QR menü, mutfak ve depo ekranlarını örnek kayıtlarla kendiniz görün." dugme={{ ad: "Canlı demoyu açın", yol: "/demo-restoran" }} />
     </>
   );
 }

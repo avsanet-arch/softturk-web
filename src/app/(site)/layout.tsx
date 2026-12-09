@@ -76,7 +76,8 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
             <Link href="/web-tasarim">Web tasarım ve SEO</Link>
             <Link href="/referanslar">Yaptığımız işler</Link>
             <Link href="/demo">Ücretsiz deneme</Link>
-            <Link href="/demo-otel">Canlı demo (demo / demo)</Link>
+            <Link href="/demo-otel">Canlı demo otel (demo / demo)</Link>
+            <Link href="/demo-restoran">Canlı demo restoran (restoran / demo)</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/iletisim">İletişim</Link>
             {a.programAdresi && <a href={a.programAdresi} rel="nofollow">Müşteri girişi</a>}
