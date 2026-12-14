@@ -41,6 +41,9 @@ export default async function Ayarlar() {
             {A("adsFormEtiketi", "Ads dönüşüm etiketi: form gönderme", "send_to'daki / işaretinden sonraki kısım")}
             {A("adsTelefonEtiketi", "Ads dönüşüm etiketi: telefon / WhatsApp tıklaması")}
           </div>
+          <div className="satir">
+            {A("adsDemoEtiketi", "Ads dönüşüm etiketi: demo otele giriş tıklaması", "Canlı demo sayfasındaki \"Demoya giriş yap\" butonu (ikincil dönüşüm önerilir)")}
+          </div>
         </fieldset>
         <fieldset>
           <legend>Otel programı paketleri</legend>
