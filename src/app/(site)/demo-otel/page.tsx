@@ -1,15 +1,37 @@
 import Link from "next/link";
-import { sayfaMeta } from "@/lib/site";
+import { sayfaMeta, sssJsonLd } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { Ikon } from "@/components/ikon";
-import { SayfaUst } from "@/components/bolumler";
+import { SayfaUst, Sss } from "@/components/bolumler";
 import { Kopyala } from "@/components/kopyala";
 import { ayarlariGetir } from "@/lib/veri";
+import { TalepFormu } from "@/components/talep-formu";
 
 export const metadata = sayfaMeta({
-  baslik: "Canlı Demo | Otel Programını Hemen Deneyin (demo / demo)",
-  aciklama: "Portisoft otel programının canlı demo oteline kullanıcı adı demo, şifre demo ile girin; oda planı, rezervasyon, giriş-çıkış, kasa ve restoran ekranlarını kendiniz deneyin.",
+  baslik: "Otel Programı Canlı Demo | Otel Yazılımını Hemen Deneyin",
+  aciklama: "Portisoft otel programını (otel yazılımı / PMS) canlı demo otelde ücretsiz deneyin: kullanıcı adı demo, şifre demo. Oda planı, rezervasyon, otomatik KBS, kasa, raporlar ve restoran.",
   yol: "/demo-otel",
 });
+
+// Reklam kalite puanı: sayfa, aranan kelimeleri (otel programı, otel yazılımı, otel otomasyonu, pansiyon programı, KBS) açıkça içersin
+const NEDEN = [
+  { i: "kalkan", b: "Otomatik KBS bildirimi", m: "Misafir girişi yapıldığında Jandarma / Emniyet KBS bildirimi kendiliğinden gider." },
+  { i: "takvim", b: "Kolay otel otomasyonu", m: "Oda planı, rezervasyon, giriş-çıkış ve housekeeping tek ekranda; eğitim gerektirmez." },
+  { i: "kasa", b: "Kasa, cari ve raporlar", m: "Gün sonu, doluluk, gelir ve kasa raporları; misafir ve acenta cari hesapları." },
+  { i: "telefon", b: "Bulut tabanlı otel yazılımı", m: "Kurulum yok; bilgisayar, tablet ve telefondan her yerden çalışır, verileriniz yedeklenir." },
+  { i: "kasik", b: "Restoran ve QR menü dahil", m: "Adisyon, odaya hesap atma, mutfak ekranı ve karekodlu menü aynı programda." },
+  { i: "kimlik", b: "Otel, motel, pansiyon, apart", m: "Küçük pansiyondan butik otele; oda sayınıza göre paket, sınırsız kullanıcı." },
+];
+
+// Aranan kelimelerle (otel programı, otel yazılımı, otel otomasyonu, pansiyon programı, KBS, PMS, fiyat) sorular
+const SORULAR = [
+  { s: "Otel programı nedir, ne işe yarar?", c: "Otel programı (otel yazılımı, otel otomasyonu ya da PMS) rezervasyon, oda planı, misafir giriş-çıkışı, KBS bildirimi, kasa ve raporları tek yerden yönetmenizi sağlar. Portisoft bunları web tabanlı, kurulum gerektirmeyen tek bir programda toplar." },
+  { s: "Demo otelde neleri deneyebilirim?", c: "Kullanıcı adı demo, şifre demo ile girip oda planı, rezervasyon, giriş-çıkış, hesap ve kasa, raporlar, restoran ve QR menü ekranlarını kendiniz kullanabilirsiniz. Kayıtlar örnektir ve her gece sıfırlanır." },
+  { s: "KBS bildirimi otomatik mi gidiyor?", c: "Evet. Misafir girişi yapıldığında Jandarma ve Emniyet KBS bildirimi program tarafından otomatik gönderilir. Demoda dış gönderimler kapalıdır, gerçek hesabınızda açılır." },
+  { s: "Pansiyon, motel ve apart için uygun mu?", c: "Evet. Portisoft küçük pansiyon ve motellerden butik otellere kadar her konaklama tesisi için tasarlandı. Oda sayınıza göre paket seçersiniz, kullanıcı sayısı sınırsızdır." },
+  { s: "Bilgisayara kurulum gerekiyor mu?", c: "Hayır. Bulut tabanlı otel programıdır; bilgisayar, tablet ve telefondan internet tarayıcısıyla çalışır. Kurulum ve eğitim desteği bizden." },
+  { s: "Otel programı fiyatları nasıl belirleniyor?", c: "Fiyat, tesisinizin oda sayısına göre seçilen pakete göre belirlenir. Paketleri Fiyatlar sayfasında görebilir ya da formu doldurup size özel teklif isteyebilirsiniz." },
+];
 
 const DENE = [
   { i: "takvim", b: "Oda planı", m: "Sürükle-bırak ile rezervasyon taşıyın, oda değiştirin, boş odaları görün." },
@@ -25,7 +47,8 @@ export default async function DemoOtel() {
   const giris = `${(a.programAdresi || "https://otel.portisoft.com").replace(/\/+$/, "")}/giris`;
   return (
     <>
-      <SayfaUst baslik="Canlı demo otel" metin="Aşağıdaki bilgilerle programa girin, kısa formda adınızı ve otelinizi yazın, tüm ekranları örnek bir DEMO otel üzerinde kendiniz deneyin. Kayıtlar örnektir, her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
+      <JsonLd veri={sssJsonLd(SORULAR)} />
+      <SayfaUst baslik="Otel programı canlı demo" metin="Portisoft otel yazılımını kayıt beklemeden deneyin: aşağıdaki bilgilerle girin, kısa formda adınızı ve otelinizi yazın; oda planı, rezervasyon, KBS, kasa ve raporları örnek bir DEMO otel üzerinde kendiniz kullanın. Kayıtlar her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
       <section className="bolum">
         <div className="kap demo-izgara">
           <div className="demo-kart">
@@ -63,6 +86,33 @@ export default async function DemoOtel() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="bolum bolum-beyaz">
+        <div className="kap">
+          <div className="ust-baslik">
+            <h2>Neden Portisoft otel programı?</h2>
+            <p>Otel, motel ve pansiyonlar için kullanımı kolay, KBS&apos;si otomatik otel otomasyonu.</p>
+          </div>
+          <div className="izgara izgara-3" style={{ gap: 16 }}>
+            {NEDEN.map((x) => (
+              <div key={x.b} className="mini">
+                <div className="ikon-kutu"><Ikon ad={x.i} boyut={20} /></div>
+                <div><h3>{x.b}</h3><p>{x.m}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="bolum">
+        <div className="kap" style={{ maxWidth: 860 }}>
+          <div className="ust-baslik"><h2>Otel programı hakkında sık sorulan sorular</h2></div>
+          <Sss liste={SORULAR} />
+        </div>
+      </section>
+      <section className="bolum bolum-beyaz" id="form">
+        <div className="kap" style={{ maxWidth: 560 }}>
+          <TalepFormu tur="demo" baslik="Demoyu size gösterelim" aciklama="Programı kendi otelinize göre anlatmamızı isterseniz bilgilerinizi bırakın, aynı gün sizi arayalım." />
         </div>
       </section>
     </>

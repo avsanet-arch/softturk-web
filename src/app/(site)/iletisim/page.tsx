@@ -8,7 +8,7 @@ import { TalepFormu } from "@/components/talep-formu";
 export const revalidate = 300;
 
 export const metadata = sayfaMeta({
-  baslik: "İletişim",
+  baslik: "İletişim | Otel Programı Demo ve Destek",
   aciklama: "Portisoft ile iletişime geçin: otel programı demosu, web sitesi teklifi ve destek için telefon, WhatsApp, e-posta ve iletişim formu.",
   yol: "/iletisim",
 });
