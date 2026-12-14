@@ -7,8 +7,12 @@ import { useEffect, useState } from "react";
  * Dönüşümler:
  *   - Form gönderildi  → generate_lead + Ads "form" etiketi
  *   - Telefon / WhatsApp bağlantısına tıklandı → contact + Ads "telefon" etiketi
+ *   - data-donusum="demo" bağlantısına tıklandı (/demo-otel) → demo_giris + Ads "demo" etiketi
+ * Asıl demo dönüşümü otel programındaki ziyaretçi formunda (otel.portisoft.com/demo-kayit) ölçülür;
+ * çerez izni oraya .portisoft.com alanındaki gs_cerez çereziyle taşınır, reklam tıklama kimliği (_gcl_aw)
+ * zaten .portisoft.com'a yazıldığı için alt alan adında da okunur.
  */
-export type OlcumAyar = { gtm?: string; ga: string; ads: string; adsForm: string; adsTel: string };
+export type OlcumAyar = { gtm?: string; ga: string; ads: string; adsForm: string; adsTel: string; adsDemo?: string };
 
 type Gtag = (...a: unknown[]) => void;
 const g = (): Gtag | undefined => (typeof window !== "undefined" ? (window as unknown as { gtag?: Gtag }).gtag : undefined);
@@ -33,7 +37,17 @@ function izinOku(): "evet" | "hayir" | null {
   }
 }
 
+/** İzni alt alan adlarıyla (otel.portisoft.com) paylaşmak için çereze de yaz */
+function izinCerezi(v: "evet" | "hayir") {
+  try {
+    const h = location.hostname;
+    const alan = /^[\d.]+$/.test(h) || !h.includes(".") ? "" : `; domain=.${h.replace(/^www\./, "")}`;
+    document.cookie = `${IZIN_ANAHTARI}=${v}; path=/; max-age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}${alan}`;
+  } catch {}
+}
+
 function izinUygula(v: "evet" | "hayir") {
+  izinCerezi(v);
   const d = v === "evet" ? "granted" : "denied";
   g()?.("consent", "update", { ad_storage: d, ad_user_data: d, ad_personalization: d, analytics_storage: d });
 }
@@ -45,10 +59,20 @@ export function Olcum({ a }: { a: OlcumAyar }) {
 
   useEffect(() => {
     if (!etkin) return;
-    setBant(izinOku() === null);
+    const iz = izinOku();
+    setBant(iz === null);
+    // Önceden izin vermiş ziyaretçi: çerez yoksa yaz (otel programı okuyabilsin)
+    if (iz && !document.cookie.includes(`${IZIN_ANAHTARI}=`)) izinCerezi(iz);
     const tik = (e: MouseEvent) => {
       const el = (e.target as HTMLElement | null)?.closest?.("a");
       const href = el?.getAttribute("href") || "";
+      if (el?.getAttribute("data-donusum") === "demo") {
+        const gt = g();
+        if (!gt) return;
+        gt("event", "demo_giris");
+        if (a.ads && a.adsDemo) gt("event", "conversion", { send_to: `${a.ads}/${a.adsDemo}` });
+        return;
+      }
       const tur = href.startsWith("tel:") ? "telefon" : href.includes("wa.me/") ? "whatsapp" : href.startsWith("mailto:") ? "eposta" : "";
       if (!tur) return;
       const gt = g();
@@ -58,7 +82,7 @@ export function Olcum({ a }: { a: OlcumAyar }) {
     };
     document.addEventListener("click", tik, true);
     return () => document.removeEventListener("click", tik, true);
-  }, [etkin, a.ads, a.adsTel]);
+  }, [etkin, a.ads, a.adsTel, a.adsDemo]);
 
   if (!etkin) return null;
   const ilk = a.ga || a.ads;

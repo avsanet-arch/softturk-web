@@ -35,7 +35,7 @@ export default async function DemoOtel() {
               <div><small>Kullanıcı adı</small><code>demo</code><Kopyala deger="demo" etiket="Kullanıcı adını" /></div>
               <div><small>Şifre</small><code>demo</code><Kopyala deger="demo" etiket="Şifreyi" /></div>
             </div>
-            <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener">
+            <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener" data-donusum="demo">
               Demoya giriş yap <Ikon ad="ok" boyut={18} />
             </a>
             <div className="demo-uyari" role="note">

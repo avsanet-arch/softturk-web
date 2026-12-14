@@ -20,6 +20,7 @@ export const VARSAYILAN_AYARLAR: Ayarlar = {
   adsKimligi: "",
   adsFormEtiketi: "",
   adsTelefonEtiketi: "",
+  adsDemoEtiketi: "",
   searchConsoleKodu: "",
   programAdresi: "https://otel.portisoft.com",
   paketler: [

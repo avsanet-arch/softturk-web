@@ -201,6 +201,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
     adsKimligi: ads,
     adsFormEtiketi: m(f, "adsFormEtiketi", 60),
     adsTelefonEtiketi: m(f, "adsTelefonEtiketi", 60),
+    adsDemoEtiketi: m(f, "adsDemoEtiketi", 60),
     searchConsoleKodu: sc,
     programAdresi: m(f, "programAdresi", 200),
     paketler,

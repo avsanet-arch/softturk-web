@@ -100,7 +100,7 @@ export default async function SiteSablon({ children }: { children: React.ReactNo
           <WhatsappIkon boyut={30} />
         </a>
       )}
-      <Olcum a={{ gtm: a.gtmKimligi, ga: a.gaOlcumKimligi, ads: a.adsKimligi, adsForm: a.adsFormEtiketi, adsTel: a.adsTelefonEtiketi }} />
+      <Olcum a={{ gtm: a.gtmKimligi, ga: a.gaOlcumKimligi, ads: a.adsKimligi, adsForm: a.adsFormEtiketi, adsTel: a.adsTelefonEtiketi, adsDemo: a.adsDemoEtiketi }} />
     </>
   );
 }
