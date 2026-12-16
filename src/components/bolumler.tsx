@@ -100,7 +100,7 @@ export function Kullananlar({ a }: { a: Ayarlar }) {
           </div>
           <div className="kullanan-bilgi">
             {k.tur && <span>{k.tur}</span>}
-            {k.oda && <span>{k.oda}</span>}
+            {k.oda && <span>{/^\d+$/.test(k.oda.trim()) ? `${k.oda.trim()} oda` : k.oda}</span>}
             {k.baslangic && <span>Başlangıç: {k.baslangic}</span>}
           </div>
           {k.yorum && (
