@@ -378,10 +378,6 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .wa-dugme:hover { transform: scale(1.06); }
 
 /* Çerez bandı */
-.cerez { position: fixed; left: 16px; bottom: 16px; max-width: 460px; background: #fff; border-radius: 16px; box-shadow: var(--golge-buyuk); padding: 18px 20px; z-index: 70; border: 1px solid var(--cizgi); font-size: .92rem; }
-.cerez p { margin: 0 0 12px; color: var(--soluk); }
-.cerez-dugmeler { display: flex; gap: 8px; justify-content: flex-end; }
-@media (max-width: 560px) { .cerez { left: 10px; right: 10px; bottom: 86px; max-width: none; } }
 
 /* Reklam açılış sayfası */
 .reklam-ust { padding: 18px 0; background: var(--lacivert); }
