@@ -132,12 +132,24 @@ export type Talep = {
   okundu: boolean;
 };
 
+/** Demo programa (otel / restoran) girerken formu dolduran ziyaretçi. Programlar buraya gönderir (bkz. api/demo-kayit). */
+export type DemoKayit = {
+  id: string; // programdaki kaydın numarası (aynı kayıt iki kez gelirse tekrar eklenmez)
+  program: "otel" | "restoran";
+  ad: string;
+  telefon: string;
+  isletme: string;
+  sehir: string;
+  tarih: string;
+};
+
 type Dosyalar = {
   ayarlar: Ayarlar;
   referanslar: Referans[];
   videolar: Video[];
   yazilar: Yazi[];
   talepler: Talep[];
+  demoKayitlari: DemoKayit[];
 };
 
 const varsayilan: { [K in keyof Dosyalar]: () => Dosyalar[K] } = {
@@ -146,6 +158,7 @@ const varsayilan: { [K in keyof Dosyalar]: () => Dosyalar[K] } = {
   videolar: () => structuredClone(ORNEK_VIDEOLAR),
   yazilar: () => structuredClone(ORNEK_YAZILAR),
   talepler: () => [],
+  demoKayitlari: () => [],
 };
 
 // Aynı dosyaya aynı anda iki yazma olmasın diye basit sıra
@@ -276,6 +289,24 @@ export const talepEkle = (t: Omit<Talep, "id" | "tarih" | "okundu">) =>
   });
 export const talepIsaretle = (id: string, okundu: boolean) => degistir("talepler", (l) => { const t = l.find((x) => x.id === id); if (t) t.okundu = okundu; });
 export const talepSil = (id: string) => degistir("talepler", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
+
+// ---- Demo kayıtları (demo programa girenler)
+export const demoKayitlari = async () => (await oku("demoKayitlari")).sort((a, b) => b.tarih.localeCompare(a.tarih));
+/** Yeni kayıtları ekler; aynı program ve numarayla gelmiş kayıt atlanır. Eklenen sayıyı döner. */
+export const demoKayitEkle = (yeni: DemoKayit[]) =>
+  degistir("demoKayitlari", (l) => {
+    const var_ = new Set(l.map((x) => `${x.program}:${x.id}`));
+    let n = 0;
+    for (const k of yeni) {
+      if (var_.has(`${k.program}:${k.id}`)) continue;
+      l.push(k);
+      var_.add(`${k.program}:${k.id}`);
+      n++;
+    }
+    if (l.length > 20000) l.splice(0, l.length - 20000);
+    return n;
+  });
+export const demoKayitSil = (program: string, id: string) => degistir("demoKayitlari", (l) => { const i = l.findIndex((x) => x.program === program && x.id === id); if (i >= 0) l.splice(i, 1); });
 
 // ---- Yüklenen resimler
 const IZINLI: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png", "image/avif": "avif" };

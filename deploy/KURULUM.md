@@ -111,6 +111,20 @@ Ads: Hedefler › Dönüşümler › **Yeni dönüşüm işlemi** › Web sitesi
 
 Reklam açılış sayfası: `https://www.portisoft.com/reklam/otel-programi` (menüsüz, tek hedef: deneme formu; Google aramalarında görünmez). Talepler hangi reklamdan geldiğini (utm / gclid) Yönetim › Talepler'de gösterir.
 
+## 10. Demo kayıtları (otel ve restoran programından)
+
+Demo otele ve demo restorana giren ziyaretçinin formu, programlar tarafından siteye gönderilir ve
+**Yönetim › Demo kayıtları** sayfasında listelenir (sitedeki demo formları **Demo talepleri** sayfasındadır).
+Sitenin `.env` dosyasına uzun, rastgele bir anahtar yazın; aynı anahtarı otel ve restoran programlarının
+`.env` dosyasına `SITE_DEMO_ANAHTARI` olarak yazın:
+
+```
+DEMO_KAYIT_ANAHTARI=...   # site
+SITE_DEMO_ANAHTARI=...    # otel ve restoran programı (aynı değer)
+```
+
+Anahtar tanımlı değilse uç kapalıdır.
+
 ## Güncelleme
 Kod değişip GitHub'da derleme bitince (Actions › Portisoft web sitesi):
 ```sh
