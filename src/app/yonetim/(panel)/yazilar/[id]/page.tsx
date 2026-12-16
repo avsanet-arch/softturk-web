@@ -1,3 +1,4 @@
+import { OnayliDugme } from "@/components/onayli-dugme";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { yaziId } from "@/lib/veri";
@@ -44,7 +45,7 @@ export default async function YaziDuzenle({ params }: { params: Promise<{ id: st
       {y && (
         <form action={yaziSilEylemi} style={{ marginTop: 24 }}>
           <input type="hidden" name="id" value={y.id} />
-          <button className="btn btn-sil">Bu yazıyı sil</button>
+          <OnayliDugme className="btn btn-sil" soru="Bu yazı silinsin mi? Bu işlem geri alınamaz.">Bu yazıyı sil</OnayliDugme>
         </form>
       )}
     </>

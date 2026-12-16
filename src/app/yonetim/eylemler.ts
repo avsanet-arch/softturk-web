@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { cikisYap, girisEngelliMi, girisYap, yoneticiGerekli } from "@/lib/oturum";
 import { slugYap } from "@/lib/slug";
 import {
-  ayarlariKaydet, referansKaydet, referansSil, videoKaydet, videoSil, resimKaydet, talepIsaretle, talepSil, demoKayitSil, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
+  ayarlariKaydet, referansKaydet, referansSil, videoKaydet, videoSil, resimKaydet, talepIsaretle, talepSil, talepGeriAl, talepKaliciSil, demoKayitSil, demoKayitGeriAl, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
 } from "@/lib/veri";
 
 const m = (f: FormData, k: string, n = 500) => String(f.get(k) ?? "").trim().slice(0, n);
@@ -140,13 +140,16 @@ export async function talepEylemi(f: FormData) {
   const id = m(f, "id", 40);
   const islem = m(f, "islem", 10);
   if (islem === "sil") await talepSil(id);
+  else if (islem === "geri") await talepGeriAl(id);
+  else if (islem === "kalici") await talepKaliciSil(id);
   else await talepIsaretle(id, islem === "okundu");
   revalidatePath("/yonetim", "layout");
 }
 
 export async function demoKayitSilEylemi(f: FormData) {
   await yoneticiGerekli();
-  await demoKayitSil(m(f, "program", 10), m(f, "id", 60));
+  if (m(f, "islem", 10) === "geri") await demoKayitGeriAl(m(f, "program", 10), m(f, "id", 60));
+  else await demoKayitSil(m(f, "program", 10), m(f, "id", 60));
   revalidatePath("/yonetim/demo-kayitlari");
 }
 

@@ -1,3 +1,4 @@
+import { OnayliDugme } from "@/components/onayli-dugme";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { referansId } from "@/lib/veri";
@@ -61,7 +62,7 @@ export default async function ReferansDuzenle({ params }: { params: Promise<{ id
       {r && (
         <form action={referansSilEylemi} style={{ marginTop: 24 }}>
           <input type="hidden" name="id" value={r.id} />
-          <button className="btn btn-sil">Bu referansı sil</button>
+          <OnayliDugme className="btn btn-sil" soru="Bu referans silinsin mi? Bu işlem geri alınamaz.">Bu referansı sil</OnayliDugme>
         </form>
       )}
     </>
