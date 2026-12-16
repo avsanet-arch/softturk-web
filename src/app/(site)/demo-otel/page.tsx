@@ -29,6 +29,7 @@ const SORULAR = [
   { s: "Demo otelde neleri deneyebilirim?", c: "Kullanıcı adı demo, şifre demo ile girip oda planı, rezervasyon, giriş-çıkış, hesap ve kasa, raporlar, restoran ve QR menü ekranlarını kendiniz kullanabilirsiniz. Kayıtlar örnektir ve her gece sıfırlanır." },
   { s: "KBS bildirimi otomatik mi gidiyor?", c: "Evet. Misafir girişi yapıldığında Jandarma ve Emniyet KBS bildirimi program tarafından otomatik gönderilir. Demoda dış gönderimler kapalıdır, gerçek hesabınızda açılır." },
   { s: "Pansiyon, motel ve apart için uygun mu?", c: "Evet. Portisoft küçük pansiyon ve motellerden butik otellere kadar her konaklama tesisi için tasarlandı. Oda sayınıza göre paket seçersiniz, kullanıcı sayısı sınırsızdır." },
+  { s: "Eski programımdaki kayıtlar ne olacak?", c: "Eski otel programınızdaki misafir kayıtları, ileri tarihli rezervasyonlar, oda ve fiyat tanımları ile cari bakiyeleriniz Portisoft'a ücretsiz aktarılır. Aktarımı ekibimiz yapar; Excel / CSV dosyası ya da eski programın yedeği yeterlidir. Hiçbir kaydınız kaybolmaz, sıfırdan başlamazsınız." },
   { s: "Bilgisayara kurulum gerekiyor mu?", c: "Hayır. Bulut tabanlı otel programıdır; bilgisayar, tablet ve telefondan internet tarayıcısıyla çalışır. Kurulum ve eğitim desteği bizden." },
   { s: "Otel programı fiyatları nasıl belirleniyor?", c: "Fiyat, tesisinizin oda sayısına göre seçilen pakete göre belirlenir. Paketleri Fiyatlar sayfasında görebilir ya da formu doldurup size özel teklif isteyebilirsiniz." },
 ];
@@ -48,8 +49,25 @@ export default async function DemoOtel() {
   return (
     <>
       <JsonLd veri={sssJsonLd(SORULAR)} />
-      <SayfaUst baslik="Otel programı canlı demo" metin="Portisoft otel yazılımını kayıt beklemeden deneyin: aşağıdaki bilgilerle girin, kısa formda adınızı ve otelinizi yazın; oda planı, rezervasyon, KBS, kasa ve raporları örnek bir DEMO otel üzerinde kendiniz kullanın. Kayıtlar her gece sıfırlanır." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
+      <SayfaUst baslik="Otel programı canlı demo" metin="Portisoft otel yazılımını kayıt beklemeden deneyin: aşağıdaki bilgilerle girin, kısa formda adınızı ve otelinizi yazın; oda planı, rezervasyon, KBS, kasa ve raporları örnek bir DEMO otel üzerinde kendiniz kullanın. Beğenirseniz eski programınızdaki kayıtlarınızı ücretsiz aktarıyoruz." yol={[{ ad: "Canlı demo", yol: "/demo-otel" }]} />
       <section className="bolum">
+        <div className="kap">
+          <div className="aktarim-bant" role="note">
+            <div className="aktarim-ikon"><Ikon ad="bulut" boyut={34} /></div>
+            <div>
+              <span className="aktarim-rozet">Ücretsiz veri aktarımı</span>
+              <h2>Eski programınızdaki kayıtlarınız ücretsiz aktarılır</h2>
+              <p>Yeni programa geçerken sıfırdan başlamazsınız. Misafirleriniz, rezervasyonlarınız ve hesaplarınız Portisoft&apos;a taşınır; aktarımı ekibimiz yapar, hiçbir kaydınız kaybolmaz.</p>
+              <ul>
+                <li><Ikon ad="tik" boyut={16} /> Misafir kayıtları</li>
+                <li><Ikon ad="tik" boyut={16} /> İleri tarihli rezervasyonlar</li>
+                <li><Ikon ad="tik" boyut={16} /> Oda ve fiyat tanımları</li>
+                <li><Ikon ad="tik" boyut={16} /> Cari ve acenta bakiyeleri</li>
+              </ul>
+            </div>
+            <a href="#form" className="btn btn-buyuk">Aktarımı konuşalım <Ikon ad="ok" boyut={18} /></a>
+          </div>
+        </div>
         <div className="kap demo-izgara">
           <div className="demo-kart">
             <span className="demo-rozet"><span className="nokta" /> Demo otel açık</span>
@@ -61,6 +79,7 @@ export default async function DemoOtel() {
             <a className="btn btn-ana btn-buyuk demo-git" href={giris} target="_blank" rel="nofollow noopener" data-donusum="demo">
               Demoya giriş yap <Ikon ad="ok" boyut={18} />
             </a>
+            <div className="demo-aktarim-not"><b>Geçişte endişeniz olmasın:</b> eski programınızdaki kayıtlar ücretsiz aktarılır.</div>
             <div className="demo-uyari" role="note">
               <strong><Ikon ad="kalkan" boyut={18} /> Burası bir DEMO otel</strong>
               <p>Tüm kayıtlar örnektir ve <b>her gece sıfırlanır</b>; dilediğiniz gibi deneyin.</p>
@@ -112,7 +131,7 @@ export default async function DemoOtel() {
       </section>
       <section className="bolum bolum-beyaz" id="form">
         <div className="kap" style={{ maxWidth: 560 }}>
-          <TalepFormu tur="demo" baslik="Demoyu size gösterelim" aciklama="Programı kendi otelinize göre anlatmamızı isterseniz bilgilerinizi bırakın, aynı gün sizi arayalım." />
+          <TalepFormu tur="demo" baslik="Demoyu size gösterelim" aciklama="Programı kendi otelinize göre anlatalım, eski kayıtlarınızın ücretsiz aktarımını planlayalım. Bilgilerinizi bırakın, aynı gün sizi arayalım." />
         </div>
       </section>
     </>

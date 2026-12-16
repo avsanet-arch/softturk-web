@@ -1059,3 +1059,16 @@ a.program-kart:hover .program-git svg { transform: translateX(3px); }
 .demo-uyari strong { display: flex; align-items: center; gap: 8px; font: 800 1.02rem/1.2 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; color: #7a4b00; margin-bottom: 6px; }
 .demo-uyari p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; }
 .demo-uyari b { color: #b33a00; }
+
+/* Demo sayfalarında "eski kayıtlarınız ücretsiz aktarılır" vurgusu */
+.aktarim-bant { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; margin: 0 0 40px; padding: 24px 28px; border-radius: 22px; background: linear-gradient(120deg, #0f7a4a, #13a463); color: #fff; box-shadow: 0 20px 44px rgba(15,122,74,.28), 0 0 0 5px rgba(19,164,99,.15); }
+.aktarim-bant .aktarim-ikon { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+.aktarim-bant .aktarim-rozet { display: inline-block; background: #fff; color: #0f7a4a; font: 800 .78rem/1 Manrope, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 8px; }
+.aktarim-bant h2 { color: #fff; margin: 0 0 6px; font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+.aktarim-bant p { margin: 0; color: #e6fff2; line-height: 1.55; }
+.aktarim-bant ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-weight: 700; }
+.aktarim-bant li { display: flex; align-items: center; gap: 6px; }
+.aktarim-bant .btn { background: #fff; color: #0f7a4a; white-space: nowrap; }
+@media (max-width: 860px) { .aktarim-bant { grid-template-columns: 1fr; padding: 22px; } .aktarim-bant .aktarim-ikon { display: none; } }
+.demo-aktarim-not { position: relative; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(19,164,99,.18); border: 2px solid #13a463; color: #eafff3; font-size: .92rem; line-height: 1.45; }
+.demo-aktarim-not b { color: #7dffb7; }
