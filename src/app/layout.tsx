@@ -15,7 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "Portisoft: otel, motel ve pansiyonlar için web tabanlı otel programı. Oda planı, rezervasyon, otomatik KBS, kasa, raporlar, restoran ve QR menü.",
     applicationName: MARKA,
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
-    ...(a.searchConsoleKodu ? { verification: { google: a.searchConsoleKodu } } : {}),
+    ...(a.searchConsoleKodu || a.bingKodu
+      ? { verification: { ...(a.searchConsoleKodu ? { google: a.searchConsoleKodu } : {}), ...(a.bingKodu ? { other: { "msvalidate.01": a.bingKodu } } : {}) } }
+      : {}),
     formatDetection: { telephone: false },
   };
 }

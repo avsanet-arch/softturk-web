@@ -192,6 +192,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
   if (gtmHam && !gtm && !ga) return { hata: "Google etiketi kimliği GTM- ile başlamalı (ör. GTM-K7N3ZZGQ)." };
   if (m(f, "adsKimligi") && !/^AW-\d+$/.test(ads)) return { hata: "Google Ads kimliği AW- ile başlamalı (ör. AW-123456789)." };
   const sc = m(f, "searchConsoleKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
+  const bing = m(f, "bingKodu", 200).replace(/.*content="([^"]+)".*/, "$1");
   await ayarlariKaydet({
     firmaAdi: m(f, "firmaAdi", 80) || "Portisoft",
     slogan: m(f, "slogan", 120),
@@ -212,6 +213,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
     adsTelefonEtiketi: m(f, "adsTelefonEtiketi", 60),
     adsDemoEtiketi: m(f, "adsDemoEtiketi", 60),
     searchConsoleKodu: sc,
+    bingKodu: bing,
     programAdresi: m(f, "programAdresi", 200),
     paketler,
     fiyatNotu: m(f, "fiyatNotu", 300),
