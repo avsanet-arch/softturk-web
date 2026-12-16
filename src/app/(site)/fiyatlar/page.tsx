@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ayarlariGetir, type Ayarlar } from "@/lib/veri";
 import { sayfaMeta, sssJsonLd, yolJsonLd, SITE_URL, tam } from "@/lib/site";
-import { ISO_PARA, paraBirimi, sayiOku } from "@/lib/fiyat";
+import { ISO_PARA, YIL_SONU, indirimli, paraBirimi, sayiOku, yilSonuAcik } from "@/lib/fiyat";
 import { Ikon } from "@/components/ikon";
 import { JsonLd } from "@/components/json-ld";
-import { CagriBandi, Dalga, EkModuller, Kullananlar, Paketler, Sss } from "@/components/bolumler";
+import { CagriBandi, Dalga, EkModuller, Kullananlar, Paketler, Sss, YilSonuBandi } from "@/components/bolumler";
 import { Gerisayim } from "@/components/fiyat-kartlari";
 
 export const revalidate = 300;
@@ -42,8 +42,9 @@ const KARSILASTIRMA: [string, string, string][] = [
   ["Ödeme", "Aylık veya yıllık, oda sayısına göre", "Peşin lisans + yıllık bakım"],
 ];
 
-function fiyatSss(a: Ayarlar) {
+function fiyatSss(a: Ayarlar, yilSonu: boolean) {
   const l: { s: string; c: string }[] = [
+    ...(yilSonu ? [{ s: "Yıl sonu indirimi nedir, ne zamana kadar geçerli?", c: `Sayfadaki mevcut fiyatlara ek %${YIL_SONU.oran} indirim uyguluyoruz; kartlarda gördüğünüz fiyatlar indirimli fiyatlardır. Son gün ${YIL_SONU.bitisYazi}. Ayrıca eski programınızdaki kayıtların aktarımı ücretsizdir.` }] : []),
     { s: "Fiyatlara KDV dahil mi?", c: a.fiyatKdv ? `Sayfadaki fiyatlar ${a.fiyatKdv.toLocaleLowerCase("tr")} fiyatlardır.` : "Fiyat ayrıntıları için bizi arayın." },
     { s: "Hangi paketi seçmeliyim?", c: "Paketler yalnızca oda sayısına göre ayrılır. Özellikler her pakette aynıdır; tesisinizdeki oda sayısının girdiği paketi seçmeniz yeterli. Oda sayınız artarsa paketiniz bir üste geçer." },
     { s: "Yıllık ödemenin avantajı nedir?", c: "Yıllık ödemede aylık ödemeye göre daha az ödersiniz. Kartlardaki “Yıllık” düğmesine basarak farkı görebilirsiniz." },
@@ -52,7 +53,8 @@ function fiyatSss(a: Ayarlar) {
   if (a.denemeGun) l.push({ s: "Ücretsiz deneme nasıl işliyor?", c: `${a.denemeGun} gün boyunca programın tamamını ücretsiz kullanırsınız. Deneme için kart ya da ödeme bilgisi istemiyoruz. Beğenmezseniz hiçbir şey ödemezsiniz.` });
   l.push(
     { s: "Ek modülleri sonradan ekleyebilir miyim?", c: "Evet. Yapay zekâ asistanı, kimlik okuma, POS ve restoran gibi modülleri istediğiniz zaman açar ya da kapatırız. Ücreti yalnızca kullandığınız modül için ödersiniz." },
-    { s: "Kurulum ve eğitim ücretli mi?", c: "Odalarınızın tanımlanması ve kullanım eğitimi pakete dahildir. Eski programınızdaki rezervasyonları CSV dosyasıyla aktarmanıza da yardımcı oluyoruz." },
+    { s: "Kurulum ve eğitim ücretli mi?", c: "Odalarınızın tanımlanması ve kullanım eğitimi pakete dahildir." },
+    { s: "Eski programımdaki kayıtlar aktarılır mı?", c: "Evet, ücretsiz. Eski otel programınızdaki misafir kayıtları, ileri tarihli rezervasyonlar, oda ve fiyat tanımları ile cari bakiyeleriniz Portisoft'a aktarılır. Aktarımı ekibimiz yapar; Excel / CSV dosyası ya da eski programın yedeği yeterlidir." },
     { s: "50 odadan büyük tesisim var, fiyat nedir?", c: "Büyük tesisler ve birden fazla otel işleten firmalar için oda sayısına göre ayrı teklif hazırlıyoruz. Formu doldurun, sizi arayalım." },
   );
   return l;
@@ -60,8 +62,11 @@ function fiyatSss(a: Ayarlar) {
 
 export default async function Fiyatlar() {
   const a = await ayarlariGetir();
-  const sss = fiyatSss(a);
-  const sayilar = a.paketler.map((p) => sayiOku(p.aylik)).filter((n): n is number => !!n);
+  const yilSonu = yilSonuAcik();
+  const sss = fiyatSss(a, yilSonu);
+  // Yıl sonu indirimi açıksa yapısal veride de indirimli fiyat
+  const aylikFiyat = (p: { aylik: string }) => sayiOku(yilSonu ? indirimli(p.aylik, YIL_SONU.oran) : p.aylik);
+  const sayilar = a.paketler.map(aylikFiyat).filter((n): n is number => !!n);
   const birim = ISO_PARA[paraBirimi(a.paketler.find((p) => p.aylik)?.aylik)] ?? "TRY";
   const urun = {
     "@context": "https://schema.org",
@@ -80,12 +85,13 @@ export default async function Fiyatlar() {
             lowPrice: Math.min(...sayilar),
             highPrice: Math.max(...sayilar),
             offerCount: sayilar.length,
-            offers: a.paketler.filter((p) => sayiOku(p.aylik)).map((p) => ({
+            offers: a.paketler.filter((p) => aylikFiyat(p)).map((p) => ({
               "@type": "Offer",
               name: `${p.ad} (${p.odalar})`,
-              price: sayiOku(p.aylik),
+              price: aylikFiyat(p),
               priceCurrency: birim,
-              priceSpecification: { "@type": "UnitPriceSpecification", price: sayiOku(p.aylik), priceCurrency: birim, unitCode: "MON", valueAddedTaxIncluded: !/hari/i.test(a.fiyatKdv) },
+              ...(yilSonu ? { priceValidUntil: YIL_SONU.bitis } : {}),
+              priceSpecification: { "@type": "UnitPriceSpecification", price: aylikFiyat(p), priceCurrency: birim, unitCode: "MON", valueAddedTaxIncluded: !/hari/i.test(a.fiyatKdv) },
               availability: "https://schema.org/InStock",
               url: `${SITE_URL}/fiyatlar`,
             })),
@@ -98,14 +104,16 @@ export default async function Fiyatlar() {
       <JsonLd veri={[urun, sssJsonLd(sss), yolJsonLd([{ ad: "Fiyatlar", yol: "/fiyatlar" }])]} />
       <section className="kahraman fiyat-kahraman">
         <div className="kap" style={{ textAlign: "center", position: "relative", zIndex: 1 }}>
-          {a.kampanyaAcik && a.kampanyaBaslik ? (
+          {yilSonu ? (
+            <span className="rozet rozet-yilsonu"><Ikon ad="hediye" boyut={16} /> Yıl sonu indirimi · %{YIL_SONU.oran} · Son gün {YIL_SONU.bitisYazi}</span>
+          ) : a.kampanyaAcik && a.kampanyaBaslik ? (
             <span className="rozet rozet-kampanya"><Ikon ad="hediye" boyut={16} /> {a.kampanyaBaslik}</span>
           ) : (
             <span className="rozet">Fiyatlar</span>
           )}
           <h1>Her otele uygun, <em>şeffaf fiyat</em></h1>
           <p className="fiyat-giris">Oda sayınıza göre paket seçin, bütün özellikler her pakette. Gizli ücret, kurulum bedeli ya da kullanıcı sınırı yok.</p>
-          {a.kampanyaAcik && a.kampanyaMetni && (
+          {!yilSonu && a.kampanyaAcik && a.kampanyaMetni && (
             <div className="kampanya-bant">
               <p>{a.kampanyaMetni}</p>
               {a.kampanyaBitis && <Gerisayim bitis={a.kampanyaBitis} />}
@@ -115,6 +123,7 @@ export default async function Fiyatlar() {
             {a.denemeGun && <li><Ikon ad="tik" boyut={16} /> {a.denemeGun} gün ücretsiz deneme</li>}
             <li><Ikon ad="tik" boyut={16} /> Kart bilgisi istenmez</li>
             <li><Ikon ad="tik" boyut={16} /> Kurulum ve eğitim dahil</li>
+            <li><Ikon ad="tik" boyut={16} /> Veri aktarımı ücretsiz</li>
           </ul>
         </div>
         <Dalga renk="#ffffff" />
@@ -122,6 +131,7 @@ export default async function Fiyatlar() {
 
       <section className="bolum bolum-beyaz" id="paketler" style={{ paddingTop: 40 }}>
         <div className="kap">
+          <YilSonuBandi />
           <div className="ust-baslik">
             <span className="rozet">1. Paketinizi seçin</span>
             <h2>Oda sayınıza göre paket</h2>
