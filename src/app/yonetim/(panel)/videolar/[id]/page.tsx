@@ -1,3 +1,4 @@
+import { OnayliDugme } from "@/components/onayli-dugme";
 import Link from "next/link";
 import { PROGRAMLAR } from "@/lib/egitim";
 import { notFound } from "next/navigation";
@@ -58,7 +59,7 @@ export default async function VideoDuzenle({ params }: { params: Promise<{ id: s
       {v && (
         <form action={videoSilEylemi} style={{ marginTop: 24 }}>
           <input type="hidden" name="id" value={v.id} />
-          <button className="btn btn-sil">Bu videoyu sil</button>
+          <OnayliDugme className="btn btn-sil" soru="Bu video silinsin mi? Bu işlem geri alınamaz.">Bu videoyu sil</OnayliDugme>
         </form>
       )}
     </>

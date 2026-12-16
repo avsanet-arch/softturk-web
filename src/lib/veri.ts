@@ -130,6 +130,7 @@ export type Talep = {
   kaynak: string; // utm_source / gclid bilgisi
   tarih: string;
   okundu: boolean;
+  silindi?: string; // çöp kutusuna atıldığı an (geri alınabilir)
 };
 
 /** Demo programa (otel / restoran) girerken formu dolduran ziyaretçi. Programlar buraya gönderir (bkz. api/demo-kayit). */
@@ -141,6 +142,7 @@ export type DemoKayit = {
   isletme: string;
   sehir: string;
   tarih: string;
+  silindi?: string; // çöp kutusuna atıldığı an (geri alınabilir)
 };
 
 type Dosyalar = {
@@ -279,7 +281,8 @@ export function yaziKaydet(y: Omit<Yazi, "id" | "guncelleme" | "slug"> & { id?: 
 export const yaziSil = (id: string) => degistir("yazilar", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
 
 // ---- Talepler (form başvuruları)
-export const talepler = async () => (await oku("talepler")).sort((a, b) => b.tarih.localeCompare(a.tarih));
+/** Talepler (en yeni önce); cop=true ile yalnız çöp kutusundakiler */
+export const talepler = async (cop = false) => (await oku("talepler")).filter((x) => !!x.silindi === cop).sort((a, b) => b.tarih.localeCompare(a.tarih));
 export const talepEkle = (t: Omit<Talep, "id" | "tarih" | "okundu">) =>
   degistir("talepler", (l) => {
     const kayit: Talep = { ...t, id: yeniId(), tarih: new Date().toISOString(), okundu: false };
@@ -288,10 +291,15 @@ export const talepEkle = (t: Omit<Talep, "id" | "tarih" | "okundu">) =>
     return kayit;
   });
 export const talepIsaretle = (id: string, okundu: boolean) => degistir("talepler", (l) => { const t = l.find((x) => x.id === id); if (t) t.okundu = okundu; });
-export const talepSil = (id: string) => degistir("talepler", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
+/** Çöp kutusuna atar (geri alınabilir) */
+export const talepSil = (id: string) => degistir("talepler", (l) => { const t = l.find((x) => x.id === id); if (t) t.silindi = new Date().toISOString(); });
+export const talepGeriAl = (id: string) => degistir("talepler", (l) => { const t = l.find((x) => x.id === id); if (t) delete t.silindi; });
+/** Çöp kutusundaki talebi kalıcı siler */
+export const talepKaliciSil = (id: string) => degistir("talepler", (l) => { const i = l.findIndex((x) => x.id === id && x.silindi); if (i >= 0) l.splice(i, 1); });
 
 // ---- Demo kayıtları (demo programa girenler)
-export const demoKayitlari = async () => (await oku("demoKayitlari")).sort((a, b) => b.tarih.localeCompare(a.tarih));
+/** Demo kayıtları (en yeni önce); cop=true ile yalnız çöp kutusundakiler */
+export const demoKayitlari = async (cop = false) => (await oku("demoKayitlari")).filter((x) => !!x.silindi === cop).sort((a, b) => b.tarih.localeCompare(a.tarih));
 /** Yeni kayıtları ekler; aynı program ve numarayla gelmiş kayıt atlanır. Eklenen sayıyı döner. */
 export const demoKayitEkle = (yeni: DemoKayit[]) =>
   degistir("demoKayitlari", (l) => {
@@ -306,7 +314,9 @@ export const demoKayitEkle = (yeni: DemoKayit[]) =>
     if (l.length > 20000) l.splice(0, l.length - 20000);
     return n;
   });
-export const demoKayitSil = (program: string, id: string) => degistir("demoKayitlari", (l) => { const i = l.findIndex((x) => x.program === program && x.id === id); if (i >= 0) l.splice(i, 1); });
+// Silinen kayıt listede durur (silindi işaretli): çöp kutusundan geri alınır, programdan yeniden aktarılınca da geri gelmez
+export const demoKayitSil = (program: string, id: string) => degistir("demoKayitlari", (l) => { const k = l.find((x) => x.program === program && x.id === id); if (k) k.silindi = new Date().toISOString(); });
+export const demoKayitGeriAl = (program: string, id: string) => degistir("demoKayitlari", (l) => { const k = l.find((x) => x.program === program && x.id === id); if (k) delete k.silindi; });
 
 // ---- Yüklenen resimler
 const IZINLI: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png", "image/avif": "avif" };
