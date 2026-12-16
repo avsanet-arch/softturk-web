@@ -22,6 +22,7 @@ export const VARSAYILAN_AYARLAR: Ayarlar = {
   adsTelefonEtiketi: "",
   adsDemoEtiketi: "",
   searchConsoleKodu: "",
+  bingKodu: "",
   programAdresi: "https://otel.portisoft.com",
   paketler: [
     { ad: "Pansiyon", odalar: "1–10 oda", aylik: "900 ₺", yillik: "9.000 ₺", eskiAylik: "1.500 ₺", eskiYillik: "18.000 ₺" },

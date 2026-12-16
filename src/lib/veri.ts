@@ -52,6 +52,7 @@ export type Ayarlar = {
   adsTelefonEtiketi: string; // dönüşüm etiketi (telefon / WhatsApp tıklaması)
   adsDemoEtiketi: string; // dönüşüm etiketi (/demo-otel "Demoya giriş yap" tıklaması, ikincil)
   searchConsoleKodu: string; // google-site-verification içeriği
+  bingKodu: string; // msvalidate.01 içeriği (Bing Webmaster Tools)
   // Otel programı
   programAdresi: string; // https://otel.avsa.com
   paketler: Paket[];
