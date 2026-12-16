@@ -4,7 +4,7 @@ import { sayfaMeta, telefonLink, whatsappLink } from "@/lib/site";
 import { Logo } from "@/components/logo";
 import { Ikon, WhatsappIkon } from "@/components/ikon";
 import { Olcum } from "@/components/olcum";
-import { Dalga, DigerOzellikler, OzellikListesi, Paketler, Sss } from "@/components/bolumler";
+import { Dalga, DigerOzellikler, OzellikListesi, Paketler, Sss, YilSonuBandi } from "@/components/bolumler";
 import { TalepFormu } from "@/components/talep-formu";
 
 export const revalidate = 300;
@@ -56,7 +56,7 @@ export default async function ReklamSayfasi() {
           <OzellikListesi />
         </section>
         <section className="bolum"><div className="kap"><DigerOzellikler /></div></section>
-        <section className="bolum bolum-beyaz"><div className="kap"><div className="ust-baslik"><h2>Oda sayınıza göre paket</h2></div><Paketler a={a} /></div></section>
+        <section className="bolum bolum-beyaz"><div className="kap"><YilSonuBandi hedef="#form" /><div className="ust-baslik"><h2>Oda sayınıza göre paket</h2></div><Paketler a={a} /></div></section>
         <section className="bolum"><div className="kap"><div className="ust-baslik"><h2>Sık sorulan sorular</h2></div><Sss /></div></section>
         <section className="bolum bolum-koyu" style={{ textAlign: "center" }}>
           <div className="kap">

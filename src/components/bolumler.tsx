@@ -4,7 +4,8 @@ import type { Ayarlar, Referans, Yazi } from "@/lib/veri";
 export { VideoKart } from "./video";
 import { ANA_OZELLIKLER, DIGER_OZELLIKLER, SSS, type Ozellik } from "@/lib/urun";
 import { telefonLink, whatsappLink, tarihYaz } from "@/lib/site";
-import { FiyatKartlari } from "./fiyat-kartlari";
+import { FiyatKartlari, Gerisayim } from "./fiyat-kartlari";
+import { YIL_SONU, yilSonuAcik } from "@/lib/fiyat";
 
 export function Maddeler({ liste }: { liste: string[] }) {
   return (
@@ -59,9 +60,34 @@ export function DigerOzellikler() {
 export function Paketler({ a }: { a: Ayarlar }) {
   return (
     <>
-      <FiyatKartlari paketler={a.paketler} kdv={a.fiyatKdv} kampanya={a.kampanyaAcik} />
+      <FiyatKartlari paketler={a.paketler} kdv={a.fiyatKdv} kampanya={a.kampanyaAcik} {...(yilSonuAcik() ? { ekIndirim: YIL_SONU.oran, ekIndirimAdi: "yıl sonu" } : {})} />
       {a.fiyatNotu && <p className="fiyat-notu">{a.fiyatNotu}</p>}
     </>
+  );
+}
+
+/** Yıl sonu indirimi bandı (+ ücretsiz veri aktarımı); bitiş gününden sonra kendiliğinden kaybolur */
+export function YilSonuBandi({ hedef = "/demo" }: { hedef?: string }) {
+  if (!yilSonuAcik()) return null;
+  return (
+    <div className="yilsonu-bant" role="note">
+      <div className="yilsonu-ust">
+        <div className="yilsonu-yuzde"><small>ek</small>%{YIL_SONU.oran}<small>indirim</small></div>
+        <div className="yilsonu-yazi">
+          <span className="yilsonu-rozet"><Ikon ad="hediye" boyut={15} /> Yıl sonu indirimi</span>
+          <h2>İndirim üzerine indirim: mevcut fiyatlara %{YIL_SONU.oran} daha!</h2>
+          <p>Bütün paketlerde, aylık ve yıllık ödemede geçerli. <b>Son gün {YIL_SONU.bitisYazi}.</b></p>
+        </div>
+        <div className="yilsonu-sayac">
+          <Gerisayim bitis={YIL_SONU.bitis} />
+          <Link href={hedef} className="btn btn-buyuk">İndirimden yararlanın <Ikon ad="ok" boyut={18} /></Link>
+        </div>
+      </div>
+      <div className="yilsonu-aktarim">
+        <Ikon ad="bulut" boyut={22} />
+        <p><b>Üstelik veri transferi ücretsiz!</b> Eski programınızdaki misafir kayıtları, rezervasyonlar, oda ve fiyat tanımları ile cari bakiyeleriniz Portisoft&apos;a ücretsiz aktarılır.</p>
+      </div>
+    </div>
   );
 }
 

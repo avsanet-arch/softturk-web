@@ -39,3 +39,17 @@ export function paraBirimi(metin?: string) {
 export const sayiYaz = (n: number) => Math.round(n).toLocaleString("tr-TR");
 
 export const ISO_PARA: Record<string, string> = { "₺": "TRY", "€": "EUR", $: "USD" };
+
+/** Yıl sonu indirimi: mevcut fiyatlara ek indirim, bitiş günü sonunda (İstanbul saati) kendiliğinden kalkar */
+export const YIL_SONU = { oran: 30, bitis: "2026-12-31", bitisYazi: "31 Aralık" };
+
+export function yilSonuAcik(simdi: number = Date.now()): boolean {
+  return simdi < Date.parse(`${YIL_SONU.bitis}T23:59:59+03:00`) + 1000;
+}
+
+/** "900 ₺" → "630 ₺" (%30 indirimle); sayı yoksa metni olduğu gibi döner */
+export function indirimli(metin: string, oran: number): string {
+  const n = sayiOku(metin);
+  if (!n || !oran) return metin;
+  return `${sayiYaz(n * (1 - oran / 100))} ${paraBirimi(metin)}`;
+}

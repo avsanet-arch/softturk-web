@@ -1071,3 +1071,23 @@ a.program-kart:hover .program-git svg { transform: translateX(3px); }
 @media (max-width: 860px) { .aktarim-bant { grid-template-columns: 1fr; padding: 22px; } .aktarim-bant .aktarim-ikon { display: none; } }
 .demo-aktarim-not { position: relative; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(19,164,99,.18); border: 2px solid #13a463; color: #eafff3; font-size: .92rem; line-height: 1.45; }
 .demo-aktarim-not b { color: #7dffb7; }
+
+/* Yıl sonu indirimi bandı (fiyatlar ve reklam sayfası) */
+.yilsonu-bant { margin: 0 0 40px; border-radius: 22px; overflow: hidden; background: linear-gradient(120deg, #b91c1c, #ea580c 60%, #f59e0b); color: #fff; box-shadow: 0 20px 44px rgba(185,28,28,.28), 0 0 0 5px rgba(234,88,12,.15); text-align: left; }
+.yilsonu-ust { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 24px 28px; }
+.yilsonu-yuzde { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 116px; height: 116px; border-radius: 50%; background: #fff; color: #b91c1c; font: 900 2.4rem/1 Manrope, system-ui, sans-serif; box-shadow: 0 8px 22px rgba(0,0,0,.18); transform: rotate(-8deg); }
+.yilsonu-yuzde small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.yilsonu-rozet { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #b91c1c; font: 800 .8rem/1 Manrope, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; margin-bottom: 10px; }
+.yilsonu-bant h2 { color: #fff; margin: 0 0 6px; font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
+.yilsonu-bant p { margin: 0; color: #fff3e6; line-height: 1.55; }
+.yilsonu-bant p b { color: #fff; }
+.yilsonu-sayac { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.yilsonu-sayac .gerisayim span { background: rgba(0,0,0,.22); min-width: 54px; }
+.yilsonu-sayac .gerisayim small { color: #ffe4cc; }
+.yilsonu-bant .btn { background: #fff; color: #b91c1c; white-space: nowrap; }
+.yilsonu-aktarim { display: flex; align-items: center; gap: 12px; padding: 14px 28px; background: #0f7a4a; font-size: 1.02rem; }
+.yilsonu-aktarim p { color: #e6fff2; }
+.yilsonu-aktarim b { color: #7dffb7; font-size: 1.08rem; }
+.indirim-ek { background: #b91c1c; color: #fff; }
+@media (max-width: 860px) { .yilsonu-ust { grid-template-columns: 1fr; padding: 22px; text-align: center; justify-items: center; } .yilsonu-yuzde { width: 92px; height: 92px; font-size: 1.9rem; } .yilsonu-aktarim { padding: 14px 22px; align-items: flex-start; } }
+.rozet-yilsonu { background: #fff !important; color: #b91c1c !important; font-weight: 800; box-shadow: 0 8px 24px rgba(185,28,28,.3); }

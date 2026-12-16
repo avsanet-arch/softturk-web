@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Ikon } from "./ikon";
 import type { Paket } from "@/lib/veri";
-import { bedavaAy, indirimYuzdesi, paraBirimi, sayiOku, sayiYaz } from "@/lib/fiyat";
+import { bedavaAy, indirimli, indirimYuzdesi, paraBirimi, sayiOku, sayiYaz } from "@/lib/fiyat";
 
 const DAHIL = ["Tüm özellikler", "Sınırsız kullanıcı", "Otomatik KBS bildirimi", "Telefon ve bilgisayardan", "Kurulum ve eğitim"];
 
-/** Aylık / yıllık seçmeli paket kartları (kampanyalı, üstü çizili fiyatla) */
-export function FiyatKartlari({ paketler, kdv, kampanya }: { paketler: Paket[]; kdv: string; kampanya: boolean }) {
+/** Aylık / yıllık seçmeli paket kartları (kampanyalı, üstü çizili fiyatla).
+ *  ekIndirim verilirse (yıl sonu gibi) mevcut fiyat üstü çizilir, indirimli fiyat gösterilir. */
+export function FiyatKartlari({ paketler, kdv, kampanya, ekIndirim = 0, ekIndirimAdi = "" }: { paketler: Paket[]; kdv: string; kampanya: boolean; ekIndirim?: number; ekIndirimAdi?: string }) {
   const yillikVar = paketler.some((p) => p.yillik);
   const [donem, setDonem] = useState<"aylik" | "yillik">("aylik");
   const enCokBedava = Math.max(0, ...paketler.map((p) => bedavaAy(p.aylik, p.yillik) ?? 0));
@@ -25,17 +26,20 @@ export function FiyatKartlari({ paketler, kdv, kampanya }: { paketler: Paket[]; 
       <div className={`izgara izgara-${Math.min(4, Math.max(2, paketler.length))} paketler`}>
         {paketler.map((p) => {
           const yillik = donem === "yillik" && !!p.yillik;
-          const fiyat = yillik ? p.yillik : p.aylik;
-          const eski = kampanya ? (yillik ? p.eskiYillik : p.eskiAylik) : "";
+          const guncel = yillik ? p.yillik : p.aylik;
+          const ek = ekIndirim > 0 && !!sayiOku(guncel);
+          const fiyat = ek ? indirimli(guncel, ekIndirim) : guncel;
+          const eski = ek ? guncel : kampanya ? (yillik ? p.eskiYillik : p.eskiAylik) : "";
           const indirim = indirimYuzdesi(eski, fiyat);
           const bedava = bedavaAy(p.aylik, p.yillik);
-          const yillikSayi = sayiOku(p.yillik);
+          const yillikFiyat = ek ? indirimli(p.yillik, ekIndirim) : p.yillik;
+          const yillikSayi = sayiOku(yillikFiyat);
           return (
             <div key={p.ad} className={`kart paket${p.one_cikan ? " one" : ""}`}>
               {p.one_cikan && <span className="etiket">En çok tercih edilen</span>}
               <div className="paket-ust">
                 <h3>{p.ad}</h3>
-                {indirim && <span className="indirim">%{indirim} indirim</span>}
+                {ek ? <span className="indirim indirim-ek">%{ekIndirim} {ekIndirimAdi || "indirim"}</span> : indirim && <span className="indirim">%{indirim} indirim</span>}
               </div>
               <div className="oda">{p.odalar}</div>
               {fiyat ? (
@@ -44,7 +48,7 @@ export function FiyatKartlari({ paketler, kdv, kampanya }: { paketler: Paket[]; 
                   <div className="fiyat">{fiyat} <small>/ {yillik ? "yıl" : "ay"}</small></div>
                   <div className="yillik">
                     {yillik && yillikSayi
-                      ? `Aylık ortalama ${sayiYaz(yillikSayi / 12)} ${paraBirimi(p.yillik)}${kdv ? ` · ${kdv}` : ""}`
+                      ? `Aylık ortalama ${sayiYaz(yillikSayi / 12)} ${paraBirimi(yillikFiyat)}${kdv ? ` · ${kdv}` : ""}`
                       : p.yillik && bedava
                         ? `Yıllık ödemede ${bedava} ay bedava${kdv ? ` · ${kdv}` : ""}`
                         : kdv}
