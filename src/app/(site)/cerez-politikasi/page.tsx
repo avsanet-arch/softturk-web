@@ -12,12 +12,12 @@ export default function Cerez() {
           <p>Çerezler, ziyaret ettiğiniz sitenin tarayıcınıza kaydettiği küçük metin dosyalarıdır.</p>
           <h2>Kullandığımız çerezler</h2>
           <ul>
-            <li><strong>Zorunlu:</strong> Sitenin çalışması ve çerez tercihinizin hatırlanması için.</li>
-            <li><strong>Ölçüm (Google Analytics):</strong> Sitemizin nasıl kullanıldığını anlamak için. Yalnız onay verirseniz çalışır.</li>
-            <li><strong>Reklam (Google Ads):</strong> Reklamlarımızın sonuç verip vermediğini ölçmek için. Yalnız onay verirseniz çalışır.</li>
+            <li><strong>Zorunlu:</strong> Sitenin çalışması için.</li>
+            <li><strong>Ölçüm (Google Analytics):</strong> Sitemizin nasıl kullanıldığını anlamak için.</li>
+            <li><strong>Reklam (Google Ads):</strong> Reklamlarımızın sonuç verip vermediğini ölçmek için.</li>
           </ul>
-          <h2>Tercihinizi değiştirmek</h2>
-          <p>Tarayıcınızın ayarlarından bu sitenin verilerini silerek çerez tercihinizi sıfırlayabilirsiniz; bir sonraki ziyaretinizde tekrar sorulur.</p>
+          <h2>Çerezleri yönetmek</h2>
+          <p>Çerezleri tarayıcınızın ayarlarından istediğiniz zaman silebilir veya engelleyebilirsiniz. Çerezleri engellemeniz sitenin temel işlevlerini etkilemez.</p>
         </article>
       </section>
     </>
