@@ -1099,3 +1099,12 @@ a.program-kart:hover .program-git svg { transform: translateX(3px); }
   .donem-sec { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 18px; }
   .donem-sec button { justify-content: center; flex-wrap: wrap; border-radius: 14px; gap: 4px 6px; }
 }
+
+/* Ücretsiz veri aktarımı vurgusu (paket kartları) */
+.aktarim-bant { display: flex; align-items: center; gap: 16px; max-width: 920px; margin: 0 auto 30px; padding: 16px 22px; background: #0f7a4a; color: #e6fff2; border-radius: 18px; box-shadow: 0 12px 30px rgba(15,122,74,.25); }
+.aktarim-bant b { color: #7dffb7; font-size: 1.12rem; display: block; margin-bottom: 2px; }
+.aktarim-bant p { margin: 0; color: #e6fff2; font-size: .95rem; }
+.aktarim-ikon { flex: none; width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.14); display: grid; place-items: center; color: #7dffb7; }
+.paket-aktarim { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; padding: 9px 12px; border-radius: 12px; background: #e8f8ef; color: #0f7a4a; font-size: .92rem; }
+.paket-aktarim svg { flex: none; }
+@media (max-width: 640px) { .aktarim-bant { align-items: flex-start; padding: 14px 16px; } .aktarim-ikon { width: 42px; height: 42px; } }

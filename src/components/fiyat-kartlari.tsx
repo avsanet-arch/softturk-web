@@ -46,6 +46,13 @@ export function FiyatKartlari({ paketler, kdv, kampanya, ekIndirim = 0, ekIndiri
           <b>İndirimli sezon paketi:</b> {secili.ad}lık kullanım{oranlar(donem).length === 1 ? ` yıllık bedelin %${oranlar(donem)[0]}'${oranlar(donem)[0] === 60 ? "ı" : "si"}` : ""}. Yalnız sezonda açık olan tesisler için.
         </p>
       )}
+      <div className="aktarim-bant" role="note">
+        <div className="aktarim-ikon"><Ikon ad="bulut" boyut={26} /></div>
+        <div>
+          <b>Tüm paketlerde eski programınızdaki verilerin aktarımı ücretsiz!</b>
+          <p>Misafir kayıtları, ileri tarihli rezervasyonlar, oda ve fiyat tanımları ile cari bakiyeleriniz Portisoft&apos;a aktarılır. Aktarımı ekibimiz yapar, siz kaldığınız yerden devam edersiniz.</p>
+        </div>
+      </div>
       <div className={`izgara izgara-${sutun} paketler`}>
         {paketler.map((p) => {
           const k: Donem = p[donem] ? donem : "aylik";
@@ -85,6 +92,7 @@ export function FiyatKartlari({ paketler, kdv, kampanya, ekIndirim = 0, ekIndiri
                   <div className="yillik">Oda sayınıza göre teklif</div>
                 </>
               )}
+              <div className="paket-aktarim"><Ikon ad="bulut" boyut={18} /> <span><b>Ücretsiz veri aktarımı</b> eski programınızdan</span></div>
               <ul className="maddeler">
                 {DAHIL.map((m) => <li key={m}><Ikon ad="tik" boyut={18} /> {m}</li>)}
               </ul>
