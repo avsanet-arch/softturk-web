@@ -2,6 +2,9 @@ import type { Ayarlar, Referans, Video, Yazi } from "./veri";
 import ILK_REFERANSLAR from "./referanslar-ilk.json";
 
 // İlk kurulumda kullanılan değerler. Hepsi Yönetim › Ayarlar ekranından değiştirilir.
+/** Kodda fiyat listesi değişince 1 artırın: canlıdaki paneldeki paketler bir kez bu listeyle değişir. */
+export const FIYAT_SURUMU = 2;
+
 export const VARSAYILAN_AYARLAR: Ayarlar = {
   firmaAdi: "Portisoft",
   slogan: "Pansiyon ve otel rezervasyon, takip ve işletme sistemi",
@@ -24,13 +27,17 @@ export const VARSAYILAN_AYARLAR: Ayarlar = {
   searchConsoleKodu: "",
   bingKodu: "",
   programAdresi: "https://otel.portisoft.com",
+  // Euro fiyat listesi (Engin, 22 Ara 2026): aylık / 3 ay / 6 ay / yıllık
   paketler: [
-    { ad: "Pansiyon", odalar: "1–10 oda", aylik: "900 ₺", yillik: "9.000 ₺", eskiAylik: "1.500 ₺", eskiYillik: "18.000 ₺" },
-    { ad: "Butik", odalar: "11–20 oda", aylik: "1.200 ₺", yillik: "12.000 ₺", eskiAylik: "2.000 ₺", eskiYillik: "24.000 ₺", one_cikan: true },
-    { ad: "Otel", odalar: "21–30 oda", aylik: "1.500 ₺", yillik: "15.000 ₺", eskiAylik: "2.500 ₺", eskiYillik: "30.000 ₺" },
-    { ad: "Büyük otel", odalar: "31–50 oda", aylik: "1.950 ₺", yillik: "19.500 ₺", eskiAylik: "3.250 ₺", eskiYillik: "39.000 ₺" },
+    { ad: "Pansiyon", odalar: "1–10 oda", aylik: "35 €", ucAy: "100 €", altiAy: "120 €", yillik: "200 €" },
+    { ad: "Butik", odalar: "11–20 oda", aylik: "55 €", ucAy: "150 €", altiAy: "180 €", yillik: "300 €", one_cikan: true },
+    { ad: "Otel", odalar: "21–30 oda", aylik: "70 €", ucAy: "200 €", altiAy: "240 €", yillik: "400 €" },
+    { ad: "Büyük otel", odalar: "31–50 oda", aylik: "90 €", ucAy: "250 €", altiAy: "300 €", yillik: "500 €" },
+    { ad: "Resort", odalar: "51–70 oda", aylik: "105 €", ucAy: "300 €", altiAy: "360 €", yillik: "600 €" },
+    { ad: "Resort Plus", odalar: "71–100 oda", aylik: "125 €", ucAy: "350 €", altiAy: "420 €", yillik: "700 €" },
   ],
-  fiyatNotu: "Tüm paketlerde bütün temel özellikler, sınırsız kullanıcı, telefon ve bilgisayardan kullanım, kurulum ve eğitim desteği vardır. 50 odadan büyük tesisler için teklif hazırlıyoruz.",
+  fiyatSurumu: FIYAT_SURUMU,
+  fiyatNotu: "Tüm paketlerde bütün temel özellikler, sınırsız kullanıcı, telefon ve bilgisayardan kullanım, kurulum ve eğitim desteği vardır. 3 ve 6 aylık sezon paketleri yalnız sezonda açık tesisler için indirimli seçenektir. 100 odadan büyük tesisler için teklif hazırlıyoruz.",
   fiyatKdv: "KDV hariç",
   kampanyaAcik: true,
   kampanyaBaslik: "Lansman kampanyası",

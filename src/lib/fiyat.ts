@@ -41,10 +41,18 @@ export const sayiYaz = (n: number) => Math.round(n).toLocaleString("tr-TR");
 export const ISO_PARA: Record<string, string> = { "₺": "TRY", "€": "EUR", $: "USD" };
 
 /** Yıl sonu indirimi: mevcut fiyatlara ek indirim, bitiş günü sonunda (İstanbul saati) kendiliğinden kalkar */
-export const YIL_SONU = { oran: 30, bitis: "2026-12-31", bitisYazi: "31 Aralık" };
+// oran 0 ise indirim ve bant kapalıdır (euro fiyatlara geçişte kapatıldı, 22 Ara 2026)
+export const YIL_SONU = { oran: 0, bitis: "2026-12-31", bitisYazi: "31 Aralık" };
 
-export function yilSonuAcik(simdi: number = Date.now()): boolean {
-  return simdi < Date.parse(`${YIL_SONU.bitis}T23:59:59+03:00`) + 1000;
+export function yilSonuAcik(simdi: number = Date.now(), y: { oran: number; bitis: string } = YIL_SONU): boolean {
+  return y.oran > 0 && simdi < Date.parse(`${y.bitis}T23:59:59+03:00`) + 1000;
+}
+
+/** Sezon paketinin yıllık bedele oranı: 100 € / 200 € → 50 ; anlamsızsa null */
+export function yillikOrani(sezon?: string, yillik?: string): number | null {
+  const s = sayiOku(sezon), y = sayiOku(yillik);
+  if (!s || !y || s >= y) return null;
+  return Math.round((s / y) * 100);
 }
 
 /** "900 ₺" → "630 ₺" (%30 indirimle); sayı yoksa metni olduğu gibi döner */

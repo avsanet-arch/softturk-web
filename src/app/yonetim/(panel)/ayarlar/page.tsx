@@ -11,7 +11,7 @@ const SIMGELER: [string, string][] = [
 export default async function Ayarlar() {
   const a = await ayarlariGetir();
   const bosluk = <T,>(l: T[], n: number): (T | null)[] => [...l, ...Array(Math.max(0, n - l.length)).fill(null)].slice(0, n);
-  const paketler = bosluk(a.paketler, 6);
+  const paketler = bosluk(a.paketler, 8);
   const moduller = bosluk(a.ekModuller, Math.max(10, a.ekModuller.length + 2));
   const kullananlar = bosluk(a.kullananlar, Math.max(6, a.kullananlar.length + 3));
   const A = (ad: keyof typeof a, etiket: string, ipucu?: string, yer?: string) => (
@@ -48,13 +48,15 @@ export default async function Ayarlar() {
         </fieldset>
         <fieldset>
           <legend>Otel programı paketleri</legend>
-          <p className="ipucu">Fiyat boş bırakılırsa “Size özel fiyat / Teklif alın” yazar. Örnek: “900 ₺” veya “20 €”. Eski fiyat doluysa ve kampanya açıksa üstü çizili görünür, indirim yüzdesi kendiliğinden hesaplanır.</p>
+          <p className="ipucu">Fiyat boş bırakılırsa “Size özel fiyat / Teklif alın” yazar. Örnek: “35 €”. 3 ay / 6 ay boşsa o sezon seçeneği o pakette görünmez. Eski fiyat doluysa ve kampanya açıksa üstü çizili görünür, indirim yüzdesi kendiliğinden hesaplanır.</p>
           {paketler.map((p, i) => (
-            <div key={i} className="satir" style={{ gridTemplateColumns: "1.1fr 1fr .9fr .9fr .9fr .9fr auto", alignItems: "end" }}>
+            <div key={i} className="satir" style={{ gridTemplateColumns: "1.1fr 1fr .8fr .8fr .8fr .8fr .8fr .8fr auto", alignItems: "end" }}>
               <label>Paket adı<input className="girdi" name={`paket${i}_ad`} defaultValue={p?.ad} /></label>
               <label>Oda aralığı<input className="girdi" name={`paket${i}_odalar`} defaultValue={p?.odalar} /></label>
               <label>Aylık fiyat<input className="girdi" name={`paket${i}_aylik`} defaultValue={p?.aylik} /></label>
               <label>Eski aylık<input className="girdi" name={`paket${i}_eskiAylik`} defaultValue={p?.eskiAylik} /></label>
+              <label>3 ay (sezon)<input className="girdi" name={`paket${i}_ucAy`} defaultValue={p?.ucAy} /></label>
+              <label>6 ay (sezon)<input className="girdi" name={`paket${i}_altiAy`} defaultValue={p?.altiAy} /></label>
               <label>Yıllık fiyat<input className="girdi" name={`paket${i}_yillik`} defaultValue={p?.yillik} /></label>
               <label>Eski yıllık<input className="girdi" name={`paket${i}_eskiYillik`} defaultValue={p?.eskiYillik} /></label>
               <label className="kutu-satir"><input type="checkbox" name={`paket${i}_one`} defaultChecked={p?.one_cikan} /> Öne çıkar</label>
