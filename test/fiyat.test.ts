@@ -27,6 +27,16 @@ test("yıl sonu indirimi", async () => {
   assert.equal(indirimli("1.250 ₺", 30), "875 ₺");
   assert.equal(indirimli("9.000 TL", 30), "6.300 ₺");
   assert.equal(indirimli("Fiyat sorunuz", 30), "Fiyat sorunuz");
-  assert.equal(yilSonuAcik(Date.parse("2026-12-31T23:59:00+03:00")), true);
-  assert.equal(yilSonuAcik(Date.parse("2027-01-01T00:00:00+03:00")), false);
+  const y = { oran: 30, bitis: "2026-12-31" };
+  assert.equal(yilSonuAcik(Date.parse("2026-12-31T23:59:00+03:00"), y), true);
+  assert.equal(yilSonuAcik(Date.parse("2027-01-01T00:00:00+03:00"), y), false);
+  assert.equal(yilSonuAcik(Date.parse("2026-12-20T00:00:00+03:00"), { oran: 0, bitis: "2026-12-31" }), false);
+});
+
+test("sezon paketinin yıllığa oranı", async () => {
+  const { yillikOrani } = await import("../src/lib/fiyat.ts");
+  assert.equal(yillikOrani("100 €", "200 €"), 50);
+  assert.equal(yillikOrani("120 €", "200 €"), 60);
+  assert.equal(yillikOrani("", "200 €"), null);
+  assert.equal(yillikOrani("300 €", "200 €"), null);
 });

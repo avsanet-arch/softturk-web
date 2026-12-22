@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { cikisYap, girisEngelliMi, girisYap, yoneticiGerekli } from "@/lib/oturum";
 import { slugYap } from "@/lib/slug";
+import { FIYAT_SURUMU } from "@/lib/varsayilan";
 import {
   ayarlariKaydet, referansKaydet, referansSil, videoKaydet, videoSil, resimKaydet, talepIsaretle, talepSil, talepGeriAl, talepKaliciSil, demoKayitSil, demoKayitGeriAl, yaziKaydet, yaziSil, type Paket, type EkModul, type Kullanan,
 } from "@/lib/veri";
@@ -156,11 +157,11 @@ export async function demoKayitSilEylemi(f: FormData) {
 export async function ayarKaydetEylemi(_: unknown, f: FormData) {
   await yoneticiGerekli();
   const paketler: Paket[] = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 8; i++) {
     const ad = m(f, `paket${i}_ad`, 40);
     if (!ad) continue;
     paketler.push({
-      ad, odalar: m(f, `paket${i}_odalar`, 40), aylik: m(f, `paket${i}_aylik`, 30), yillik: m(f, `paket${i}_yillik`, 30),
+      ad, odalar: m(f, `paket${i}_odalar`, 40), aylik: m(f, `paket${i}_aylik`, 30), ucAy: m(f, `paket${i}_ucAy`, 30), altiAy: m(f, `paket${i}_altiAy`, 30), yillik: m(f, `paket${i}_yillik`, 30),
       eskiAylik: m(f, `paket${i}_eskiAylik`, 30), eskiYillik: m(f, `paket${i}_eskiYillik`, 30), one_cikan: f.get(`paket${i}_one`) === "on",
     });
   }
@@ -216,6 +217,7 @@ export async function ayarKaydetEylemi(_: unknown, f: FormData) {
     bingKodu: bing,
     programAdresi: m(f, "programAdresi", 200),
     paketler,
+    fiyatSurumu: FIYAT_SURUMU,
     fiyatNotu: m(f, "fiyatNotu", 300),
     fiyatKdv: m(f, "fiyatKdv", 40),
     denemeGun: m(f, "denemeGun", 4).replace(/\D/g, ""),

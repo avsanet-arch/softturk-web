@@ -245,6 +245,10 @@ a.kart:hover { transform: translateY(-3px); box-shadow: var(--golge-buyuk); }
 .donem-sec button { border: 0; background: transparent; font: inherit; font-weight: 700; color: var(--soluk); padding: 9px 22px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .donem-sec button.secili { background: var(--lacivert); color: #fff; box-shadow: var(--golge); }
 .donem-rozet { background: var(--kum); color: var(--lacivert); font-size: .72rem; padding: 2px 8px; border-radius: 999px; }
+.donem-sec { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.donem-alt { font-size: .72rem; font-weight: 600; opacity: .75; }
+.sezon-not { text-align: center; margin: -18px auto 28px; max-width: 640px; color: var(--soluk); }
+.sezon-not b { color: var(--lacivert); }
 .paketler { align-items: stretch; }
 .paket-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .paket-ust h3 { margin: 0; }
@@ -1091,3 +1095,7 @@ a.program-kart:hover .program-git svg { transform: translateX(3px); }
 .indirim-ek { background: #b91c1c; color: #fff; }
 @media (max-width: 860px) { .yilsonu-ust { grid-template-columns: 1fr; padding: 22px; text-align: center; justify-items: center; } .yilsonu-yuzde { width: 92px; height: 92px; font-size: 1.9rem; } .yilsonu-aktarim { padding: 14px 22px; align-items: flex-start; } }
 .rozet-yilsonu { background: #fff !important; color: #b91c1c !important; font-weight: 800; box-shadow: 0 8px 24px rgba(185,28,28,.3); }
+@media (max-width: 640px) {
+  .donem-sec { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 18px; }
+  .donem-sec button { justify-content: center; flex-wrap: wrap; border-radius: 14px; gap: 4px 6px; }
+}

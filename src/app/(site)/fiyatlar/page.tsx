@@ -39,7 +39,7 @@ const KARSILASTIRMA: [string, string, string][] = [
   ["Bilgisayar bozulursa", "Başka cihazdan devam", "Veri kaybı riski"],
   ["KBS bildirimi", "Programın içinde, otomatik", "Ayrı ekran ya da ek modül"],
   ["Aynı anda çalışma", "Sınırsız kullanıcı, kayıt kilidi", "Lisans başına kullanıcı"],
-  ["Ödeme", "Aylık veya yıllık, oda sayısına göre", "Peşin lisans + yıllık bakım"],
+  ["Ödeme", "Aylık, 3 / 6 aylık sezon paketi veya yıllık", "Peşin lisans + yıllık bakım"],
 ];
 
 function fiyatSss(a: Ayarlar, yilSonu: boolean) {
@@ -47,7 +47,8 @@ function fiyatSss(a: Ayarlar, yilSonu: boolean) {
     ...(yilSonu ? [{ s: "Yıl sonu indirimi nedir, ne zamana kadar geçerli?", c: `Sayfadaki mevcut fiyatlara ek %${YIL_SONU.oran} indirim uyguluyoruz; kartlarda gördüğünüz fiyatlar indirimli fiyatlardır. Son gün ${YIL_SONU.bitisYazi}. Ayrıca eski programınızdaki kayıtların aktarımı ücretsizdir.` }] : []),
     { s: "Fiyatlara KDV dahil mi?", c: a.fiyatKdv ? `Sayfadaki fiyatlar ${a.fiyatKdv.toLocaleLowerCase("tr")} fiyatlardır.` : "Fiyat ayrıntıları için bizi arayın." },
     { s: "Hangi paketi seçmeliyim?", c: "Paketler yalnızca oda sayısına göre ayrılır. Özellikler her pakette aynıdır; tesisinizdeki oda sayısının girdiği paketi seçmeniz yeterli. Oda sayınız artarsa paketiniz bir üste geçer." },
-    { s: "Yıllık ödemenin avantajı nedir?", c: "Yıllık ödemede aylık ödemeye göre daha az ödersiniz. Kartlardaki “Yıllık” düğmesine basarak farkı görebilirsiniz." },
+    { s: "Yıllık ödemenin avantajı nedir?", c: "Yıllık ödemede aylık ödemeye göre çok daha az ödersiniz. Kartlardaki “Yıllık” düğmesine basarak farkı görebilirsiniz." },
+    { s: "Sezonluk (3 ay / 6 ay) paket nedir?", c: "Yalnız yaz sezonunda açık olan oteller ve pansiyonlar için indirimli sezon paketidir. 3 aylık paket yıllık bedelin %50'si, 6 aylık paket yıllık bedelin %60'ıdır. Kartlardaki “3 ay” ve “6 ay” düğmeleriyle fiyatları görebilirsiniz." },
   ];
   if (a.kampanyaAcik && a.kampanyaMetni) l.push({ s: "Kampanya ne zamana kadar geçerli?", c: a.kampanyaMetni });
   if (a.denemeGun) l.push({ s: "Ücretsiz deneme nasıl işliyor?", c: `${a.denemeGun} gün boyunca programın tamamını ücretsiz kullanırsınız. Deneme için kart ya da ödeme bilgisi istemiyoruz. Beğenmezseniz hiçbir şey ödemezsiniz.` });
@@ -55,7 +56,7 @@ function fiyatSss(a: Ayarlar, yilSonu: boolean) {
     { s: "Ek modülleri sonradan ekleyebilir miyim?", c: "Evet. Yapay zekâ asistanı, kimlik okuma, POS ve restoran gibi modülleri istediğiniz zaman açar ya da kapatırız. Ücreti yalnızca kullandığınız modül için ödersiniz." },
     { s: "Kurulum ve eğitim ücretli mi?", c: "Odalarınızın tanımlanması ve kullanım eğitimi pakete dahildir." },
     { s: "Eski programımdaki kayıtlar aktarılır mı?", c: "Evet, ücretsiz. Eski otel programınızdaki misafir kayıtları, ileri tarihli rezervasyonlar, oda ve fiyat tanımları ile cari bakiyeleriniz Portisoft'a aktarılır. Aktarımı ekibimiz yapar; Excel / CSV dosyası ya da eski programın yedeği yeterlidir." },
-    { s: "50 odadan büyük tesisim var, fiyat nedir?", c: "Büyük tesisler ve birden fazla otel işleten firmalar için oda sayısına göre ayrı teklif hazırlıyoruz. Formu doldurun, sizi arayalım." },
+    { s: "100 odadan büyük tesisim var, fiyat nedir?", c: "Büyük tesisler ve birden fazla otel işleten firmalar için oda sayısına göre ayrı teklif hazırlıyoruz. Formu doldurun, sizi arayalım." },
   );
   return l;
 }
@@ -112,7 +113,7 @@ export default async function Fiyatlar() {
             <span className="rozet">Fiyatlar</span>
           )}
           <h1>Her otele uygun, <em>şeffaf fiyat</em></h1>
-          <p className="fiyat-giris">Oda sayınıza göre paket seçin, bütün özellikler her pakette. Gizli ücret, kurulum bedeli ya da kullanıcı sınırı yok.</p>
+          <p className="fiyat-giris">Oda sayınıza göre paket seçin, bütün özellikler her pakette. Sezonda açık tesislere 3 ve 6 aylık indirimli sezon paketi. Gizli ücret, kurulum bedeli ya da kullanıcı sınırı yok.</p>
           {!yilSonu && a.kampanyaAcik && a.kampanyaMetni && (
             <div className="kampanya-bant">
               <p>{a.kampanyaMetni}</p>
@@ -135,7 +136,7 @@ export default async function Fiyatlar() {
           <div className="ust-baslik">
             <span className="rozet">1. Paketinizi seçin</span>
             <h2>Oda sayınıza göre paket</h2>
-            <p>Aylık ya da yıllık ödeyin. Yıllık ödemede daha az ödersiniz.</p>
+            <p>Aylık, sezonluk (3 ay / 6 ay) ya da yıllık ödeyin. Sezon paketleri yıllık bedelin %50'si ve %60'ı.</p>
           </div>
           <Paketler a={a} />
         </div>

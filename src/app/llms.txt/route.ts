@@ -17,8 +17,9 @@ export async function GET() {
     .filter((p) => p.aylik)
     .map((p) => {
       const ay = yilSonu ? indirimli(p.aylik, YIL_SONU.oran) : p.aylik;
-      const yil = p.yillik ? `, yıllık ${yilSonu ? indirimli(p.yillik, YIL_SONU.oran) : p.yillik}` : "";
-      return `- ${p.ad}${p.odalar ? ` (${p.odalar})` : ""}: aylık ${ay}${yil}${kdv}`;
+      const f = (x?: string) => (x && yilSonu ? indirimli(x, YIL_SONU.oran) : x);
+      const digerleri = [p.ucAy && `3 ay (sezon) ${f(p.ucAy)}`, p.altiAy && `6 ay (sezon) ${f(p.altiAy)}`, p.yillik && `yıllık ${f(p.yillik)}`].filter(Boolean).join(", ");
+      return `- ${p.ad}${p.odalar ? ` (${p.odalar})` : ""}: aylık ${ay}${digerleri ? `, ${digerleri}` : ""}${kdv}`;
     });
   const ek = a.ekModuller.filter((m) => m.ad).map((m) => `- ${m.ad}${m.fiyat ? `: ${m.fiyat}` : ""}${m.aciklama ? `. ${m.aciklama}` : ""}`);
   const iletisim = [a.telefon && `Telefon: ${a.telefon}`, a.eposta && `E-posta: ${a.eposta}`, [a.ilce, a.il].filter(Boolean).join(" / ") && `Konum: ${[a.ilce, a.il].filter(Boolean).join(" / ")}, Türkiye`].filter(Boolean);
@@ -43,6 +44,7 @@ export async function GET() {
     satir("Fiyatlar ve paketler", "/fiyatlar", "Güncel paket fiyatları, ek modüller ve sık sorulan sorular."),
     ...(yilSonu ? [`- Kampanya: ${YIL_SONU.bitisYazi} tarihine kadar %${YIL_SONU.oran} yıl sonu indirimi; eski programdan veri aktarımı ücretsiz. Aşağıdaki fiyatlar indirimlidir.`] : []),
     ...paketler,
+    ...(a.paketler.some((p) => p.ucAy || p.altiAy) ? ["- Sezonluk paketler: yalnız sezonda açık tesisler için indirimli; 3 ay yıllık bedelin %50'si, 6 ay %60'ı."] : []),
     ...(a.denemeGun ? [`- ${a.denemeGun} gün ücretsiz deneme. Kullanıcı sınırı yoktur.`] : []),
     ...(ek.length ? ["", "### Ek modüller", ...ek] : []),
     "",

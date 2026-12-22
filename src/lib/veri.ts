@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { slugYap } from "./slug";
 import { videoAdresi } from "./video";
 export { slugYap };
-import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_VIDEOLAR, ORNEK_YAZILAR } from "./varsayilan";
+import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_VIDEOLAR, ORNEK_YAZILAR, FIYAT_SURUMU } from "./varsayilan";
 
 /*
  * Site içeriği küçük JSON dosyalarında tutulur (veritabanı kurmaya gerek yok).
@@ -20,6 +20,8 @@ export type Paket = {
   odalar: string;
   aylik: string; // kampanyalı / güncel aylık fiyat, ör. "900 ₺"
   yillik: string; // yıllık peşin fiyat
+  ucAy?: string; // 3 aylık sezon paketi
+  altiAy?: string; // 6 aylık sezon paketi
   eskiAylik?: string; // üstü çizili liste fiyatı (kampanya yoksa boş)
   eskiYillik?: string;
   one_cikan?: boolean;
@@ -56,6 +58,7 @@ export type Ayarlar = {
   // Otel programı
   programAdresi: string; // https://otel.avsa.com
   paketler: Paket[];
+  fiyatSurumu?: number; // FIYAT_SURUMU'nden küçükse paketler varsayılana (güncel fiyat listesine) çekilir
   fiyatNotu: string;
   fiyatKdv: string; // "KDV hariç" gibi, fiyatların yanında küçük yazı
   kampanyaAcik: boolean;
@@ -171,7 +174,12 @@ async function oku<K extends keyof Dosyalar>(ad: K): Promise<Dosyalar[K]> {
   try {
     const metin = await fs.readFile(path.join(VERI_KLASORU, `${ad}.json`), "utf8");
     const deger = JSON.parse(metin);
-    if (ad === "ayarlar") return { ...VARSAYILAN_AYARLAR, ...deger } as Dosyalar[K];
+    if (ad === "ayarlar") {
+      // Kodda yeni fiyat listesi yayınlandıysa (FIYAT_SURUMU arttıysa) paneldeki eski paketlerin yerine geçer.
+      // Panelden kaydedilince yeni sürüm dosyaya yazılır ve paneldeki değişiklikler geçerli olur.
+      const eski = (deger.fiyatSurumu ?? 0) < FIYAT_SURUMU;
+      return { ...VARSAYILAN_AYARLAR, ...deger, ...(eski ? { paketler: VARSAYILAN_AYARLAR.paketler, fiyatNotu: VARSAYILAN_AYARLAR.fiyatNotu, kampanyaAcik: false, fiyatSurumu: FIYAT_SURUMU } : {}) } as Dosyalar[K];
+    }
     return deger;
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return varsayilan[ad]();

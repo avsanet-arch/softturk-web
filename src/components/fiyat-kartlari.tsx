@@ -3,37 +3,67 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Ikon } from "./ikon";
 import type { Paket } from "@/lib/veri";
-import { bedavaAy, indirimli, indirimYuzdesi, paraBirimi, sayiOku, sayiYaz } from "@/lib/fiyat";
+import { bedavaAy, indirimli, indirimYuzdesi, paraBirimi, sayiOku, sayiYaz, yillikOrani } from "@/lib/fiyat";
 
 const DAHIL = ["Tüm özellikler", "Sınırsız kullanıcı", "Otomatik KBS bildirimi", "Telefon ve bilgisayardan", "Kurulum ve eğitim"];
 
-/** Aylık / yıllık seçmeli paket kartları (kampanyalı, üstü çizili fiyatla).
+type Donem = "aylik" | "ucAy" | "altiAy" | "yillik";
+const DONEMLER: { k: Donem; ad: string; birim: string; ay: number }[] = [
+  { k: "aylik", ad: "Aylık", birim: "ay", ay: 1 },
+  { k: "ucAy", ad: "3 ay", birim: "3 ay", ay: 3 },
+  { k: "altiAy", ad: "6 ay", birim: "6 ay", ay: 6 },
+  { k: "yillik", ad: "Yıllık", birim: "yıl", ay: 12 },
+];
+
+/** Aylık / 3 ay (sezon) / 6 ay (sezon) / yıllık seçmeli paket kartları.
  *  ekIndirim verilirse (yıl sonu gibi) mevcut fiyat üstü çizilir, indirimli fiyat gösterilir. */
 export function FiyatKartlari({ paketler, kdv, kampanya, ekIndirim = 0, ekIndirimAdi = "" }: { paketler: Paket[]; kdv: string; kampanya: boolean; ekIndirim?: number; ekIndirimAdi?: string }) {
-  const yillikVar = paketler.some((p) => p.yillik);
-  const [donem, setDonem] = useState<"aylik" | "yillik">("aylik");
+  const donemler = DONEMLER.filter((d) => d.k === "aylik" || paketler.some((p) => p[d.k]));
+  const [donem, setDonem] = useState<Donem>("aylik");
   const enCokBedava = Math.max(0, ...paketler.map((p) => bedavaAy(p.aylik, p.yillik) ?? 0));
+  const oranlar = (k: "ucAy" | "altiAy") => [...new Set(paketler.map((p) => yillikOrani(p[k], p.yillik)).filter((n): n is number => !!n))];
+  const rozet = (k: Donem) => {
+    if (k === "yillik") return enCokBedava > 0 ? `${enCokBedava} ay bedava` : "";
+    if (k === "aylik") return "";
+    const o = oranlar(k);
+    return o.length === 1 ? `yıllığın %${o[0]}'${o[0] === 60 ? "ı" : "si"}` : "sezon";
+  };
+  const sutun = paketler.length % 3 === 0 ? 3 : Math.min(4, Math.max(2, paketler.length));
+  const secili = DONEMLER.find((d) => d.k === donem)!;
   return (
     <>
-      {yillikVar && (
+      {donemler.length > 1 && (
         <div className="donem-sec" role="radiogroup" aria-label="Ödeme şekli">
-          <button type="button" role="radio" aria-checked={donem === "aylik"} className={donem === "aylik" ? "secili" : ""} onClick={() => setDonem("aylik")}>Aylık</button>
-          <button type="button" role="radio" aria-checked={donem === "yillik"} className={donem === "yillik" ? "secili" : ""} onClick={() => setDonem("yillik")}>
-            Yıllık {enCokBedava > 0 && <span className="donem-rozet">{enCokBedava} ay bedava</span>}
-          </button>
+          {donemler.map((d) => (
+            <button key={d.k} type="button" role="radio" aria-checked={donem === d.k} className={donem === d.k ? "secili" : ""} onClick={() => setDonem(d.k)}>
+              {d.ad}{(d.k === "ucAy" || d.k === "altiAy") && <span className="donem-alt">sezonluk</span>} {rozet(d.k) && <span className="donem-rozet">{rozet(d.k)}</span>}
+            </button>
+          ))}
         </div>
       )}
-      <div className={`izgara izgara-${Math.min(4, Math.max(2, paketler.length))} paketler`}>
+      {(donem === "ucAy" || donem === "altiAy") && (
+        <p className="sezon-not">
+          <b>İndirimli sezon paketi:</b> {secili.ad}lık kullanım{oranlar(donem).length === 1 ? ` yıllık bedelin %${oranlar(donem)[0]}'${oranlar(donem)[0] === 60 ? "ı" : "si"}` : ""}. Yalnız sezonda açık olan tesisler için.
+        </p>
+      )}
+      <div className={`izgara izgara-${sutun} paketler`}>
         {paketler.map((p) => {
-          const yillik = donem === "yillik" && !!p.yillik;
-          const guncel = yillik ? p.yillik : p.aylik;
+          const k: Donem = p[donem] ? donem : "aylik";
+          const d = DONEMLER.find((x) => x.k === k)!;
+          const guncel = p[k] || "";
           const ek = ekIndirim > 0 && !!sayiOku(guncel);
           const fiyat = ek ? indirimli(guncel, ekIndirim) : guncel;
-          const eski = ek ? guncel : kampanya ? (yillik ? p.eskiYillik : p.eskiAylik) : "";
+          const eski = ek ? guncel : kampanya ? (k === "yillik" ? p.eskiYillik : k === "aylik" ? p.eskiAylik : "") : "";
           const indirim = indirimYuzdesi(eski, fiyat);
           const bedava = bedavaAy(p.aylik, p.yillik);
-          const yillikFiyat = ek ? indirimli(p.yillik, ekIndirim) : p.yillik;
-          const yillikSayi = sayiOku(yillikFiyat);
+          const fiyatSayi = sayiOku(fiyat);
+          const sezonOrani = k === "ucAy" || k === "altiAy" ? yillikOrani(p[k], p.yillik) : null;
+          const alt =
+            k === "aylik"
+              ? p.yillik && bedava ? `Yıllık ödemede ${bedava} ay bedava` : ""
+              : k === "yillik"
+                ? fiyatSayi ? `Aylık ortalama ${sayiYaz(fiyatSayi / 12)} ${paraBirimi(fiyat)}` : ""
+                : `${sezonOrani ? `Yıllık bedelin %${sezonOrani}'${sezonOrani === 60 ? "ı" : "si"} · ` : ""}indirimli sezon paketi`;
           return (
             <div key={p.ad} className={`kart paket${p.one_cikan ? " one" : ""}`}>
               {p.one_cikan && <span className="etiket">En çok tercih edilen</span>}
@@ -44,19 +74,13 @@ export function FiyatKartlari({ paketler, kdv, kampanya, ekIndirim = 0, ekIndiri
               <div className="oda">{p.odalar}</div>
               {fiyat ? (
                 <>
-                  <div className="eski-fiyat">{indirim ? <s>{eski}</s> : " "}</div>
-                  <div className="fiyat">{fiyat} <small>/ {yillik ? "yıl" : "ay"}</small></div>
-                  <div className="yillik">
-                    {yillik && yillikSayi
-                      ? `Aylık ortalama ${sayiYaz(yillikSayi / 12)} ${paraBirimi(yillikFiyat)}${kdv ? ` · ${kdv}` : ""}`
-                      : p.yillik && bedava
-                        ? `Yıllık ödemede ${bedava} ay bedava${kdv ? ` · ${kdv}` : ""}`
-                        : kdv}
-                  </div>
+                  <div className="eski-fiyat">{indirim ? <s>{eski}</s> : " "}</div>
+                  <div className="fiyat">{fiyat} <small>/ {d.birim}</small></div>
+                  <div className="yillik">{[alt, kdv].filter(Boolean).join(" · ")}</div>
                 </>
               ) : (
                 <>
-                  <div className="eski-fiyat">{" "}</div>
+                  <div className="eski-fiyat">{" "}</div>
                   <div className="fiyat" style={{ fontSize: "1.35rem" }}>Size özel fiyat</div>
                   <div className="yillik">Oda sayınıza göre teklif</div>
                 </>
