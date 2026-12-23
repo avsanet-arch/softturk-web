@@ -281,12 +281,12 @@ Oran değiştiğinde programınızdaki ayarın da değişmesi gerekir. Portisoft
 
   m(10, {
     slug: "otelde-kimlik-fotokopisi-yasak-mi",
-    baslik: "Otelde kimlik fotokopisi almak yasak mı? KVKK kararı ve doğru giriş işlemi",
+    baslik: "Otelde kimlik fotokopisi alınır mı? KVKK kararı ve doğru giriş işlemi",
     ozet: "KVKK'nın 2025/2120 sayılı ilke kararına göre oteller T.C. kimlik fotokopisi alamaz. Eski fotokopiler ne olacak, kimlik bilgisi nasıl alınacak, KBS nasıl yapılacak?",
     resim: "/ekran/kbs.webp",
     etiketler: ["Mevzuat", "KBS", "KVKK"],
     videolar: ["check-in", "online-on-kayit", "kbs-jandarma-bildirimi"],
-    icerik: `**Evet, yasak.** Kişisel Verileri Koruma Kurulu'nun 6 Kasım 2025 tarihli ve 2025/2120 sayılı ilke kararına göre konaklama tesisleri misafirden T.C. kimlik belgesi fotokopisi alma uygulamasına son vermelidir. Karar 9 Aralık 2025'te yayımlandı ve otel, motel, pansiyon ayrımı yapmadan sektörün tamamını ilgilendiriyor.
+    icerik: `**Hayır, alınamaz.** Kişisel Verileri Koruma Kurulu'nun 6 Kasım 2025 tarihli ve 2025/2120 sayılı ilke kararına göre konaklama tesisleri misafirden T.C. kimlik belgesi fotokopisi alma uygulamasına son vermelidir. Karar 9 Aralık 2025'te yayımlandı ve otel, motel, pansiyon ayrımı yapmadan sektörün tamamını ilgilendiriyor.
 
 ## Karar ne diyor?
 - Misafirin adı, soyadı ve T.C. kimlik numarası **kaydedilebilir**; bunun yasal dayanağı vardır.
@@ -324,6 +324,7 @@ Klasörleri çöpe atmayın; kimlik bilgisi okunabilir durumda dışarı çıkma
 - [Kimlik bildirmeme cezası ve itiraz yolları](https://oner.av.tr/konaklama-kimlik-bildirme-cezasi-itiraz/)`,
     sss: [
       { s: "Otel kimliğimin fotokopisini isterse ne yapmalıyım?", c: "Kimliğinizi gösterebilir, bilgilerinizin yazılmasını isteyebilirsiniz. İlke kararına göre otelin T.C. kimlik belgesinin fotokopisini alıp saklamasının hukuki dayanağı yoktur." },
+      { s: "Otelde kimlik vermek zorunlu mu, kimlik neden istenir?", c: "Konaklama tesisleri 1774 sayılı Kimlik Bildirme Kanunu gereği kalan herkesi kolluğa bildirmek zorundadır. Bu yüzden giriş yaparken kimlik bilgileriniz istenir; belge gösterilir, bilgiler kaydedilir ve belge geri verilir." },
       { s: "Kimliğini göstermeyen misafiri kabul edebilir miyim?", c: "Tesisin misafirin kimlik bilgilerini doğru şekilde bildirme yükümlülüğü vardır. Bilgiyi doğrulayamadığınız misafirin girişini yapmak sizi yaptırım riskiyle karşı karşıya bırakır." },
       { s: "Kimliğin telefonla fotoğrafını çekip saklamak serbest mi?", c: "Kararın gerekçesi belgenin görüntüsünün kaydedilmesinin gereğinden fazla veri işleme olmasıdır. Bu nedenle kimlik fotoğrafını telefonda ya da WhatsApp'ta saklamaktan da kaçının." },
     ],
@@ -378,6 +379,7 @@ Aynı otel ertesi hafta fiyatı kırıp daha çok oda satsın:
 Portisoft'ta doluluk ve ortalama oda fiyatı gece gece, geçen yılla karşılaştırmalı olarak raporlanır. Nasıl göründüğünü [raporlar videosunda](/egitim-videolari/raporlar) izleyebilir, fiyatları toplu değiştirmek için [fiyat ve müsaitlik videosuna](/egitim-videolari/fiyatlar) bakabilirsiniz.`,
     sss: [
       { s: "Doluluk oranı nasıl hesaplanır?", c: "Satılan oda sayısını satılabilir oda sayısına bölüp 100 ile çarpın. 20 odanın 14'ü doluysa doluluk oranı %70'tir." },
+      { s: "Otelcilikte ADR ne demek?", c: "ADR (Average Daily Rate), satılan oda başına ortalama gecelik fiyattır. Oda gelirinin satılan oda sayısına bölünmesiyle bulunur." },
       { s: "ADR ile RevPAR arasındaki fark nedir?", c: "ADR yalnız satılan odaların ortalama fiyatıdır. RevPAR boş odaları da hesaba katar, bu nedenle ADR'den yüksek olamaz." },
       { s: "İyi bir doluluk oranı yüzde kaçtır?", c: "Tek bir doğru rakam yoktur; bölgeye, sezona ve tesis türüne göre değişir. Kendi geçen yılınızla ve RevPAR'ınızla karşılaştırmak daha sağlıklı sonuç verir." },
     ],
@@ -501,7 +503,7 @@ Portisoft'un [web rezervasyon motoru](/ek-moduller) sitenize bir bağlantıyla e
 
   m(6, {
     slug: "excel-ile-otel-rezervasyon-takibi",
-    baslik: "Excel ile otel rezervasyon takibi nasıl yapılır, ne zaman yetmez?",
+    baslik: "Excel otel rezervasyon takip programı: çizelge nasıl yapılır, ne zaman yetmez?",
     ozet: "Pansiyon ve küçük oteller için Excel rezervasyon takip çizelgesi: hangi sütunlar olmalı, çakışma nasıl bulunur, Excel'den otel programına ne zaman geçilir?",
     resim: "/ekran/rezervasyon.webp",
     etiketler: ["Excel", "Rezervasyon", "Pansiyon programı"],
