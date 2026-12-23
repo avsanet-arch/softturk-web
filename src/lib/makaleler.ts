@@ -296,7 +296,7 @@ Oran değiştiğinde programınızdaki ayarın da değişmesi gerekir. Portisoft
 - Uymayan işletmeler hakkında Kişisel Verilerin Korunması Kanunu'nun 18. maddesine göre işlem yapılır.
 
 ## Kimlik bildirimi yükümlülüğü sürüyor
-Fotokopinin yasaklanması, kimlik bildirimini kaldırmadı. 1774 sayılı Kimlik Bildirme Kanunu'na göre konaklama tesisleri misafirlerini **KBS (Kimlik Bildirim Sistemi)** üzerinden kolluğa bildirmek zorundadır. Bildirimin yapılmaması idari para cezası gerektirir, tekrarında ruhsat iptaline kadar giden yaptırımlar vardır. Ayrıntılar için [KBS nedir](/blog/kbs-kimlik-bildirim-sistemi-nedir) yazımıza bakın.
+Fotokopinin yasaklanması, kimlik bildirimini kaldırmadı. 1774 sayılı Kimlik Bildirme Kanunu'na göre konaklama tesisleri misafirlerini **KBS (Kimlik Bildirim Sistemi)** üzerinden kolluğa bildirmek zorundadır. Bildirimin yapılmaması idari para cezası gerektirir, tekrarında ruhsat iptaline kadar giden yaptırımlar vardır. Ayrıntılar için [KBS nedir](/blog/kbs-kimlik-bildirim-sistemi-nedir) ve [jandarma KBS girişi](/blog/jandarma-kbs-girisi) yazılarımıza bakın.
 
 ## Resepsiyonda doğru giriş nasıl yapılır?
 1. Misafirden kimliğini **göstermesini** isteyin.
@@ -559,6 +559,234 @@ Excel çakışmayı siz yazdıktan **sonra** gösterir. Otel programı ise dolu 
       { s: "Excel'de otel rezervasyon takibi ücretsiz mi?", c: "Google Tablolar ve Excel'in web sürümü ücretsiz kullanılabilir. Küçük bir pansiyon için başlangıçta yeterli olur." },
       { s: "Excel'de aynı odanın iki kez satıldığını nasıl anlarım?", c: "Oda, giriş ve çıkış sütunlarını karşılaştıran ÇOKEĞERSAY formülü aynı tarihlerdeki ikinci kaydı gösterir. Formülü yazının içinde bulabilirsiniz." },
       { s: "Excel dosyamı otel programına aktarabilir miyim?", c: "Evet. Portisoft'ta rezervasyon ve oda listeleri Excel ya da CSV dosyasından aktarılabilir; aktarımı ekibimiz ücretsiz yapar." },
+    ],
+  }),
+  m(16, {
+    slug: "pansiyon-otel-acmak-icin-gerekenler",
+    baslik: "Pansiyon veya otel açmak için gerekenler: belgeler ve adımlar (2027)",
+    ozet: "Pansiyon, butik otel ya da apart açmak için gerekli belgeler: belediye ruhsatı, itfaiye raporu, turizm işletmesi belgesi süresi, KBS, TGA ve açılış listesi.",
+    resim: "/video-kapak/01-otel-bilgileri.jpg",
+    etiketler: ["Mevzuat", "Pansiyon açmak", "Rehber"],
+    videolar: ["otel-bilgileri", "oda-tipleri-ve-odalar", "kbs-jandarma-bildirimi"],
+    icerik: `Pansiyon ya da otel açmak için iki ana izin gerekir: yetkili idareden (belediye ya da il özel idaresi) **işyeri açma ve çalışma ruhsatı**, ardından Kültür ve Turizm Bakanlığı'ndan **turizm işletmesi belgesi**. Bunların yanında itfaiye raporu, vergi kaydı ve kimlik bildirim sistemi kaydı vardır. Sıra önemlidir; önce yerin uygunluğunu öğrenin, sonra para harcayın.
+
+## Önce tesis türünüzü belirleyin
+Turizm işletmesi belgesinde her türün oda şartı farklıdır:
+| Tür | Oda sayısı | Kısaca |
+| Pansiyon | 5 – 25 | Yönetimi basit, sınıfsız tesis |
+| Butik otel | 10 – 60 | Mimarisi ve hizmetiyle özgün tesis |
+| Apart otel | En az 10 | Mutfaklı birimler |
+| 1 yıldızlı otel | En az 10 | Yıldız arttıkça şartlar artar |
+| Kırsal turizm tesisi | En az 5 | Köy evi, çiftlik evi, yayla evi |
+
+## Adım adım açılış
+### 1. Binanın uygun olduğunu öğrenin
+Kira sözleşmesini imzalamadan önce ruhsat birimine gidin. Yapı kullanma izninin (iskân) konaklamaya uygun olup olmadığını ve imar durumunu sorun. En pahalı hata, uygun olmayan binaya tadilat yapmaktır.
+
+### 2. Vergi kaydını açın
+Şahıs ya da şirket olarak mükellefiyet açtırın. Konaklama vergisi de ödeyeceğinizi muhasebecinize baştan söyleyin; ayrıntısı [konaklama vergisi](/blog/konaklama-vergisi-2027) yazımızda.
+
+### 3. İtfaiye raporunu alın
+Konaklama tesislerinde yangın güvenliği artık en sıkı denetlenen konudur. Raporu olmayan tesislere tanınan son süre 31 Mayıs 2026'da doldu; rapor sunamayan işyeri faaliyetten men edilir, ruhsatı iptal edilir. Tadilat planını itfaiyenin istediklerini öğrendikten sonra yapın.
+
+### 4. İşyeri açma ve çalışma ruhsatını alın
+İstenen evrak ilden ile değişir, ama listede genellikle şunlar bulunur:
+- Tapu ya da kira sözleşmesi
+- Yapı kullanma izin belgesi
+- İtfaiye raporu
+- Vergi levhası
+- Binanın krokisi, gerekiyorsa kat maliklerinin onayı
+
+### 5. Turizm işletmesi belgesine başvurun
+Başvuru **yalnız e-Devlet üzerinden** yapılır. Ruhsatın yanında geçerli Sürdürülebilirlik Programı belgesi, ortak alanda müzik çalıyorsanız müzik lisansı belgesi de istenir.
+
+**Süre:** Ruhsat tarihinden itibaren **altı ay** içinde belgeyi almanız gerekir. 18 Aralık 2026'da Meclis'e sunulan bir kanun teklifi bu süreyi bir yıla çıkarmayı öngörüyor; yazının tarihinde teklif henüz yasalaşmamıştı. Süre başvuru için değil belgeyi almak içindir, bu yüzden son aya bırakmayın.
+
+### 6. KBS kaydını yaptırın
+İlk misafirden önce kimlik bildirimini yapabiliyor olmalısınız. Tesisiniz polis bölgesindeyse emniyete, jandarma bölgesindeyse karakola başvurun. [Jandarma KBS girişi](/blog/jandarma-kbs-girisi) yazımız adımları anlatıyor.
+
+### 7. TGA veri bildirimine hazırlanın
+Konaklama tesisleri her ay doluluk verisi bildirir. Nasıl yapıldığını [TGA veri bildirimi](/blog/tga-veri-bildirimi-nedir) yazımızda bulabilirsiniz.
+
+## "Basit konaklama belgesi" alabilir miyim?
+Yeni açılan tesisler için **hayır.** Bu belge, ruhsatını 28 Temmuz 2021'den önce almış tesislere geçiş çözümü olarak verildi ve yeni başvuru alınmıyor. İnternetteki birçok eski yazı hâlâ bu belgeyi anlatır, dikkat edin.
+
+Basit konaklama belgeli bir tesisi **devralmayı** düşünüyorsanız daha da dikkatli olun: 26 Ağustos 2026'dan beri bu belge, miras ve ölüme bağlı tasarruf dışında devredilemiyor. Devir parasını ödemeden önce il kültür ve turizm müdürlüğüne sorun.
+
+## Evimi günlük kiraya versem?
+Tek bir daireyi ya da evi kısa süreli kiralamak pansiyonculuk değildir, ayrı kurala bağlıdır. 100 günden kısa kiralamalar için **turizm amaçlı konut izin belgesi** gerekir; başvuru e-Devlet'ten yapılır ve kiralamaya belge alınmadan başlanamaz.
+
+## Bütçede unutulan kalemler
+- Yangın algılama, kaçış ve söndürme donanımı
+- Sürdürülebilirlik belgesi denetimi ve yıllık müzik lisansı
+- Belge ücretleri ve harçlar (her yıl değişir)
+- Çarşaf ve havluda oda başına en az üç takım
+- İlk yardım eğitimi alan personel
+- Fotoğraf çekimi, web sitesi ve ilk sezonun reklamı
+
+## Açılıştan bir ay önce
+1. Odaları numaralandırın, oda tiplerini ve fiyatları belirleyin.
+2. Otel programınızı kurun, bir hafta deneme kaydıyla çalışın.
+3. KBS'ye girip tesisinizin ve yetkinizin göründüğünü kontrol edin.
+4. Google İşletme Profilinizi açın; onay zaman alabilir.
+5. İptal, giriş saati ve kapora koşullarını yazılı hâle getirin.
+
+Portisoft'ta oda tiplerinizi ve odalarınızı biz tanımlarız, kurulum ücreti yoktur. Yeni açılan küçük tesisler için [pansiyon programı](/cozumler/pansiyon-programi) sayfasına ve [fiyatlara](/fiyatlar) bakabilirsiniz.
+
+*Bu yazı 23 Aralık 2026 tarihli bilgilerle hazırlanmış genel bir rehberdir. Başvurudan önce belediyenizden ve il kültür ve turizm müdürlüğünden güncel listeyi alın.*
+
+## Kaynaklar
+- [Doğrudan turizm işletmesi belgesi talebi, Kültür ve Turizm Bakanlığı](https://yigm.ktb.gov.tr/TR-456732/dogrudan-turizm-isletmesi-belgesi-talebi.html)
+- [Turizm tesisi tür ve sınıfları, Kültür ve Turizm Bakanlığı](https://yigm.ktb.gov.tr/TR-456751/turizm-tesisi-tur-ve-siniflari.html)
+- [Basit konaklama turizm işletmesi belgesi, Kültür ve Turizm Bakanlığı](https://yigm.ktb.gov.tr/TR-456750/basit-konaklama-turizm-isletmesi-belgesi.html)
+- [Altı aylık belge süresi, Muğla Ticaret ve Sanayi Odası](https://www.mutso.org.tr/duyurular/2634-sayili-kanunda-yapilan-degisiklikler/)
+- [Süreyi bir yıla çıkaran kanun teklifi, Bloomberg HT](https://www.bloomberght.com/turizme-ve-sinema-filmlerine-iliskin-kanun-teklifi-tbmm-de-3798250)
+- [İtfaiye raporu ve ruhsat iptali, Alomaliye](https://www.alomaliye.com/2026/01/10/konaklama-tesislerinde-yangin-uygunlugu-itfaiye-raporu-sunulamazsa-ruhsat-iptali-ve-kapatma/)
+- [Basit konaklama belgesinin devri, Alomaliye](https://www.alomaliye.com/2026/08/26/basit-konaklama-ve-plaj-isletmeleri-yonetmeliginde-degisiklik/)`,
+    sss: [
+      { s: "Pansiyon açmak için kaç oda gerekir?", c: "Turizm işletmesi belgeli pansiyonlarda oda sayısı 5 ile 25 arasındadır. Butik otel için en az 10 oda gerekir." },
+      { s: "Pansiyon açmak için nereye başvurulur?", c: "Önce işyeri açma ve çalışma ruhsatı için belediyeye, belediye sınırı dışındaysanız il özel idaresine başvurulur. Ruhsattan sonra turizm işletmesi belgesi başvurusu e-Devlet üzerinden Kültür ve Turizm Bakanlığı'na yapılır." },
+      { s: "Turizm işletmesi belgesi ne kadar sürede alınmalı?", c: "Aralık 2026 itibarıyla ruhsat tarihinden sonra altı ay içinde. Süreyi bir yıla çıkaran kanun teklifi Meclis'e sunuldu; güncel durumu başvurudan önce kontrol edin." },
+      { s: "Pansiyon açmak ne kadara mal olur?", c: "Tek bir rakam vermek yanıltıcı olur. Maliyeti en çok binanın durumu, yangın güvenliği eksikleri ve oda sayısı belirler. Önce itfaiye ve belediyeden eksik listesini alıp teklifleri ona göre toplayın." },
+    ],
+  }),
+
+  m(5, {
+    slug: "jandarma-kbs-girisi",
+    baslik: "Jandarma KBS girişi nasıl yapılır? Oteller için adım adım kullanım",
+    ozet: "Jandarma KBS'ye e-Devlet ile giriş, misafir ekleme, çıkış yapma, personele yetki verme ve web servis şifresi alma. Sık görülen hatalar ve çözümleri.",
+    resim: "/video-kapak/14-kbs-jandarma-bildirimi.jpg",
+    etiketler: ["KBS", "Mevzuat", "Ön büro"],
+    videolar: ["kbs-jandarma-bildirimi", "check-in", "check-out"],
+    icerik: `Tesisiniz jandarma bölgesindeyse misafirlerinizi **Jandarma KBS** üzerinden bildirirsiniz. Giriş, tesis şifresiyle değil **kişinin kendi e-Devlet şifresiyle** yapılır. Bu yazıda ilk girişten otel programı bağlantısına kadar adımları sırayla anlatıyoruz.
+
+## Jandarma mı, emniyet mi?
+Hangi sisteme bağlı olduğunuzu tesisin adresi belirler. Şehir merkezleri genellikle polis, köy ve birçok kıyı bölgesi jandarma sorumluluğundadır. Emin değilseniz en yakın karakola sorun. İki sistem birbirinden ayrıdır; birine yaptığınız bildirim diğerine geçmez.
+
+## KBS'ye ilk giriş
+1. e-Devlet'te "Kimlik Bildirim Sistemi" hizmetini ya da jandarma.gov.tr/kbs adresini açın.
+2. "Yetkili Girişi"ne basın, T.C. kimlik numaranız ve e-Devlet şifrenizle girin.
+3. Yetkili olduğunuz tesisi listeden seçin.
+4. "İletişim Bilgileri" bölümünü doldurun.
+5. "Tesis Bilgisi" ekranında kapasite ve adresin doğru olduğunu kontrol edin.
+
+Listede tesisiniz yoksa henüz yetkilendirilmemişsinizdir. Tesis yetkilisini yalnız sorumlu jandarma karakolu tanımlar.
+
+## Misafir girişi bildirme
+1. Soldaki menüden "Konaklayanlar"ı açın, "Yeni Ekle"ye basın.
+2. Misafirin türünü seçin: T.C. vatandaşı, yabancı kimlik numarası olan yabancı ya da yabancı.
+3. T.C. vatandaşında kimlik numarasını yazıp "Ara" deyin, gelen adı kimlikle karşılaştırın. Pasaportla gelen yabancıda bilgileri elle girin.
+4. Oda numarasını, giriş tarihini, varsa araç plakasını ve telefonu yazın.
+5. "Kaydet Gönder"e basın.
+
+Odada kalmayan günübirlik misafir için konaklama şeklini "günübirlik" seçin; oda numarası istenmez.
+
+## Çıkış bildirme
+Listede misafirin satırındaki "Çıkış Yap" bağlantısına basın, çıkış nedenini ve saatini seçip onaylayın. Çıkışı unutulan misafir, sistemde hâlâ tesisinizde kalıyor görünür. Denetimde en sık karşılaşılan eksiklerden biri budur.
+
+## Personele yetki verme
+Resepsiyonistin sizin e-Devlet şifrenizi kullanması gerekmez, kullanmamalıdır da. "Yetkili Kullanıcı" menüsünden çalışanı T.C. kimlik numarasıyla ekleyin ve yetkisini seçin: yalnız konaklayan, yalnız personel ya da ikisi. İşten ayrılan kişi silinmez, durumu **pasif** yapılır. Bunu ayrıldığı gün yapın.
+
+## Web servis şifresi nasıl alınır?
+Bildirimi otel programından otomatik göndermek için **web servis** bağlantısı gerekir:
+1. Yetkili kişi KBS'ye kendi e-Devlet şifresiyle bir kez girer.
+2. "Web Servis İşlemleri" menüsünü açar.
+3. Programın kullanacağı sabit IP adresini ve belirlediği şifreyi yazar.
+4. Otel programına tesis kodu, T.C. kimlik numarası ve **bu yeni şifre** girilir.
+
+En sık karıştırılan nokta şudur: programa e-Devlet şifresi değil, web servis şifresi yazılır. IP, kimlik numarası ve şifreden biri uyuşmazsa bildirim gitmez.
+
+## Sık görülen sorunlar
+| Sorun | Olası neden | Ne yapmalı? |
+| Tesis listede yok | Yetki tanımlanmamış | Sorumlu karakola başvurun |
+| "Konaklayanlar" menüsü görünmüyor | Yetki türü eksik | Tesis yetkilisi ya da karakol düzeltir |
+| Kayıt düzeltilemiyor | Alan kilitli | Kaydı silip yeniden ekleyin |
+| Giriş tarihi kabul edilmiyor | 72 saatten eski | Karakolla görüşün |
+| Çıkış tarihi kabul edilmiyor | 3 günden eski | Karakolla görüşün |
+| Programdan bildirim gitmiyor | IP ya da şifre farklı | Web Servis İşlemleri'ndeki bilgiyi karşılaştırın |
+
+## Bildirimi otomatik yapmak
+Jandarma bölgesindeki tesislerde Portisoft'a web servis bilgileri bir kez girilir; otomatik bildirim açıldığında giriş ve çıkışlar kendiliğinden gönderilir. Kimliği eksik ya da bildirilememiş misafir ayrı listede görünür. Emniyet bölgesinde bildirim, resepsiyon bilgisayarındaki tarayıcı eklentisiyle yapılır. Ayrıntılar [KBS bildirim programı](/cozumler/kbs-bildirim-programi) sayfamızda.
+
+Yükümlülüğün kendisi için [KBS nedir](/blog/kbs-kimlik-bildirim-sistemi-nedir), kimlik fotokopisi konusunda [KVKK kararı](/blog/otelde-kimlik-fotokopisi-yasak-mi) yazılarımıza bakın.
+
+*Ekran ve menü adları Jandarma'nın yayımladığı kılavuza göredir; sistem güncellendikçe küçük farklar olabilir.*
+
+## Kaynaklar
+- [KBS Tesis kullanım kılavuzu, Jandarma Genel Komutanlığı (PDF)](https://www.jandarma.gov.tr/kurumlar/jandarma.gov.tr/Jandarma/Uygulamalar/KBS/KBS_Tesis_2_Uygulama_TD.pdf)
+- [KBS Tesis yenilikleri, Jandarma Genel Komutanlığı (PDF)](https://www.jandarma.gov.tr/kurumlar/jandarma.gov.tr/Jandarma/Uygulamalar/KBS/KBS_Tesis_2_Yenilikler.pdf)`,
+    sss: [
+      { s: "Jandarma KBS'ye hangi şifreyle girilir?", c: "Kişinin kendi T.C. kimlik numarası ve e-Devlet şifresiyle girilir. Tesis için ortak bir kullanıcı adı ve şifre yoktur." },
+      { s: "KBS web servis şifresi nedir?", c: "Otel programının KBS'ye bağlanırken kullandığı ayrı şifredir. KBS içindeki Web Servis İşlemleri menüsünden, sabit IP adresiyle birlikte tanımlanır." },
+      { s: "Geçmiş tarihli misafir girişi bildirilebilir mi?", c: "Kılavuza göre giriş tarihi en fazla 72 saat, çıkış tarihi en fazla 3 gün geriye yazılabilir. Daha eskisi için sorumlu karakola başvurulur. Bildirimi yine de misafir girer girmez yapın." },
+      { s: "Kendi personelimi de bildirmem gerekir mi?", c: "Evet. Oteller ve pansiyonlar hem konaklayanları hem çalışanları bildirir. Çalışanlar için ayrı bir menü vardır." },
+    ],
+  }),
+
+  m(4, {
+    slug: "tga-veri-bildirimi-nedir",
+    baslik: "TGA veri bildirimi nedir? Oteller için Merkezi Turizm Veri Tabanı rehberi",
+    ozet: "Konaklama tesisleri için TGA veri bildirimi: kimler yapar, hangi veriler gider, ayın 15'i kuralı, elle giriş ve otel programından API ile gönderim.",
+    resim: "/video-kapak/N07-tga-turizm-bildirimi.jpg",
+    etiketler: ["TGA", "Mevzuat", "Raporlar"],
+    videolar: ["tga-turizm-bildirimi", "raporlar", "otel-bilgileri"],
+    icerik: `**TGA veri bildirimi**, konaklama tesislerinin doluluk ve misafir sayılarını **Merkezi Turizm Veri Tabanı**'na aktarmasıdır. Kültür ve Turizm Bakanlığı'nın 16 Nisan 2026 tarihli ve 2026/1 sayılı genelgesiyle zorunlu hâle geldi. Sistemi Türkiye Turizm Tanıtım ve Geliştirme Ajansı (TGA) yürütür.
+
+## Kimler bildirim yapar?
+Genelge konaklama tesislerini ve bu tesislere program sağlayan yazılım firmalarını kapsar. Küçük tesisler için ayrı bir muafiyet belirtilmemiştir; pansiyonunuz varsa kendinizi kapsam dışında saymadan önce il kültür ve turizm müdürlüğüne sorun.
+
+## Hangi veriler gider?
+Misafirin adı, kimlik numarası ya da telefonu **gitmez**. Yalnız toplam sayılar bildirilir:
+| Veri | Açıklama |
+| Giriş yapan misafir | Ülke ülke, hafta içi ve hafta sonu ayrı |
+| Geceleme | Kişi sayısı × gece |
+| Satılan oda-gece | Oda sayısı × gece |
+| Ortalama oda fiyatı | Euro olarak, vergiler ve kahvaltı hariç |
+| Açık gün sayısı | Tesisin o ay kaç gün açık olduğu |
+| Oda ve yatak sayısı | Tesis kapasitesi |
+
+İptal edilen ve gelmeyen rezervasyonlar sayılmaz. Rapor, gerçekleşen konaklamaları gösterir.
+
+**Geceleme ile oda-geceyi karıştırmayın.** İki kişi bir odada üç gece kaldıysa 6 geceleme, 3 oda-gece eder.
+
+## Ne zamana kadar?
+- Elle giriş yapan tesisler bir ayın verisini izleyen ayın **15'ine kadar** gönderir.
+- Genelge otomatik bağlanan tesisler için günlük aktarım öngörür. TGA'nın yayımladığı güncel servis dokümanı ise aylık rapor biçimindedir.
+- Sisteme geçiş için verilen tarih 15 Mayıs 2026'ydı ve 2025 yılı verisinin de bir defada aktarılması istendi. Hâlâ başlamadıysanız geciktirmeden başlayın.
+
+## Elle nasıl girilir?
+Otel programı olmayan ya da programı API desteklemeyen tesisler verilerini TGA'nın tesis portalından (tesis-kunye.tga.gov.tr) kendileri yazar. Başlamadan önce o ay için ülke ülke giriş, geceleme ve oda-gece sayılarını, ortalama oda fiyatını ve açık gün sayısını hazırlayın. Gönderdiğiniz rakamların bir kopyasını da saklayın.
+
+Defterle çalışıyorsanız en zor kısım ülke ve hafta içi ayrımıdır. Ay sonunda geriye dönüp saymak yerine her girişte uyruğu yazın.
+
+## Programdan otomatik göndermek
+Otel programınız destekliyorsa rapor **API** ile gider. Bunun için tesisinize ait bir API anahtarı gerekir. Anahtar şifre gibidir; e-posta ya da WhatsApp grubunda paylaşmayın.
+
+Portisoft'ta tesis bilgileri ve anahtar bir kez girilir. Program her ayın 2'sinde geçen ayın raporunu konaklama kayıtlarından hesaplayıp gönderir. Göndermeden önce ay ay özeti görebilir, programı kullanmadan önceki ayları elle girebilirsiniz. Adımlar [TGA bildirimi videosunda](/egitim-videolari/tga-turizm-bildirimi).
+
+## Sık yapılan hatalar
+- **Kapalı ayı boş bırakmak.** Kışın kapalıysanız o ay için açık gün sayısı sıfır olan rapor gönderilir.
+- **Uyruğu boş geçmek.** Ülkesi yazılmayan misafir raporu eksik bırakır.
+- **Fiyatı vergili yazmak.** Ortalama fiyattan KDV ve konaklama vergisi çıkarılır.
+- **Düzeltmede yalnız değişen satırı göndermek.** API'de düzeltme için o ayın bütün verisi yeniden gönderilir, son gönderim geçerli olur.
+
+## TGA bildirimi KBS'nin yerine geçer mi?
+Hayır. **KBS** misafirin kimliğini kolluğa bildirir ve her girişte yapılır. **TGA** isimsiz istatistiktir. Biri diğerinin yerine geçmez. Turizm payı beyanı da bunlardan ayrı bir yükümlülüktür.
+
+KBS tarafı için [jandarma KBS girişi](/blog/jandarma-kbs-girisi) yazımıza, doluluk hesabı için [doluluk oranı, ADR ve RevPAR](/blog/otel-doluluk-orani-adr-revpar-hesaplama) yazımıza bakabilirsiniz.
+
+*Bu yazı 23 Aralık 2026 tarihli bilgilerle hazırlanmıştır. Güncel şartlar için TGA'nın tesis entegrasyon sayfasını kontrol edin.*
+
+## Kaynaklar
+- [2026/1 sayılı genelge metni, Alomaliye](https://www.alomaliye.com/2026/05/21/merkezi-turizm-veri-tabaninin-kullanilmasi-hakkinda-genelge/)
+- [Merkezi Turizm Veri Tabanı duyurusu, Çanakkale İl Kültür ve Turizm Müdürlüğü](https://canakkale.ktb.gov.tr/TR-450550/merkezi-turizm-veri-tabani.html)
+- [Tesis aylık rapor servis dokümanı, TGA](https://tesis-entegrasyon.tga.gov.tr/docs)
+- [Tesis entegrasyon sayfası, TGA](https://tga.gov.tr/tesis-entegrasyon)`,
+    sss: [
+      { s: "TGA veri bildirimi zorunlu mu?", c: "Evet. 2026/1 sayılı genelge konaklama tesislerinin verilerini Merkezi Turizm Veri Tabanı'na aktarmasını resmî bir zorunluluk olarak tanımlar." },
+      { s: "TGA veri girişi ayın kaçına kadar yapılır?", c: "Elle giriş yapan tesisler verilerini her ayın 15'ine kadar gönderir." },
+      { s: "Otel programım yoksa TGA bildirimi yapabilir miyim?", c: "Evet. Veriler TGA'nın tesis portalından elle de girilebilir." },
+      { s: "Misafirlerin kimlik bilgileri TGA'ya gidiyor mu?", c: "Hayır. Yalnız ülke bazında toplam misafir, geceleme, oda-gece ve ortalama fiyat gibi sayılar bildirilir." },
     ],
   }),
 ];

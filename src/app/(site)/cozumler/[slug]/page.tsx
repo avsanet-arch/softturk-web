@@ -11,10 +11,10 @@ export const revalidate = 300;
 
 // Her çözüm sayfasının altında önerilen rehberler (blog adresleri)
 const REHBERLER: Record<string, string[]> = {
-  "pansiyon-programi": ["pansiyon-programi-secerken-dikkat-edilecekler", "ucretsiz-otel-programi", "excel-ile-otel-rezervasyon-takibi"],
+  "pansiyon-programi": ["pansiyon-otel-acmak-icin-gerekenler", "ucretsiz-otel-programi", "excel-ile-otel-rezervasyon-takibi"],
   "butik-otel-programi": ["otel-programi-nedir-nasil-secilir", "otel-doluluk-orani-adr-revpar-hesaplama", "komisyonsuz-otel-rezervasyonu"],
   "motel-programi": ["otelde-gun-sonu-nasil-yapilir", "otel-programi-fiyatlari", "otelde-kimlik-fotokopisi-yasak-mi"],
-  "kbs-bildirim-programi": ["kbs-kimlik-bildirim-sistemi-nedir", "otelde-kimlik-fotokopisi-yasak-mi", "konaklama-vergisi-2027"],
+  "kbs-bildirim-programi": ["jandarma-kbs-girisi", "otelde-kimlik-fotokopisi-yasak-mi", "tga-veri-bildirimi-nedir"],
   "otel-rezervasyon-programi": ["kanal-yoneticisi-nedir", "komisyonsuz-otel-rezervasyonu", "excel-ile-otel-rezervasyon-takibi"],
 };
 export const generateStaticParams = () => COZUMLER.map((c) => ({ slug: c.slug }));
