@@ -6,6 +6,8 @@ import { slugYap } from "./slug";
 import { videoAdresi } from "./video";
 export { slugYap };
 import { VARSAYILAN_AYARLAR, ORNEK_REFERANSLAR, ORNEK_VIDEOLAR, ORNEK_YAZILAR, FIYAT_SURUMU } from "./varsayilan";
+import { MAKALELER } from "./makaleler";
+import { yazilariBirlestir } from "./yazi-birlestir";
 
 /*
  * Site içeriği küçük JSON dosyalarında tutulur (veritabanı kurmaya gerek yok).
@@ -119,6 +121,8 @@ export type Yazi = {
   yayinda: boolean;
   tarih: string; // ISO
   guncelleme: string;
+  sss?: { s: string; c: string }[]; // yazının altındaki sık sorulan sorular
+  videolar?: string[]; // ilgili eğitim videolarının adresleri (/egitim-videolari/<adres>)
 };
 
 export type Talep = {
@@ -267,27 +271,38 @@ export function videoKaydet(v: Omit<Video, "id"> & { id?: string }) {
 export const videoSil = (id: string) => degistir("videolar", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
 
 // ---- Yazılar
+/** Paneldeki yazılar + kodla yayınlanan rehberler (makaleler.ts). Aynı yazı panelde varsa paneldeki geçerlidir. */
+const tumYazilar = async () => yazilariBirlestir(await oku("yazilar"), MAKALELER);
 export async function yazilar(tumu = false) {
-  const l = await oku("yazilar");
+  const l = await tumYazilar();
   return l.filter((y) => tumu || y.yayinda).sort((a, b) => b.tarih.localeCompare(a.tarih));
 }
 export async function yazi(slug: string) {
-  return (await oku("yazilar")).find((y) => y.slug === slug && y.yayinda) ?? null;
+  return (await tumYazilar()).find((y) => y.slug === slug && y.yayinda) ?? null;
 }
 export async function yaziId(id: string) {
-  return (await oku("yazilar")).find((y) => y.id === id) ?? null;
+  return (await tumYazilar()).find((y) => y.id === id) ?? null;
 }
 export function yaziKaydet(y: Omit<Yazi, "id" | "guncelleme" | "slug"> & { id?: string; slug?: string }) {
   return degistir("yazilar", (l) => {
     const id = y.id || yeniId();
-    const slug = benzersizSlug(slugYap(y.slug || y.baslik), l, id);
-    const kayit: Yazi = { ...y, id, slug, guncelleme: new Date().toISOString() } as Yazi;
+    const tum = yazilariBirlestir(l, MAKALELER);
+    const slug = benzersizSlug(slugYap(y.slug || y.baslik), tum, id);
+    // Formda olmayan alanlar (sss, videolar) düzenlemede kaybolmasın
+    const kayit: Yazi = { ...tum.find((x) => x.id === id), ...y, id, slug, guncelleme: new Date().toISOString() } as Yazi;
     const i = l.findIndex((x) => x.id === id);
     if (i >= 0) l[i] = kayit; else l.push(kayit);
     return kayit;
   });
 }
-export const yaziSil = (id: string) => degistir("yazilar", (l) => { const i = l.findIndex((x) => x.id === id); if (i >= 0) l.splice(i, 1); });
+export const yaziSil = (id: string) =>
+  degistir("yazilar", (l) => {
+    const i = l.findIndex((x) => x.id === id);
+    if (i >= 0) l.splice(i, 1);
+    // Kodla gelen rehber silinince geri gelmesin: taslak olarak saklanır, istenirse yeniden yayınlanır
+    const kod = MAKALELER.find((x) => x.id === id);
+    if (kod) l.push({ ...kod, yayinda: false });
+  });
 
 // ---- Talepler (form başvuruları)
 /** Talepler (en yeni önce); cop=true ile yalnız çöp kutusundakiler */

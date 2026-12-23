@@ -7,7 +7,7 @@ export const revalidate = 300;
 
 export const metadata = sayfaMeta({
   baslik: "Blog | Otelciler ve İşletmeler için Rehberler",
-  aciklama: "Otel ve pansiyon işletmeciliği, KBS, rezervasyon yönetimi, web sitesi ve dijital pazarlama üzerine rehber yazılar.",
+  aciklama: "Otel programı seçimi ve fiyatları, KBS, konaklama vergisi, gün sonu, doluluk hesabı ve doğrudan rezervasyon üzerine otelciler için rehber yazılar.",
   yol: "/blog",
 });
 
