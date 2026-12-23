@@ -320,6 +320,9 @@ a.ref:hover .ref-resim img { transform: scale(1.04); }
 .makale ul, .makale ol { padding-left: 1.3em; }
 .makale li { margin-bottom: .35em; }
 .makale img.kapak { border-radius: 14px; box-shadow: var(--golge-buyuk); margin: -24px 0 36px; border: 1px solid var(--cizgi); background: #fff; }
+.makale-tablo { margin: 1.2em 0 1.6em; }
+.makale-tablo .karsilastirma { min-width: 480px; }
+.makale .sss { margin-top: 1em; }
 .makale-bilgi { color: var(--soluk); font-size: .92rem; margin-bottom: 20px; }
 
 /* SSS */

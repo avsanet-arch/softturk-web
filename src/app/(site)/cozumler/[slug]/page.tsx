@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ayarlariGetir } from "@/lib/veri";
+import { ayarlariGetir, yazilar } from "@/lib/veri";
 import { COZUMLER } from "@/lib/urun";
 import { sayfaMeta, yolJsonLd } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
-import { CagriBandi, DigerOzellikler, SayfaUst } from "@/components/bolumler";
+import { CagriBandi, DigerOzellikler, SayfaUst, YaziKart } from "@/components/bolumler";
 import { Ikon } from "@/components/ikon";
 
 export const revalidate = 300;
+
+// Her çözüm sayfasının altında önerilen rehberler (blog adresleri)
+const REHBERLER: Record<string, string[]> = {
+  "pansiyon-programi": ["pansiyon-programi-secerken-dikkat-edilecekler", "ucretsiz-otel-programi", "excel-ile-otel-rezervasyon-takibi"],
+  "butik-otel-programi": ["otel-programi-nedir-nasil-secilir", "otel-doluluk-orani-adr-revpar-hesaplama", "komisyonsuz-otel-rezervasyonu"],
+  "motel-programi": ["otelde-gun-sonu-nasil-yapilir", "otel-programi-fiyatlari", "otelde-kimlik-fotokopisi-yasak-mi"],
+  "kbs-bildirim-programi": ["kbs-kimlik-bildirim-sistemi-nedir", "otelde-kimlik-fotokopisi-yasak-mi", "konaklama-vergisi-2027"],
+  "otel-rezervasyon-programi": ["kanal-yoneticisi-nedir", "komisyonsuz-otel-rezervasyonu", "excel-ile-otel-rezervasyon-takibi"],
+};
 export const generateStaticParams = () => COZUMLER.map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,7 +30,8 @@ export default async function CozumSayfasi({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const c = COZUMLER.find((x) => x.slug === slug);
   if (!c) notFound();
-  const a = await ayarlariGetir();
+  const [a, tum] = await Promise.all([ayarlariGetir(), yazilar()]);
+  const rehber = (REHBERLER[slug] ?? []).flatMap((s) => tum.find((y) => y.slug === s) ?? []);
   return (
     <>
       <JsonLd veri={yolJsonLd([{ ad: "Özellikler", yol: "/ozellikler" }, { ad: c.baslik, yol: `/cozumler/${c.slug}` }])} />
@@ -46,6 +56,14 @@ export default async function CozumSayfasi({ params }: { params: Promise<{ slug:
           <DigerOzellikler />
         </div>
       </section>
+      {rehber.length > 0 && (
+        <section className="bolum bolum-beyaz">
+          <div className="kap">
+            <div className="ust-baslik"><h2>İlgili rehberler</h2></div>
+            <div className="izgara izgara-3">{rehber.map((y) => <YaziKart key={y.id} y={y} />)}</div>
+          </div>
+        </section>
+      )}
       <CagriBandi a={a} />
     </>
   );
