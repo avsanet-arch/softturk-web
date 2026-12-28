@@ -65,6 +65,7 @@ export async function GET() {
     satir("Web tasarım, SEO ve Google Ads", "/web-tasarim", "Otel ve işletmeler için kurumsal web sitesi, SEO ve reklam yönetimi."),
     "",
     "## İletişim",
+    satir("Hakkımızda", "/hakkimizda", "Firma bilgileri: kim olduğumuz, nerede olduğumuz, hangi ürünleri geliştirdiğimiz."),
     satir("İletişim", "/iletisim", "Demo talebi, teklif ve destek."),
     ...iletisim.map((x) => `- ${x}`),
     "",

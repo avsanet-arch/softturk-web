@@ -48,13 +48,20 @@ export function firmaJsonLd(a: Ayarlar) {
     name: a.firmaAdi,
     url: SITE_URL,
     logo: tam("/logo.png"),
-    description: "Portisoft: otel, restoran ve işletmeler için yazılım, web tasarım, SEO ve Google Ads çözümleri. Ürünü Portisoft Otel Programı (PORTİS: Pansiyon Otel Rezervasyon Takip İşletme Sistemi).",
+    description: "Portisoft: otel, motel ve pansiyonlar için web tabanlı otel programı (PORTİS: Pansiyon Otel Rezervasyon Takip İşletme Sistemi), restoranlar için ayrı restoran programı ve yurt programı geliştiren yazılım firması. Ayrıca web tasarım ve Google Ads hizmeti verir.",
+    foundingLocation: { "@type": "Place", name: "Avşa Adası, Balıkesir, Türkiye" },
     ...(a.eposta ? { email: a.eposta } : {}),
     ...(a.telefon ? { telephone: a.telefon } : {}),
     ...(a.adres || a.il
       ? { address: { "@type": "PostalAddress", streetAddress: a.adres || undefined, addressLocality: a.ilce || undefined, addressRegion: a.il || undefined, addressCountry: "TR" } }
       : {}),
     ...(sosyal.length ? { sameAs: sosyal } : {}),
+    areaServed: { "@type": "Country", name: "Türkiye" },
+    knowsAbout: ["Otel programı", "Pansiyon programı", "Otel yönetim yazılımı (PMS)", "KBS kimlik bildirim sistemi", "Restoran adisyon programı", "QR menü", "Yurt yönetim programı"],
+    makesOffer: [
+      { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Portisoft Otel Programı", url: tam("/otel-programi"), applicationCategory: "BusinessApplication" } },
+      { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "Portisoft Restoran Programı", url: tam("/restoran-programi"), applicationCategory: "BusinessApplication" } },
+    ],
   };
 }
 
