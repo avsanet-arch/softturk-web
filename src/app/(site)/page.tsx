@@ -7,12 +7,12 @@ import { CagriBandi, YaziKart } from "@/components/bolumler";
 
 export const revalidate = 300;
 
-const BASLIK = "Portisoft | Otel Programı, Web Tasarım ve Yazılım Çözümleri";
+const BASLIK = "Portisoft | Otel ve Pansiyon Programı, Restoran Programı – Web Tabanlı, Otomatik KBS";
 
 export const metadata = {
   ...sayfaMeta({
     baslik: BASLIK,
-    aciklama: "Portisoft; otel, pansiyon ve restoranlar için yazılım, kurumsal web tasarım, SEO ve Google Ads çözümleri üretir. Portisoft Otel Programı, QR menü, özel yazılım ve sunucu yönetimi.",
+    aciklama: "Portisoft: otel, motel ve pansiyonlar için web tabanlı otel programı. Oda planı, rezervasyon, otomatik KBS, kasa ve raporlar; restoranlar için ayrı adisyon ve QR menü programı. Ücretsiz deneme ve ücretsiz veri aktarımı.",
     yol: "/",
   }),
   title: { absolute: BASLIK },
